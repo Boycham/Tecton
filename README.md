@@ -9,6 +9,6 @@ Website for TecTon and Cicada, sensor seeds that help rescue teams find people t
 Open `index.html` in a browser.
 
 ## Still to do
-- Replace the video placeholder boxes with real videos.
+- Add demo videos or photos once prototypes exist (app screens and results are simulated mock-ups for now).
 - Replace the placeholder email `hello@tecton.example`.
 - Point the social links (X, Instagram, LinkedIn) at real accounts.
