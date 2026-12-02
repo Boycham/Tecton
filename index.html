@@ -3,209 +3,492 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TecTon builds Cicada, sensor seeds that help rescuers find people trapped under collapsed buildings.">
+<meta name="description" content="TecTon builds Cicada, sensor seeds dropped by drone that listen for people trapped under collapsed buildings.">
+<meta name="theme-color" content="#0b0d10">
 <title>TecTon Cicada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE company landing page, modelled on the layout the person chose: black, industrial, big uppercase headline, media-led
-   IDEA a hardware company's front page: full-bleed media, product tiles, mission rows, updates, dense footer
-   PICTURE hero video box (placeholder) with the headline over it; product tiles with line drawings of each part of Cicada
-   COLOUR black ground, white ink, slab grey #8e9291 band, paper #f1f0ea band, olive #55584a panel
-   TYPE Inter Tight 700/500/400 + JetBrains Mono for small markers
-   LAYOUT fixed header; inset media blocks with 22px gutters; 3-column tiles; two-column rows; footer columns */
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:rgba(255,255,255,.6);--slab:#8e9291;--paper:#f1f0ea;--olive:#55584a;--g:max(22px,env(safe-area-inset-left,0px))}
+:root{
+  color-scheme:light dark;
+  --ink:#0f141a;--night:#0b0d10;--night2:#14181d;--paper:#f1efe9;--slab:#8e9291;
+  --sig:#ff5a1f;--sig-soft:rgba(255,90,31,.14);
+  --line-d:rgba(255,255,255,.14);--line-l:rgba(15,20,26,.14);
+  --mute-d:rgba(255,255,255,.66);--mute-l:#4a525b;
+  --sky:linear-gradient(180deg,#7f9dc0 0%,#a9bcd0 38%,#d3d3cf 66%,#ecd9c4 86%,#f1e2cf 100%);
+  --g:max(22px,env(safe-area-inset-left,0px));--gr:max(22px,env(safe-area-inset-right,0px));
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15.75px/1.15 "Inter Tight",Helvetica,Arial,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scrollbar-color:#3a414a var(--night);accent-color:var(--sig)}
+body{margin:0;background:var(--night);color:#fff;font:400 16px/1.45 var(--sans);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sig);color:var(--ink)}
 a{color:inherit;text-decoration:none}
-p,h1,h2,h3,h4,h5{margin:0}
-.lab{font-size:10.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;letter-spacing:.02em;text-transform:uppercase}
-.px{padding-left:var(--g);padding-right:max(22px,env(safe-area-inset-right,0px))}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(46px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:#000;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px}
-.logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;letter-spacing:.02em}
-header nav{display:flex;gap:26px}
-header nav a,.hr a{opacity:.92}
-header nav a:hover,.hr a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
-.hr{display:flex;justify-content:flex-end;gap:22px}
-main{padding-top:calc(46px + env(safe-area-inset-top,0px))}
-.ph{position:relative;background:#121314;overflow:hidden;display:grid;place-items:center}
-.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 14px)}
-.ph::after{content:"";position:absolute;left:0;right:0;height:30%;top:-30%;background:linear-gradient(transparent,rgba(255,255,255,.05),transparent);animation:scan 6s linear infinite}
-@keyframes scan{to{top:100%}}
-.tag{position:relative;z-index:1;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.35);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);background:rgba(0,0,0,.4)}
-.tag i{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.hero{position:relative;height:min(737px,calc(100svh - 46px));min-height:520px;margin:0 var(--g)}
-.hero .ph{position:absolute;inset:0;place-items:start end;padding:18px}
-.hero .ov{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,rgba(0,0,0,.55),rgba(0,0,0,.15));pointer-events:none}
-.hcon{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 16px;gap:44px}
-h1{font-weight:500;text-transform:uppercase;font-size:clamp(34px,5.6vw,72px);line-height:.92;letter-spacing:-.035em;max-width:13em;text-wrap:balance}
-.hsub{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;width:min(620px,100%)}
-.hsub .l{display:grid;grid-template-columns:auto auto;gap:4px 18px;justify-content:end;font-weight:700;font-size:15px;text-transform:uppercase;text-align:right;letter-spacing:.02em}
-.hsub .r{display:grid;gap:12px;justify-content:start;text-align:left}
-.down{position:absolute;bottom:22px;left:50%;translate:-50% 0;width:36px;height:36px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center}
-.feat{display:block;position:relative;height:340px;margin:17px var(--g) 0;overflow:hidden}
-.feat .ph{position:absolute;inset:0}
-.cap{position:absolute;left:18px;bottom:18px;right:18px;z-index:2}
-.cap h2,.tile h3{font-weight:700;font-size:21px;letter-spacing:-.01em}
-.desc{height:20px;overflow:hidden;margin-top:4px}
-.desc span{display:block;font-size:15px;line-height:20px;color:var(--mute);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-a:hover .desc span,a:focus-visible .desc span{transform:none}
-.arr{position:absolute;top:18px;right:18px;z-index:2;width:22px;height:22px;opacity:0;transition:opacity .25s}
-a:hover .arr{opacity:1}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding:17px var(--g) 28px}
-.tile{position:relative;aspect-ratio:1;overflow:hidden;background:#0b0c0d;display:block}
-.tile svg.art{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:4px}
+p,h1,h2,h3,h4{margin:0}
+.px{padding-left:var(--g);padding-right:var(--gr)}
+.wrap{max-width:1360px;margin:0 auto}
+.lab{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.01em}
+.sim{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid currentColor;opacity:.8;white-space:nowrap}
+.sim::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* header: Anduril-thin, turns clear over the sky */
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:calc(52px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--night);color:#fff;border-bottom:1px solid var(--line-d);font-size:13.5px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+header.clear{background:transparent;color:var(--ink);border-color:transparent}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.08em}
+.logo svg{flex:none}
+header nav{display:flex;gap:28px}
+header nav a{opacity:.85;transition:opacity .2s}
+header nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hr{display:flex;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 18px;border-radius:999px;background:var(--sig);color:var(--ink);font-weight:600;font-size:14px;box-shadow:0 6px 16px -8px rgba(10,16,24,.45);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pill:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(10,16,24,.55)}
+.pill svg{transition:transform .25s var(--ease)}
+.pill:hover svg{transform:translateX(2px)}
+header .pill{height:32px;font-size:13px;padding:0 13px 0 15px}
+
+/* hero: Cluely sky over a collapse skyline */
+.hero{position:relative;background:var(--sky);color:var(--ink);padding-top:calc(52px + env(safe-area-inset-top,0px));overflow:hidden}
+.hcopy{position:relative;z-index:2;text-align:center;padding-top:clamp(56px,11vh,120px);display:flex;flex-direction:column;align-items:center;gap:22px}
+h1{font:400 clamp(46px,7.4vw,96px)/.98 var(--serif);letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+h1 em{font-style:italic}
+.hsub{font-size:clamp(16px,1.5vw,19px);line-height:1.45;max-width:36em;color:#26303a;text-wrap:pretty}
+.hact{display:flex;gap:18px;align-items:center;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.sky{position:relative;z-index:1;display:block;width:100%;height:clamp(220px,30vw,400px);margin-top:clamp(-40px,-2vw,0px)}
+.seed-fall{animation:fall 1.6s var(--ease) both}
+@keyframes fall{from{transform:translateY(-60px);opacity:0}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 3.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}
+
+/* app window */
+.stage{position:relative;z-index:3;margin-top:-56px;padding-bottom:clamp(32px,4vw,56px);background:linear-gradient(180deg,transparent 0,transparent 56px,var(--night) 56px)}
+.app{max-width:1120px;margin:0 auto;background:#fbfaf7;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 40px 80px -30px rgba(10,16,24,.55),0 12px 24px -12px rgba(10,16,24,.35);border:1px solid rgba(15,20,26,.08)}
+.abar{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-bottom:1px solid var(--line-l);font-size:13px}
+.abar b{font-weight:600}
+.abar .mono{color:var(--mute-l)}
+.abar .sim{margin-left:auto;color:#8a3a12}
+.live{display:inline-flex;align-items:center;gap:6px;color:#1f6b3a;font-weight:500;font-size:12.5px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#2a9d55}
+.abody{display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.map{position:relative;background:#f0eee8;border-right:1px solid var(--line-l)}
+.map svg{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;gap:12px;padding:16px;background:#fbfaf7}
+.alert{border-radius:12px;background:#fff;border:1px solid rgba(255,90,31,.35);box-shadow:0 10px 24px -16px rgba(10,16,24,.35);padding:14px}
+.alert .t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.alert .t i{width:9px;height:9px;border-radius:50%;background:var(--sig)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:12.5px}
+.kv dt{color:var(--mute-l)}
+.kv dd{margin:0;font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:#ece7df;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:82%;background:var(--sig);border-radius:3px}
+.abtn{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;height:36px;border-radius:9px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.seeds{border-radius:12px;border:1px solid var(--line-l);background:#fff}
+.seeds ul{list-style:none;margin:0;padding:0}
+.seeds li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line-l);font-size:12.5px}
+.seeds li:first-child{border-top:0}
+.seeds .mono{font-size:11.5px;color:var(--mute-l)}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa3ac}
+.dot.on{background:var(--sig)}
+.dot.ok{background:#2a9d55}
+.wave{display:flex;align-items:center;gap:2px;height:18px}
+.wave i{width:2px;border-radius:1px;background:var(--sig)}
+
+/* statement: Cluely word reveal on Anduril black */
+.state{padding-block:clamp(80px,12vw,160px)}
+.reveal{font:500 clamp(30px,4.2vw,58px)/1.12 var(--sans);letter-spacing:-.03em;max-width:21ch;text-wrap:balance}
+.reveal .w{transition:opacity .35s linear}
+.reveal .w.dim{opacity:.22}
+.reveal em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em;color:var(--sig)}
+
+/* how it works */
+.how{padding-bottom:clamp(80px,10vw,140px)}
+.sech{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line-d)}
+.sech h2{font:500 clamp(32px,4.4vw,60px)/1 var(--sans);letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.sech p{max-width:30em;color:var(--mute-d);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.step{position:relative;border-radius:16px;background:var(--night2);border:1px solid var(--line-d);overflow:hidden;display:flex;flex-direction:column}
+.step:nth-child(1){grid-column:span 6;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.step:nth-child(2),.step:nth-child(3){grid-column:span 3}
+.stxt{padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px}
+.stxt h3{font:400 clamp(34px,3.4vw,46px)/1 var(--serif);letter-spacing:-.01em}
+.stxt p{color:var(--mute-d);max-width:30em;font-size:15px}
+.stxt .sim{color:#ffb08d;margin-top:auto;align-self:start}
+.step:nth-child(1) .stxt{padding:34px;justify-content:center}
+.sart{position:relative;flex:1;min-height:260px;background:radial-gradient(120% 90% at 50% 0%,#1d232b,#101318)}
+.sart svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#fbfaf7;color:var(--ink);font-size:12.5px;font-weight:500;box-shadow:0 12px 28px -12px rgba(0,0,0,.7)}
+.chip .mono{color:var(--mute-l);font-size:11.5px}
+
+/* parts: Anduril tiles */
+.parts{padding-bottom:clamp(80px,10vw,140px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;display:block;aspect-ratio:4/5;background:#0e1115;border:1px solid var(--line-d);border-radius:4px;overflow:hidden}
+.tile svg.art{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}
 .tile:hover svg.art{transform:scale(1.04)}
-.tile .ph{position:absolute;inset:0}
-.slab{background:var(--slab);color:#111;padding-top:42px;margin-top:56px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:22px 0 42px;border-top:1px solid rgba(0,0,0,.15)}
-.row h3{font-weight:700;font-size:clamp(34px,4vw,49px);letter-spacing:-.02em;line-height:1.1}
-.row .lab{max-width:22em;margin-top:auto}
-.row .left{display:flex;flex-direction:column;gap:28px;min-height:220px}
-.row svg{width:100%;height:100%;min-height:220px;display:block;background:rgba(0,0,0,.08)}
-.lnk{display:inline-flex;align-items:center;gap:8px;font-size:13px;border-bottom:1px solid currentColor;padding-bottom:2px;width:max-content}
-.paper{background:var(--paper);color:#111;padding:42px 0}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:28px;border-bottom:1px solid rgba(0,0,0,.15)}
-.top h4{font-weight:400;font-size:clamp(28px,3vw,35px);letter-spacing:-.02em}
-.top .lnk{flex:none}
-.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-top:28px}
-.news .l{display:flex;flex-direction:column;gap:18px}
-.news h5{font-weight:400;font-size:clamp(26px,2.6vw,35px);line-height:1.15;letter-spacing:-.02em;max-width:14em}
-.news p.d{font-size:13px;max-width:24em;line-height:1.35}
-.news .ph{min-height:300px}
-.duo{display:grid;grid-template-columns:1fr 1fr}
-.pane{padding:42px 22px 0;display:flex;flex-direction:column;gap:24px;min-height:505px}
-.pane:first-child{background:var(--olive);padding-left:var(--g)}
-.pane:last-child{background:var(--slab);color:#111;padding-right:max(22px,env(safe-area-inset-right,0px))}
-.pane .t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:24px;border-bottom:1px solid currentColor;border-color:rgba(128,128,128,.4)}
-.pane h5{font-weight:400;font-size:clamp(24px,2.6vw,35px);letter-spacing:-.02em;line-height:1.1}
-.pane .b{position:relative;flex:1;min-height:260px}
-.pane .b .ph{position:absolute;inset:0 0 0 0}
-.pane .pt{position:absolute;left:18px;bottom:10px;z-index:3;font-weight:400;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.03em;color:#fff;mix-blend-mode:difference}
-footer{padding:49px 0 28px;font-size:15.75px}
+.cap{position:absolute;left:18px;right:18px;bottom:16px}
+.cap h3{font-weight:600;font-size:20px;letter-spacing:-.01em}
+.desc{height:21px;overflow:hidden;margin-top:3px}
+.desc span{display:block;font-size:14.5px;line-height:21px;color:var(--mute-d);transform:translateY(105%);transition:transform .45s var(--ease)}
+.tile:hover .desc span,.tile:focus-visible .desc span{transform:none}
+.arr{position:absolute;top:16px;right:16px;opacity:0;transition:opacity .3s}
+.tile:hover .arr,.tile:focus-visible .arr{opacity:1}
+
+/* simulation: Anduril slab rows */
+.slab{background:var(--slab);color:#111;padding-top:clamp(48px,6vw,80px);padding-bottom:20px}
+.slab .sech{border-color:rgba(0,0,0,.2)}
+.slab .sech p{color:#222}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;padding:28px 0 56px;border-top:1px solid rgba(0,0,0,.2)}
+.sech+.row{border-top:0;padding-top:0}
+.row .l{display:flex;flex-direction:column;gap:16px}
+.row h3{font:500 clamp(30px,3.6vw,48px)/1.04 var(--sans);letter-spacing:-.03em}
+.row p{max-width:28em;font-size:15.5px}
+.row .sim{color:#111;align-self:start}
+.plate{position:relative;margin:0;border-radius:14px;background:#f4f3ef;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);overflow:hidden}
+.plate svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:12px 16px;border-top:1px solid var(--line-l);font-size:12.5px;color:var(--mute-l)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+
+/* status: paper band */
+.paper{background:var(--paper);color:var(--ink);padding-block:clamp(56px,7vw,96px)}
+.paper .sech{border-color:var(--line-l)}
+.paper .sech p{color:var(--mute-l)}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.news .l{display:flex;flex-direction:column;gap:18px;align-items:start}
+.news .lab{color:var(--mute-l)}
+.news h3{font:400 clamp(32px,3.4vw,48px)/1.05 var(--serif);letter-spacing:-.01em;max-width:16ch}
+.news p{max-width:30em;color:#2c343c}
+.time{list-style:none;margin:0;padding:6px 0 0;position:relative}
+.time::before{content:"";position:absolute;left:11px;top:16px;bottom:16px;border-left:1.5px dashed rgba(15,20,26,.25)}
+.time li{position:relative;display:grid;grid-template-columns:24px 1fr auto;gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line-l)}
+.time li:last-child{border-bottom:0}
+.time .k{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px solid rgba(15,20,26,.3)}
+.time .done .k{background:var(--ink);border-color:var(--ink)}
+.time .next .k{border:2px solid var(--sig)}
+.time .next .k::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sig)}
+.time b{display:block;font-weight:600;font-size:16px}
+.time span{color:var(--mute-l);font-size:14px}
+.time em{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute-l);padding-top:4px}
+.time .next em{color:#b13d0c}
+
+/* close: back to the sky */
+.close{background:var(--sky);color:var(--ink);text-align:center;padding-top:clamp(90px,12vw,170px);overflow:hidden}
+.close h2{font:400 clamp(44px,6.6vw,88px)/1 var(--serif);letter-spacing:-.02em;max-width:12ch;margin:0 auto;text-wrap:balance}
+.close p{max-width:32em;margin:22px auto 30px;color:#26303a;font-size:17px}
+.close .mail{display:block;margin-top:14px;font-family:var(--mono);font-size:13px;color:#26303a}
+.close>svg{display:block;width:calc(100% + var(--g) + var(--gr));margin-left:calc(-1 * var(--g));height:clamp(110px,14vw,200px);margin-top:clamp(50px,7vw,90px)}
+
+footer{padding-top:56px;padding-bottom:30px;font-size:15px;background:var(--night)}
 .ft{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:28px}
-.ft .lab{color:var(--mute);margin-bottom:22px}
-.ft a{display:block;line-height:1.35}
-.ft a:hover{text-decoration:underline}
-.fb{display:grid;grid-template-columns:2fr 2fr minmax(0,1fr);gap:28px;margin-top:80px;align-items:end}
-.fb ul{list-style:none;padding:0;margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute)}
-@media(max-width:820px){header{grid-template-columns:1fr auto}header nav{display:none}.grid{grid-template-columns:1fr 1fr}.row,.news{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.pane{min-height:420px;padding-left:var(--g)!important;padding-right:max(22px,env(safe-area-inset-right,0px))!important}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.fb{grid-template-columns:1fr}.feat{height:260px}.desc span{transform:none}.arr{opacity:1}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.hsub{grid-template-columns:1fr;justify-items:center;gap:16px}.hsub .l{justify-content:center;text-align:center}.hsub .r{justify-content:center;text-align:center}.hcon{gap:32px}}
-@media(prefers-reduced-motion:reduce){.ph::after{animation:none}.desc span,.tile svg.art{transition:none}html{scroll-behavior:auto}}
+.ft .lab{color:var(--mute-d);margin-bottom:18px}
+.ft a{display:block;line-height:1.7;width:max-content}
+.ft a:hover{text-decoration:underline;text-underline-offset:3px}
+.ft .about{color:var(--mute-d);max-width:26em;margin-top:18px;font-size:14px}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:72px;padding-top:20px;border-top:1px solid var(--line-d);font-size:12.5px;color:var(--mute-d)}
+
+/* floating CTA, Cluely-style */
+.float{position:fixed;right:var(--gr);bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:25;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.float.off{opacity:0;transform:translateY(12px);pointer-events:none}
+
+@media(max-width:960px){
+  .abody{grid-template-columns:1fr}.map{border-right:0;border-bottom:1px solid var(--line-l)}
+  .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .tiles{grid-template-columns:1fr 1fr}
+  .step:nth-child(1){grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  header{grid-template-columns:1fr auto}header nav{display:none}
+  .sech{flex-direction:column;align-items:start}
+  .steps{grid-template-columns:1fr}.step:nth-child(n){grid-column:auto}
+  .row,.news{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+  .desc span{transform:none}.arr{opacity:1}
+  .abar .mono{display:none}
+}
+@media(max-width:480px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:1}.float{left:var(--g);right:var(--gr)}.float .pill{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="px">
-  <a class="logo" href="#top" aria-label="TecTon home"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v9M4.5 10h9M9 10v7" stroke="#fff" stroke-width="2" stroke-linecap="square"/><path d="M2 5.5 9 1l7 4.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>TECTON</a>
-  <nav><a href="#cicada">Cicada</a><a href="#products">Technology</a><a href="#mission">Mission</a><a href="#updates">Updates</a></nav>
-  <div class="hr"><a href="#contact">Contact +</a></div>
+<header class="px" id="hdr">
+  <a class="logo" href="#top" aria-label="TecTon home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M5 12h10M10 12v6" stroke="currentColor" stroke-width="2"/><path d="M2.5 6.5 10 2l7.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>TECTON</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#parts">System</a><a href="#simulation">Simulation</a><a href="#status">Status</a></nav>
+  <div class="hr"><a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="ph"><span class="tag"><i></i>Video placeholder · hero loop 16:9</span></div>
-    <div class="ov"></div>
-    <div class="hcon">
-      <h1>TecTon builds sensors that find people trapped under collapsed buildings</h1>
-      <div class="hsub">
-        <div class="l"><span>Listening</span><span>for</span><span>every</span><span>survivor</span></div>
-        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M28 10v24M18 34h20M28 34v12" stroke="#fff" stroke-width="3"/><path d="M14 42a20 12 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/></svg>
-        <div class="r"><span class="mono">Student team</span><a class="mono" href="#updates">→ In development</a></div>
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="hcopy px">
+      <h1 id="h1">Find survivors under the rubble, <em>sooner</em></h1>
+      <p class="hsub">Cicada sensor seeds are dropped onto a collapsed building by drone. They listen for people knocking and show rescue teams where to dig.</p>
+      <div class="hact">
+        <a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="tlink" href="#how">See how it works</a>
       </div>
     </div>
-    <a class="down" href="#cicada" aria-label="Scroll to next section"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5" fill="none" stroke="#fff" stroke-width="1.5"/></svg></a>
+    <svg class="sky" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A city skyline at dawn with one collapsed building. A drone above it drops sensor seeds onto the rubble.">
+      <g fill="#8a9bb0" opacity=".55">
+        <rect x="20" y="210" width="70" height="190"/><rect x="100" y="170" width="54" height="230"/><rect x="170" y="230" width="90" height="170"/><rect x="290" y="150" width="60" height="250"/><rect x="1010" y="180" width="64" height="220"/><rect x="1090" y="140" width="48" height="260"/><rect x="1160" y="215" width="84" height="185"/><rect x="1270" y="170" width="70" height="230"/><rect x="1360" y="235" width="80" height="165"/>
+      </g>
+      <g fill="#2a3440">
+        <rect x="0" y="270" width="120" height="130"/><rect x="130" y="235" width="80" height="165"/><rect x="220" y="285" width="120" height="115"/><rect x="360" y="200" width="96" height="200"/><rect x="470" y="262" width="80" height="138"/>
+        <rect x="910" y="250" width="86" height="150"/><rect x="1010" y="215" width="110" height="185"/><rect x="1135" y="275" width="90" height="125"/><rect x="1240" y="230" width="100" height="170"/><rect x="1350" y="290" width="90" height="110"/>
+      </g>
+      <g fill="#1a2027">
+        <path d="M560 400V318l40-10 26 22 30-40 22 16 18-30 44 8 34-28 26 30 40-6 24 26 34-14 20 34 28 4v68z"/>
+        <path d="M612 318l56-64 10 8-50 62z"/><path d="M760 290l70-46 6 10-64 44z"/><path d="M700 300h80l-6 10h-80z" opacity=".9"/>
+        <rect x="868" y="300" width="40" height="100"/>
+      </g>
+      <g stroke="#ff5a1f" stroke-width="1.2" stroke-dasharray="2 6" opacity=".7"><path d="M722 108 668 300"/><path d="M728 108 740 284"/><path d="M736 108 800 290"/></g>
+      <g transform="translate(730 96)" stroke="#1a2027" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M-30 0h60"/><path d="M-46 -6h28M18 -6h28"/><rect x="-12" y="-6" width="24" height="12" rx="4" fill="#1a2027"/><path d="M-30 0v-6M30 0v-6"/>
+      </g>
+      <g fill="#ff5a1f">
+        <g class="seed-fall" style="animation-delay:.2s"><circle cx="668" cy="302" r="4.5"/><circle class="ring" cx="668" cy="302" r="10" fill="none" stroke="#ff5a1f" stroke-width="1.5"/></g>
+        <g class="seed-fall" style="animation-delay:.45s"><circle cx="740" cy="286" r="4.5"/><circle class="ring" cx="740" cy="286" r="10" fill="none" stroke="#ff5a1f" stroke-width="1.5" style="animation-delay:1s"/></g>
+        <g class="seed-fall" style="animation-delay:.7s"><circle cx="800" cy="292" r="4.5"/><circle class="ring" cx="800" cy="292" r="10" fill="none" stroke="#ff5a1f" stroke-width="1.5" style="animation-delay:2s"/></g>
+      </g>
+      <rect y="396" width="1440" height="4" fill="#1a2027"/>
+    </svg>
   </section>
 
-  <a class="feat" id="cicada" href="#products">
-    <div class="ph"><span class="tag"><i></i>Video placeholder · Cicada overview 21:9</span></div>
-    <svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 16 16 6M8 6h8v8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-    <div class="cap"><h2>Cicada</h2><div class="desc"><span>Sensor seeds for collapse rescue</span></div></div>
-  </a>
-
-  <section class="grid" id="products" aria-label="Cicada system"></section>
-
-  <section class="slab" id="mission">
-    <div class="px">
-      <div class="row">
-        <div class="left"><h3>Rescue</h3><p class="lab">Help teams reach survivors in the first hours after a disaster</p></div>
-        <svg id="art-rescue" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-      </div>
-      <div class="row">
-        <div class="left"><h3>Safety</h3><p class="lab">Keep rescuers out of the danger zone while they search</p></div>
-        <svg id="art-safety" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <section class="stage px" aria-label="The Cicada app, shown with simulated data">
+    <div class="app" role="img" aria-label="Cicada app window, simulated: a top-down map of a collapsed building with twelve seeds. Seed 07 has heard three knocks and the app marks where to search.">
+      <div class="abar"><b>Cicada</b><span class="mono">Site 04 · Collapse, 5 floors</span><span class="live">Listening</span><span class="sim">Simulated data</span></div>
+      <div class="abody">
+        <div class="map">
+          <svg viewBox="0 0 760 460" aria-hidden="true">
+            <defs>
+              <pattern id="gr" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="rgba(15,20,26,.07)"/></pattern>
+              <radialGradient id="heat"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset=".55" stop-color="#ff5a1f" stop-opacity=".14"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="760" height="460" fill="url(#gr)"/>
+            <rect x="120" y="70" width="520" height="320" fill="none" stroke="rgba(15,20,26,.35)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <g fill="#d9d4ca" stroke="#c4beb2"><path d="M150 110l90-20 60 40-20 70-110 10z"/><path d="M320 90l140 10 30 80-90 40-90-30z"/><path d="M500 120l110-10 10 120-80 30-60-60z"/><path d="M160 250l120-10 40 90-150 30z"/><path d="M350 260l110-20 70 60-40 70-130-10z"/><path d="M540 290l80 10-10 70-90-10z"/></g>
+            <circle cx="452" cy="238" r="96" fill="url(#heat)"/>
+            <g fill="#0f141a"><circle cx="170" cy="100" r="6"/><circle cx="290" cy="120" r="6"/><circle cx="420" cy="96" r="6"/><circle cx="590" cy="110" r="6"/><circle cx="210" cy="220" r="6"/><circle cx="340" cy="200" r="6"/><circle cx="560" cy="220" r="6"/><circle cx="190" cy="350" r="6"/><circle cx="330" cy="330" r="6"/><circle cx="470" cy="360" r="6"/><circle cx="610" cy="350" r="6"/></g>
+            <circle cx="482" cy="226" r="7" fill="#ff5a1f"/><circle class="ring" cx="482" cy="226" r="14" fill="none" stroke="#ff5a1f" stroke-width="2"/>
+            <text x="494" y="218" font-family="JetBrains Mono,monospace" font-size="12" fill="#0f141a">07</text>
+            <g stroke="#0f141a" stroke-width="2" fill="none"><circle cx="440" cy="252" r="16"/><path d="M440 226v12M440 266v12M414 252h12M454 252h12"/></g>
+            <g transform="translate(330 284)"><rect width="164" height="30" rx="8" fill="#0f141a"/><text x="12" y="20" fill="#fff" font-family="Inter Tight,sans-serif" font-size="13" font-weight="600">Search here · 2 m deep</text></g>
+            <g font-family="Inter Tight,sans-serif" font-size="12" fill="#4a525b"><text x="120" y="56">Building footprint</text><text x="600" y="420">10 m</text></g>
+            <path d="M600 430h76" stroke="#4a525b" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="side">
+          <div class="alert">
+            <p class="t"><i></i>Knocking heard</p>
+            <dl class="kv"><dt>Heard by</dt><dd>Seed 07 + 2 nearby</dd><dt>Pattern</dt><dd>3 taps, repeating</dd><dt>Est. depth</dt><dd>2.1 m</dd><dt>Last heard</dt><dd>14:02:31</dd></dl>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <p class="mono" style="margin-top:6px;color:#4a525b">Confidence 82%</p>
+            <span class="abtn">Send team to marker</span>
+          </div>
+          <div class="seeds">
+            <ul>
+              <li><span class="dot on"></span><span>Seed 07</span><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:16px"></i><i style="height:4px"></i><i style="height:15px"></i><i style="height:5px"></i><i style="height:17px"></i><i style="height:4px"></i></span></li>
+              <li><span class="dot ok"></span><span>Seed 06</span><span class="mono">quiet</span></li>
+              <li><span class="dot ok"></span><span>Seed 11</span><span class="mono">quiet</span></li>
+              <li><span class="dot"></span><span>12 seeds placed</span><span class="mono">4 min</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="paper" id="updates">
-    <div class="px">
-      <div class="top"><h4>Updates</h4><a class="lnk" href="#updates">All updates <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
+  <section class="state px" aria-label="Why Cicada">
+    <div class="wrap"><p class="reveal" id="reveal">In the first hours after a collapse, every minute of searching counts. Cicada lets rescuers <em>listen to the whole pile at once</em>, from a safe distance.</p></div>
+  </section>
+
+  <section class="how px" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sech"><h2 id="how-h">How Cicada helps during a rescue</h2><p>Three steps, from the drone taking off to a team knowing where to dig. No one has to climb the pile to place a sensor.</p></div>
+      <div class="steps">
+        <article class="step">
+          <div class="stxt"><h3>Drop</h3><p>A drone flies over the collapse and drops a spread of seeds into the gaps in the rubble. Each seed wakes up when it lands.</p><span class="sim">Illustration</span></div>
+          <div class="sart">
+            <svg viewBox="0 0 700 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><pattern id="g2" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,.05)"/></pattern></defs>
+              <rect width="700" height="340" fill="url(#g2)"/>
+              <path d="M40 340V262l60-14 40 26 50-40 36 22 40-36 60 12 50-30 40 34 60-8 40 30 50-16 40 34 40 4v64z" fill="#2a3440"/>
+              <g stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" transform="translate(350 70)"><path d="M-40 0h80M-62-8h36M26-8h36M-40 0v-8M40 0v-8"/><rect x="-16" y="-8" width="32" height="16" rx="5" fill="#fff"/></g>
+              <g stroke="#ff5a1f" stroke-dasharray="2 6" stroke-width="1.4" opacity=".8"><path d="M340 86 150 250M345 86 260 238M350 86 350 230M355 86 450 228M360 86 560 244"/></g>
+              <g fill="#ff5a1f"><circle cx="150" cy="252" r="5"/><circle cx="260" cy="240" r="5"/><circle cx="350" cy="232" r="5"/><circle cx="450" cy="230" r="5"/><circle cx="560" cy="246" r="5"/></g>
+            </svg>
+            <span class="chip" style="left:24px;top:22px"><span class="dot on"></span>12 of 12 seeds placed <span class="mono">4 min</span></span>
+          </div>
+        </article>
+        <article class="step">
+          <div class="sart">
+            <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M0 130H520" stroke="rgba(255,255,255,.12)"/>
+              <g id="wave" stroke-linecap="round" stroke-width="3"></g>
+            </svg>
+            <span class="chip" style="left:20px;bottom:20px"><span class="dot on"></span>Knock pattern found <span class="mono">3 taps</span></span>
+          </div>
+          <div class="stxt"><h3>Listen</h3><p>The seeds stay quiet and listen through the concrete. They pick out knocking and tapping from the noise of machines and wind.</p><span class="sim">Illustration</span></div>
+        </article>
+        <article class="step">
+          <div class="sart">
+            <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><radialGradient id="h2"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient></defs>
+              <g stroke="rgba(255,255,255,.18)" fill="none"><circle cx="300" cy="130" r="40"/><circle cx="300" cy="130" r="80"/><circle cx="300" cy="130" r="120"/></g>
+              <circle cx="300" cy="130" r="70" fill="url(#h2)"/>
+              <g fill="#fff"><circle cx="120" cy="80" r="5"/><circle cx="200" cy="200" r="5"/><circle cx="420" cy="70" r="5"/><circle cx="440" cy="200" r="5"/></g>
+              <g stroke="#ff5a1f" stroke-width="1.2" stroke-dasharray="3 5"><path d="M120 80 300 130M200 200 300 130M420 70 300 130"/></g>
+              <g stroke="#fff" stroke-width="2.5" fill="none"><circle cx="300" cy="130" r="14"/><path d="M300 104v14M300 142v14M274 130h14M312 130h14"/></g>
+            </svg>
+            <span class="chip" style="right:20px;top:20px">Search here <span class="mono">2.1 m deep</span></span>
+          </div>
+          <div class="stxt"><h3>Locate</h3><p>The app compares what nearby seeds heard to estimate where the person is, and marks one clear place for the team to search.</p><span class="sim">Illustration</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="parts px" id="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <div class="sech"><h2 id="parts-h">The Cicada system</h2><p>Four parts that work together. Every one of them is still being designed by our student team.</p></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section class="slab px" id="simulation" aria-labelledby="sim-h">
+    <div class="wrap">
+      <div class="sech"><h2 id="sim-h">Tested in simulation</h2><p>Cicada has only been tested on a computer so far. These drawings show what a simulated run looks like. They are not field results.</p></div>
+      <div class="row">
+        <div class="l"><h3>Finding people</h3><p>In a simulated collapse we hide people in the rubble, play knocking sounds from where they are, and check where Cicada says to search.</p><span class="sim">Illustrative simulated run</span></div>
+        <figure class="plate">
+          <svg viewBox="0 0 640 340" role="img" aria-label="Top-down plan of a simulated collapse with three hidden people and Cicada's estimate next to each one.">
+            <defs><pattern id="g3" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="rgba(15,20,26,.07)"/></pattern></defs>
+            <rect width="640" height="340" fill="url(#g3)"/>
+            <rect x="60" y="40" width="520" height="260" fill="none" stroke="rgba(15,20,26,.35)" stroke-dasharray="6 6" stroke-width="1.5"/>
+            <g fill="#dcd7cd"><path d="M80 60l120-6 30 70-130 20z"/><path d="M260 60l150 14 10 90-150-10z"/><path d="M440 70l120 0 0 110-110-10z"/><path d="M90 170l140 0 20 110-160 0z"/><path d="M280 190l150 10-10 90-140-10z"/><path d="M460 200l100 10-10 80-100-10z"/></g>
+            <g fill="#0f141a" opacity=".5"><circle cx="90" cy="60" r="4"/><circle cx="220" cy="50" r="4"/><circle cx="330" cy="54" r="4"/><circle cx="470" cy="56" r="4"/><circle cx="570" cy="80" r="4"/><circle cx="80" cy="180" r="4"/><circle cx="250" cy="170" r="4"/><circle cx="440" cy="180" r="4"/><circle cx="570" cy="200" r="4"/><circle cx="140" cy="290" r="4"/><circle cx="350" cy="290" r="4"/><circle cx="520" cy="292" r="4"/></g>
+            <g fill="none" stroke="#0f141a" stroke-width="2"><circle cx="160" cy="110" r="9"/><circle cx="340" cy="230" r="9"/><circle cx="510" cy="130" r="9"/></g>
+            <g stroke="#ff5a1f" stroke-width="2.5"><path d="M168 98l12 12M180 98l-12 12"/><path d="M330 240l12 12M342 240l-12 12"/><path d="M516 140l12 12M528 140l-12 12"/></g>
+          </svg>
+          <figcaption class="legend"><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#0f141a" stroke-width="2"/></svg>Hidden person</span><span><svg width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="#ff5a1f" stroke-width="2.5"/></svg>Cicada's estimate</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="3.5" fill="#0f141a" opacity=".5"/></svg>Seed</span></figcaption>
+        </figure>
+      </div>
+      <div class="row">
+        <div class="l"><h3>Keeping rescuers safe</h3><p>The drone places every seed, so the team can stay outside the danger zone while Cicada listens. People go onto the pile only once there is a place to dig.</p><span class="sim">Illustration</span></div>
+        <figure class="plate">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Side view: rescuers wait behind a safety line while a drone flies over the collapsed building.">
+            <rect width="640" height="300" fill="#f4f3ef"/>
+            <path d="M0 250H640" stroke="#0f141a" stroke-width="2"/>
+            <path d="M250 250v-50l40-16 30 24 40-40 30 20 30-30 40 30v62z" fill="#0f141a" opacity=".85"/>
+            <path d="M200 250V80" stroke="#ff5a1f" stroke-width="2" stroke-dasharray="8 6"/>
+            <text x="190" y="72" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="13" fill="#b13d0c" font-weight="600">Safety line</text>
+            <g fill="#0f141a"><circle cx="70" cy="214" r="9"/><rect x="62" y="224" width="16" height="26" rx="4"/><circle cx="110" cy="214" r="9"/><rect x="102" y="224" width="16" height="26" rx="4"/><circle cx="150" cy="214" r="9"/><rect x="142" y="224" width="16" height="26" rx="4"/></g>
+            <g transform="translate(360 110)" stroke="#0f141a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M-30 0h60M-46-6h28M18-6h28"/><rect x="-11" y="-6" width="22" height="12" rx="4" fill="#0f141a"/></g>
+            <g fill="#ff5a1f"><circle cx="300" cy="196" r="4.5"/><circle cx="352" cy="176" r="4.5"/><circle cx="412" cy="186" r="4.5"/></g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper px" id="status" aria-labelledby="status-h">
+    <div class="wrap">
+      <div class="sech"><h2 id="status-h">Where we are</h2><p>We are a student team. Here is what is done and what comes next.</p></div>
       <div class="news">
         <div class="l">
-          <p class="lab">12/02/2026</p>
-          <h5>Introducing Cicada, sensor seeds for collapse rescue</h5>
-          <p class="d">Cicada has been designed and tested in computer simulation. Building the first prototype seeds is next.</p>
-          <a class="lnk" href="#contact">Read more <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+          <p class="lab">Update · 12/02/2026</p>
+          <h3>Introducing Cicada, sensor seeds for collapse rescue</h3>
+          <p>Cicada has been designed and tested in computer simulation. Next we build the first prototype seeds and test them on real rubble. We would love help from rescue teams who can tell us what they need.</p>
+          <a class="tlink" href="#contact">Get in touch</a>
         </div>
-        <div class="ph"><span class="tag"><i></i>Video placeholder · update clip</span></div>
+        <ol class="time">
+          <li class="done"><span class="k"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><div><b>Design</b><span>Seed, drone drop and app worked out on paper</span></div><em>Done</em></li>
+          <li class="done"><span class="k"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><div><b>Computer simulation</b><span>Simulated collapses with hidden people</span></div><em>Done</em></li>
+          <li class="next"><span class="k"></span><div><b>Prototype seeds</b><span>Build the first seeds and test them on rubble</span></div><em>Next</em></li>
+          <li><span class="k"></span><div><b>Trials with rescue teams</b><span>Practice sites, with partners we are looking for</span></div><em>Later</em></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="duo">
-    <div class="pane">
-      <div class="t"><h5>Why We<br>Started</h5><a class="lnk" href="#mission">Read more <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
-      <div class="b"><div class="ph"><span class="tag"><i></i>Video placeholder</span></div><span class="pt">01 / 02</span></div>
-    </div>
-    <div class="pane">
-      <div class="t"><h5>Work With<br>Us</h5><a class="lnk" href="#contact">Read more <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></div>
-      <div class="b"><div class="ph"><span class="tag"><i></i>Video placeholder</span></div><span class="pt">02 / 02</span></div>
-    </div>
+  <section class="close px" id="contact" aria-labelledby="close-h">
+    <h2 id="close-h">Help us build <em>Cicada</em></h2>
+    <p>We are looking for rescue teams, mentors and supporters. If you can help us test, advise or fund the first prototypes, write to us.</p>
+    <a class="pill" href="mailto:hello@tecton.example">Email the team <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="mail" href="mailto:hello@tecton.example">hello@tecton.example</a>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#8a9bb0" opacity=".5"><rect x="60" y="90" width="60" height="110"/><rect x="200" y="60" width="70" height="140"/><rect x="420" y="100" width="90" height="100"/><rect x="930" y="70" width="80" height="130"/><rect x="1150" y="90" width="60" height="110"/><rect x="1300" y="50" width="70" height="150"/></g>
+      <g fill="#1a2027"><rect x="0" y="130" width="160" height="70"/><rect x="170" y="110" width="90" height="90"/><rect x="280" y="140" width="140" height="60"/><rect x="440" y="96" width="80" height="104"/><rect x="540" y="150" width="360" height="50"/><rect x="920" y="120" width="100" height="80"/><rect x="1040" y="100" width="90" height="100"/><rect x="1150" y="140" width="150" height="60"/><rect x="1320" y="116" width="120" height="84"/></g>
+    </svg>
   </section>
 </main>
 
-<footer class="px" id="contact">
-  <div class="ft">
-    <div><a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v9M4.5 10h9M9 10v7" stroke="#fff" stroke-width="2" stroke-linecap="square"/><path d="M2 5.5 9 1l7 4.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span style="font-size:18px">TECTON</span></a></div>
-    <div><p class="lab">Company</p><a href="#mission">Mission</a><a href="#updates">Updates</a><a href="#top">Team</a></div>
-    <div><p class="lab">Work with us</p><a href="#contact">Rescue partners</a><a href="#contact">Mentors</a><a href="#contact">Supporters</a></div>
-    <div><p class="lab">Social</p><a href="#contact">X</a><a href="#contact">Instagram</a><a href="#contact">LinkedIn</a></div>
-  </div>
-  <div class="fb">
-    <div><p class="lab">© 2026 TecTon</p><ul><li>Cicada is in development</li><li>Videos and images are placeholders</li></ul></div>
-    <div></div>
-    <div><p class="lab" style="color:var(--mute);margin-bottom:14px">Contact</p><a href="mailto:hello@tecton.example">hello@tecton.example</a></div>
+<footer class="px">
+  <div class="wrap">
+    <div class="ft">
+      <div><a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M5 12h10M10 12v6" stroke="currentColor" stroke-width="2"/><path d="M2.5 6.5 10 2l7.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>TECTON</a><p class="about">A student team building Cicada, sensor seeds that help rescuers find people trapped under collapsed buildings.</p></div>
+      <div><p class="lab">Cicada</p><a href="#how">How it works</a><a href="#parts">System</a><a href="#simulation">Simulation</a><a href="#status">Status</a></div>
+      <div><p class="lab">Work with us</p><a href="mailto:hello@tecton.example">Rescue teams</a><a href="mailto:hello@tecton.example">Mentors</a><a href="mailto:hello@tecton.example">Supporters</a></div>
+      <div><p class="lab">Follow</p><a href="#contact">X</a><a href="#contact">Instagram</a><a href="#contact">LinkedIn</a></div>
+    </div>
+    <div class="fb"><span>© 2026 TecTon</span><span>Cicada is in development. All app screens and results on this page are simulated or illustrative.</span></div>
   </div>
 </footer>
 
+<div class="float off" id="float"><a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+
 <script>
 {
-const W='#fff',D='rgba(255,255,255,.35)';
-const gridbg=`<defs><pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.07)"/></pattern></defs><rect width="400" height="400" fill="url(#gp)"/>`;
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// header goes clear over the sky; floating CTA shows between the hero and the closing section
+const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact');
+let raf=0;
+const onScroll=()=>{raf=0;
+  const hb=hero.getBoundingClientRect().bottom,ct=close.getBoundingClientRect().top;
+  hdr.classList.toggle('clear',hb>140);
+  fl.classList.toggle('off',hb>0||ct<innerHeight);
+  if(tick)tick();
+};
+let tick=null;
+
+// word-by-word reveal
+const rv=$('reveal');
+if(!reduce){
+  const words=[];
+  const wrap=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType!==3){wrap(c);return}
+    const f=document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.textContent=t;words.push(s);f.append(s)});
+    c.replaceWith(f)});
+  wrap(rv);
+  tick=()=>{const r=rv.getBoundingClientRect(),vh=innerHeight;
+    const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*words.length);
+    words.forEach((w,i)=>w.classList.toggle('dim',i>=n))};
+}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+
+// listen waveform: quiet noise with three knock spikes
+let w='';for(let i=0;i<104;i++){const x=10+i*4.8,k=[58,64,70].includes(i);const h=k?90:6+Math.abs(Math.sin(i*1.7)*Math.cos(i*.53))*22;
+  w+=`<path d="M${x.toFixed(1)} ${(130-h).toFixed(1)}V${(130+h).toFixed(1)}" stroke="${k?'#ff5a1f':'rgba(255,255,255,.35)'}"/>`}
+$('wave').innerHTML=w;
+
+// system tiles: line drawings
+const W='#fff',D='rgba(255,255,255,.35)',S='#ff5a1f';
+const bg=`<defs><pattern id="tp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs><rect width="400" height="500" fill="url(#tp)"/>`;
 const art={
-seed:`${gridbg}<g transform="rotate(-38 200 200)"><rect x="186" y="90" width="28" height="170" rx="6" fill="none" stroke="${W}" stroke-width="2"/><path d="M200 260v60M170 262h60" stroke="${W}" stroke-width="2"/><path d="M186 110l-30-34M214 110l30-34" stroke="${W}" stroke-width="2"/><path d="M200 90V30" stroke="${W}" stroke-width="1.5"/><rect x="192" y="190" width="16" height="30" fill="${W}" opacity=".85"/></g>`,
-drone:`${gridbg}<g transform="translate(200 130)" stroke="${W}" stroke-width="2" fill="none"><rect x="-34" y="-10" width="68" height="20" rx="6"/><path d="M-34 0h-50M34 0h50"/><ellipse cx="-96" cy="-12" rx="36" ry="5"/><ellipse cx="96" cy="-12" rx="36" ry="5"/><path d="M-16 10l-10 24M16 10l10 24"/></g><path d="M200 175v150" stroke="${D}" stroke-width="2" stroke-dasharray="4 8"/><g fill="${W}"><rect x="194" y="210" width="12" height="34" rx="3"/><rect x="194" y="290" width="12" height="34" rx="3" opacity=".55"/></g>`,
-listen:`${gridbg}<path d="M0 270h400" stroke="${W}" stroke-width="2"/>${[50,95,140,185].map((r,i)=>`<path d="M${200-r} 270a${r} ${r*.6} 0 0 1 ${2*r} 0" fill="none" stroke="${W}" stroke-opacity="${.9-i*.2}" stroke-width="2"/>`).join('')}<g fill="${W}"><rect x="72" y="232" width="12" height="38" rx="3"/><rect x="316" y="232" width="12" height="38" rx="3"/><circle cx="200" cy="300" r="8"/></g>`,
-app:`${gridbg}<rect x="70" y="80" width="260" height="240" rx="12" fill="none" stroke="${W}" stroke-width="2"/>${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${95+c*110}" y="${105+r*70}" width="100" height="58" rx="6" fill="${r==1&&c==0?'rgba(255,255,255,.9)':'none'}" stroke="${W}" stroke-width="1.5"/>`).join('')).join('')}`,
-trench:`${gridbg}<path d="M0 160h140l30 200h60l30-200h140" fill="none" stroke="${W}" stroke-width="2"/><path d="M140 160l-8 30" stroke="${W}" stroke-width="1.5" stroke-dasharray="3 4"/><g fill="${W}"><rect x="92" y="126" width="12" height="34" rx="3"/><rect x="296" y="126" width="12" height="34" rx="3"/></g><path d="M80 110q18-12 36 0M284 110q18-12 36 0" fill="none" stroke="${W}" stroke-width="1.5"/>`};
-const tiles=[['seed','Cicada Seed','Small sensors that listen through the ground'],['drone','Drone Drop','Placed from the air, no one on the pile'],['listen','Quiet Listening','Hears survivors knocking for help'],['app','Cicada App','One clear view of where to search'],['trench','Trench Watch','Early warning for crews in trenches'],[null,'See It Work','Demo video coming soon']];
-const arr=`<svg class="arr" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 16 16 6M8 6h8v8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`;
-document.getElementById('products').innerHTML=tiles.map(t=>`<a class="tile" href="#mission">${t[0]?`<svg class="art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[t[0]]}</svg>`:`<div class="ph"><span class="tag"><i></i>Video placeholder</span></div>`}${arr}<div class="cap"><h3>${t[1]}</h3><div class="desc"><span>${t[2]}</span></div></div></a>`).join('');
-// mission row drawings, dark on slab grey
-const K='#111';
-let r='';const pos=[[40,60],[180,40],[320,70],[460,50]];
-pos.forEach(([x,y],i)=>{r+=`<rect x="${x}" y="${y}" width="110" height="${200-y}" fill="none" stroke="${K}" stroke-opacity=".5" stroke-width="1.5"/>`;});
-r+=`<path d="M300 260l20-80 30 20 25-40 25 30 30-10 20 80z" fill="${K}" fill-opacity=".85"/>`;
-r+=[0,1,2].map(i=>`<circle cx="372" cy="150" r="${30+i*28}" fill="none" stroke="${K}" stroke-opacity="${.7-i*.2}" stroke-width="1.5"/>`).join('');
-r+=`<circle cx="372" cy="150" r="5" fill="${K}"/>`;
-document.getElementById('art-rescue').innerHTML=r;
-let s=`<path d="M0 100h220l20 160h120l20-160h220" fill="none" stroke="${K}" stroke-width="2"/><path d="M220 100l-26 160" stroke="${K}" stroke-opacity=".4" stroke-dasharray="4 5"/>`;
-s+=[120,170,430,480].map(x=>`<rect x="${x-5}" y="70" width="10" height="30" fill="${K}"/>`).join('');
-s+=`<g fill="none" stroke="${K}" stroke-width="1.5"><path d="M150 52q15-10 30 0"/><path d="M140 40q25-18 50 0" stroke-opacity=".5"/></g>`;
-s+=`<path d="M285 255v-40m0 0l-12 10m12-10 12 10" stroke="${K}" stroke-width="2" fill="none"/>`;
-document.getElementById('art-safety').innerHTML=s;
+seed:`<g transform="rotate(-30 200 230)" stroke="${W}" stroke-width="2" fill="none"><rect x="178" y="110" width="44" height="190" rx="22"/><path d="M200 300v50M176 312l-24 20M224 312l24 20M200 110V60"/><circle cx="200" cy="56" r="5" fill="${W}"/><path d="M188 160h24M188 176h24M188 192h24" stroke="${D}"/></g><circle cx="200" cy="230" r="7" fill="${S}"/>`,
+drone:`<g transform="translate(200 150)" stroke="${W}" stroke-width="2" fill="none"><rect x="-36" y="-11" width="72" height="22" rx="7"/><path d="M-36 0h-52M36 0h52"/><ellipse cx="-100" cy="-12" rx="38" ry="5"/><ellipse cx="100" cy="-12" rx="38" ry="5"/></g><path d="M200 172v220" stroke="${D}" stroke-width="2" stroke-dasharray="3 8"/><g fill="${S}"><circle cx="200" cy="250" r="6"/><circle cx="200" cy="330" r="6" opacity=".5"/></g>`,
+app:`<rect x="80" y="110" width="240" height="290" rx="22" fill="none" stroke="${W}" stroke-width="2"/><rect x="100" y="140" width="200" height="150" rx="8" fill="none" stroke="${D}"/><circle cx="220" cy="210" r="34" fill="${S}" opacity=".25"/><circle cx="220" cy="210" r="6" fill="${S}"/><g fill="${W}" opacity=".7"><circle cx="140" cy="170" r="3.5"/><circle cx="260" cy="170" r="3.5"/><circle cx="150" cy="260" r="3.5"/><circle cx="270" cy="255" r="3.5"/></g><rect x="100" y="310" width="200" height="34" rx="8" fill="${W}"/><rect x="100" y="354" width="130" height="10" rx="5" fill="${D}"/>`,
+trench:`<path d="M0 200h130l30 210h80l30-210h130" fill="none" stroke="${W}" stroke-width="2"/><path d="M130 200l-10 36M270 200l10 36" stroke="${D}" stroke-width="1.5" stroke-dasharray="3 4"/><g fill="${S}"><circle cx="90" cy="192" r="6"/><circle cx="310" cy="192" r="6"/></g><g fill="none" stroke="${S}" stroke-width="1.5"><path d="M72 160q18-14 36 0"/><path d="M292 160q18-14 36 0"/></g><g fill="${W}"><circle cx="200" cy="330" r="9"/><rect x="192" y="340" width="16" height="40" rx="4"/></g>`};
+const tiles=[['seed','Cicada seed','A small sensor that listens through rubble'],['drone','Drone drop','Seeds placed from the air, no one on the pile'],['app','Cicada app','One clear place for the team to search'],['trench','Trench Watch','Early warning for crews working in trenches']];
+const arr=`<svg class="arr" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`;
+$('tiles').innerHTML=tiles.map(t=>`<a class="tile" href="#how"><svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${art[t[0]]}</svg>${arr}<div class="cap"><h3>${t[1]}</h3><div class="desc"><span>${t[2]}</span></div></div></a>`).join('');
 }
 </script>
 </body>
