@@ -1,17 +1,17 @@
 ---
-version: 1
+version: 2
 slug: "index-html"
 primary_target: "index.html"
-related_targets: []
+related_targets: ["seeds.html"]
 ---
 
-Scope: index.html, the whole TecTon site. Mode: Persuade.
-Audience: rescue organisations, mentors, supporters. Action: email hello@tecton.example to work with the team. Proof: simulation only, every figure labelled simulated. Constraints: overview only, no military use, no logos/wording/images from anduril.com or cluely.com, no video.
+Scope: index.html (home) and seeds.html (product page), the whole TecTon site. Mode: Persuade.
+Audience: rescue organisations, mentors, supporters. Action: email hello@tecton.example to work with the team. Proof: renders of the two seeds made from the team's own CAD, labelled as renders of concept designs. No app, no simulation, no numbers, no specs, no status, no progress on the home page. Constraints: idea and appearance only; Cicada is for soil and sand, Onyx for collapsed buildings; no military use; no logos, wording or images from anduril.com or cluely.com; no video; no generated imagery.
 
 ## Direction contract
-THESIS: Show Cicada working instead of filming it. Refuses the placeholder-video hardware page; the app at work is the proof.
-OWN-WORLD: Dawn-after-a-collapse. Hero is a dusty dawn sky (steel blue into haze) over a dark slate skyline with one broken building; then near-black industrial bands, a slab-grey band and a paper band. One accent: rescue hi-vis orange #ff5a1f for signals only. Rounded white app windows with soft offset shadows float over the sky; serif display (Instrument Serif) for headlines, Inter Tight for UI, JetBrains Mono only for sensor readouts.
-STORY: Visitor learns what Cicada is in the hero, sees the app find a knock, follows drop, listen, locate, sees the parts, the simulated run and status, then emails.
-FIRST VIEWPORT: centred serif headline over the sky, one line of subcopy, orange "Work with us" pill and "How it works" link; skyline with drone dropping seeds at the bottom; the app window rising into the fold.
-FORM: Anduril structure (thin fixed header, full-bleed bands, part tiles, mission rows, updates, dense footer) carrying Cluely surfaces (sky hero, serif, floating app mockups, word-by-word scroll reveal, sticky CTA pill). seed: none (pinned) "Use andruil's format mixed with cluely's since we don't have any demo videos yet."
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+THESIS: Two seeds, two kinds of ground. A visitor should understand the idea and know what each seed looks like within one scroll.
+OWN-WORLD: A clear sky over open ground. A steel-blue sky fades through haze into pale paper; crisp studio renders of Cicada and Onyx stand in it. One accent: rescue hi-vis orange #ff5a1f, used for the pill and signals only. Instrument Serif for every headline, Inter Tight for everything else.
+STORY: Home: headline and the two seeds in the sky; one statement about placing many listening points from a safe distance; two cards, each seed in its own ground; email. Product page: each seed in the studio and in its ground with short notes; how the ground carries a knock; how a search would work; Trench Watch; email.
+FIRST VIEWPORT: centred serif headline over the sky, one sentence of subcopy, orange "Work with us" pill and "Meet the seeds" link, Cicada and Onyx rising into place below.
+FORM: Anduril structure (thin fixed header, product page with sticky sub-nav, full-width blocks, dense footer) in the owner's words for the look: "light, airy" sky gradients, crisp product imagery, calm type, generous spacing. seed: none (pinned) "Use andruil's format mixed with cluely's since we don't have any demo videos yet."
+FINISH: unreviewed and undocumented is unfinished; every shipping raster is a Blender render of the CAD and is tagged "Render" where it shows a scene.
