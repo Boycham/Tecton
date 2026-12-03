@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-_Facts from the project's Obsidian vault (Overview, Prototype design, Shallow seed study, CO2 Footed Slim, Quake seed (Rubble Puck), Simulator results, Trench wall watch, Decisions) and the user's corrections of 2026-12-03._
+_Authoritative website brief supplied by the user (from the Figma Make file, 2026-12-03)._
 
 ## Platform
 
@@ -17,46 +17,42 @@ Static HTML/CSS/JS in one `index.html`, no build step (existing codebase). Fonts
 - Urban search-and-rescue teams (fire departments, national task forces) who might trial the seeds.
 - Mentors, supporters and possible partners judging whether a student team's idea is worth backing.
 
-## Product Purpose
+## Company and Product Purpose
 
-TecTon is a student team designing drone-placed sensor seeds that listen for people trapped underground and help rescuers decide where to dig. A drone places many listening points in minutes, so the team can listen to a whole site from a safe distance instead of carrying a few sensors onto an unstable pile.
+TecTon is an early-stage UCLA student startup. It is designing small sensor seeds that can be dropped from a drone or placed by hand. The seeds push into or sit against the ground, silently listen for vibrations from people trapped beneath collapsed ground or buildings, and help rescuers decide where to dig.
 
 ## The two seeds
 
-**Cicada** (CAD name: Footed Slim). For soil, sand and loose fill; it does not work on concrete slabs.
-- Aluminium tube body with a finned tail cap, 70 mm foot plate that stops it at the surface, 50 mm steel spike that couples it to the ground, steel weight low down.
-- SM-24 geophone (needs to stand within about 10° of upright), tilt sensor, LoRa radio, 18650 cell.
-- CAD: 202 mm long, about 261 g. Released from a 5 m hover, about 12 J at impact (under the FAA Category 2 limit of 14.9 J).
-- CO₂ version: no geophone; a hollow 100 mm spike sniffs soil gas for breath (SCD-41), about 195 g, 252 mm.
-- Trench Watch: Cicadas hand-placed on the lip of a trench track wall tilt to warn crews before a wall comes down (simulation only).
+**Cicada.** A slim, tube-shaped aluminium seed with a bottom spike, four tail fins and a short wire antenna. It is for soil, sand and trench edges. In Trench Watch, a line of Cicadas along a trench lip warns before a wall collapses.
 
-**Onyx** (CAD name: Rubble Puck). For collapsed buildings: slabs, wood, steel, brick and concrete piles.
-- Two-faced orange puck, 100 × 46 mm, about 418 g; works either face down.
-- Steel core plate; three hardened points on each face sit firm like a tripod; magnet rings grip steel.
-- Omnidirectional geophone (any angle), piezo contact mic, air mic, a solenoid knocker that taps three times so every puck can listen for the answer, two 18650 cells, antenna in the rim seam, LED on each face.
-- Released from a 1–2 m hover (about 4–8 J). Concept CAD only.
+**Onyx.** A flat, round, two-faced puck with spiked points. It is for earthquake rubble and collapsed buildings.
 
-## Capabilities and Constraints
+## Authoritative Visual References
 
-- Status: software only. Browser simulator (v10), CAD for both seeds, priced parts list. No hardware built, no flights. Next: build the first five Cicada seeds (four listening, one CO₂) and bench-test them.
-- **There is no app.** The simulator is the only software with a screen. Never show an app UI as if it exists.
-- Civilian rescue and safety only on the website; military use is left out (ITAR, dual use, a minor on the team).
-- Placeholder contact: hello@tecton.example. Social links are placeholders. No domain yet.
+The user-supplied CAD overview PNGs are the visual source of truth for future product renders. They live in the Figma Make file (not in this repo):
 
-## Evidence on Hand
+- `cicada-cad-overview.png`: Cicada side profile, pointed nose, body, foot and four-fin tail assembly.
+- `onyx-exterior-section.png`: Onyx rounded orange exterior, contact points and side section.
+- `onyx-internal-halves.png`: Onyx circular plan views.
+- `onyx-cad-overview.png`: combined Onyx exterior, section and plan overview.
+- `tecton-logo.png`: official TecTon brand sheet (fault-split tectonic hexagon mark in dark and light colorways, extended `TECTON` wordmark lockup, and small-scale icon reference).
 
-All results are from an uncalibrated simulator: directions, not promises. Label every figure as simulated.
-- Hand-planted demo in a sand plot, 4 seeds 3 m apart: 88% within 0.5 m (soft soil 62%).
-- Nine collapsed 3-storey houses, 144 seeds: right house 76% (Cicada) and 84% (Onyx, idealised); within 2 m only 12% and 21%. Good at picking the building, weak at pinpointing.
-- Footsteps heard about 13 m away in rubble, 19 m in sand, 30 m in wet soil on a quiet site.
-- Trench Watch: 30 s+ warning in 32% of simulated collapses with the current tilt chip, 60% with a quieter ADXL355.
-- No photos, demo videos, field tests, customers, partners, testimonials or press exist. Never invent them.
+Use these references for silhouette and visible exterior geometry only. Do not expose their dimensions, component labels or internal specifications on the public website.
+
+## Website Rules
+
+- Keep the product story at overview level.
+- Do not publish numbers, specifications, accuracy figures, simulation results, prices, or progress/status.
+- There is no app. Never show app screens.
+- Present TecTon only in civilian rescue and safety contexts; never suggest military use.
+- Use the placeholder contact email `hello@tecton.example`.
+- Explain the workflow simply: drop the seeds, listen for survivor vibrations, then locate the spot to dig first.
 
 ## Product Principles
 
-- Say only what has been done: designed and simulated, not built or field-proven.
-- Rescuer safety is as important as speed.
-- Plain language a rescue coordinator can scan quickly.
+- Rescue-focused, plain language that a coordinator can scan quickly.
+- Calm, consistent typography.
+- Anduril-style dark bands and bold product tiles, balanced with a soft dawn-sky hero and serif headlines.
 
 ## Accessibility & Inclusion
 
