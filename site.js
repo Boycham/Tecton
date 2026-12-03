@@ -13,28 +13,13 @@ function chunks(id,x,y,w,h,n,fills,smin,smax,seed){const r=rng(seed);let s='';fo
 // a row of city blocks with windows
 function city(id,y0,hmin,hmax,fill,win,lit,gap,seed,skip){const r=rng(seed);let s='',x=-10;while(x<1450){const w=38+r()*70,h=hmin+r()*(hmax-hmin);if(!(skip&&x+w>skip[0]&&x<skip[1])){s+=`<rect x="${f(x)}" y="${f(y0-h)}" width="${f(w)}" height="${f(h+60)}" fill="${fill}"/>`;if(win)for(let wy=y0-h+10;wy<y0-8;wy+=14)for(let wx=x+7;wx<x+w-9;wx+=11)s+=`<rect x="${f(wx)}" y="${f(wy)}" width="5" height="7" fill="${r()<lit?'rgba(255,226,180,.55)':win}"/>`;if(r()<.25)s+=`<rect x="${f(x+w*.3)}" y="${f(y0-h-14)}" width="3" height="14" fill="${fill}"/>`}x+=w+gap*r()}put(id,s)}
 
-// hero
-city('h-far',470,150,300,'#93a5ba',null,0,6,11);
-city('h-mid',470,80,210,'#2f3a46','rgba(160,180,200,.12)',.06,24,7,[760,1200]);
-chunks('h-rub',820,410,360,56,70,['#1f262e','#2a333c','#343e48','#3b2f2a'],4,12,5);
-dots('h-soil',0,476,700,44,260,['rgba(255,230,200,.10)','rgba(0,0,0,.25)'],.6,1.8,3);
-const cic=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-3" y="-34" width="6" height="34"/><path d="M-3-34l-9 3v6l9-1zM3-34l9 3v6l-9-1z"/><path d="M0-34v-14" stroke="${c}" stroke-width="1.2"/><rect x="-8" y="-2" width="16" height="2.5"/><circle cx="0" cy="-20" r="1.6" fill="#ff5a1f"/></g>`;
-put('h-cic',[[160,470],[330,468],[500,470]].map(([x,y],i)=>cic(x,y,1.6,'#141a20')+`<circle class="ring" cx="${x}" cy="${y-30}" r="10" fill="none" stroke="#ff5a1f" stroke-width="1.4" style="animation-delay:${i*.9}s"/>`).join(''));
-const onyx=(x,y)=>`<g><ellipse cx="${x}" cy="${y}" rx="11" ry="4.5" fill="#ff5a1f"/><path d="M${x-11} ${y}h22" stroke="#7a2a08" stroke-width="1.2"/><circle class="ring" cx="${x}" cy="${y-2}" r="10" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></g>`;
-put('h-onyx',onyx(916,334)+onyx(1086,394)+onyx(960,412));
-
-// drawing grounds
-dots('c-soil',0,456,460,184,520,['rgba(255,220,170,.22)','rgba(255,220,170,.12)','rgba(0,0,0,.4)'],.6,2.2,21);
-chunks('c-soil',0,470,460,160,22,['rgba(255,255,255,.08)','rgba(255,220,170,.1)'],3,7,22);
-dots('o-slab',120,300,540,36,260,['rgba(255,255,255,.18)','rgba(0,0,0,.35)','rgba(255,255,255,.08)'],.6,2.4,31);
-
 // soil cross-section
 dots('x-soil',0,122,640,56,420,['#6f5c44','#a28a68','#5b4b38'],.7,2.2,41);
 dots('x-soil',0,180,640,132,900,['#c4ad80','#e6d4ab','#b39b6e'],.5,1.6,42);
 dots('x-soil',0,316,640,104,380,['#857456','#b2a17e','#6e6047'],.6,2,43);
 chunks('x-soil',0,140,640,270,26,['#8f8c86','#7a776f','#a5a29a'],4,10,44);
 put('x-soil','<g fill="none" stroke="#5b4b38" stroke-width="1"><path d="M70 122c4 16-2 26 6 40"/><path d="M420 122c-6 14 4 22-2 36"/><path d="M560 120c2 12 8 18 4 30"/></g>');
-const cicX=x=>`<g transform="translate(${x} 120)"><path d="M-2 0v26l2 5 2-5V0z" fill="#3b3f45"/><rect x="-14" y="-3" width="28" height="3" fill="#0f141a"/><rect x="-6" y="-60" width="12" height="57" rx="2" fill="#0f141a"/><path d="M-6-60l-12 4v10l12-2zM6-60l12 4v10l-12-2z" fill="#0f141a"/><path d="M0-60v-18" stroke="#0f141a" stroke-width="1.4"/><circle cx="0" cy="-30" r="2.2" fill="#ff5a1f"/></g>`;
+const cicX=x=>`<g transform="translate(${x} 120)"><path d="M-2 0v26l2 5 2-5V0z" fill="#3b3f45"/><rect x="-14" y="-3" width="28" height="3" fill="#2b3036"/><rect x="-6" y="-60" width="12" height="57" rx="2" fill="#a7adb3"/><path d="M-6-60l-12 4v10l12-2zM6-60l12 4v10l-12-2z" fill="#e8673a"/><path d="M0-60v-18" stroke="#2b3036" stroke-width="1.4"/><circle cx="0" cy="-30" r="2.2" fill="#ff5a1f"/></g>`;
 put('x-cic',cicX(110)+cicX(300)+cicX(520));
 
 // rubble cross-section
@@ -46,17 +31,13 @@ const onyX=(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-15}" y="
 put('x-onyx',onyX(180,175,5.3)+onyX(400,195,5.3)+onyX(82,120,0));
 
 // step illustrations
-dots('s-soil',0,252,190,48,160,['rgba(255,230,200,.18)','rgba(255,230,200,.08)'],.6,1.6,61);
-{const r=rng(62);let w='';for(let i=0;i<70;i++){const x=24+i*5,k=[50,56,62].includes(i),h=k?46:3+r()*12;w+=`<path d="M${x} ${f(196-h)}V${f(196+h)}" stroke="${k?'#ff5a1f':'rgba(255,255,255,.4)'}"/>`}put('s-wave',w)}
+dots('s-soil',0,252,190,48,160,['rgba(110,92,68,.35)','rgba(110,92,68,.18)'],.6,1.6,61);
+{const r=rng(62);let w='';for(let i=0;i<70;i++){const x=24+i*5,k=[50,56,62].includes(i),h=k?46:3+r()*12;w+=`<path d="M${x} ${f(196-h)}V${f(196+h)}" stroke="${k?'#ff5a1f':'rgba(15,20,26,.35)'}"/>`}put('s-wave',w)}
 
 // trench
 dots('t-soil',0,124,640,276,700,['#9c8869','#c8b592','#8a7759'],.6,1.9,71);
-const cicT=x=>`<g transform="translate(${x} 120)"><rect x="-10" y="-2" width="20" height="2" fill="#0f141a"/><rect x="-4" y="-40" width="8" height="38" rx="1.5" fill="#0f141a"/><path d="M-4-40l-8 3v7l8-1zM4-40l8 3v7l-8-1z" fill="#0f141a"/><circle cx="0" cy="-22" r="1.8" fill="#ff5a1f"/></g>`;
+const cicT=x=>`<g transform="translate(${x} 120)"><rect x="-10" y="-2" width="20" height="2" fill="#2b3036"/><rect x="-4" y="-40" width="8" height="38" rx="1.5" fill="#a7adb3"/><path d="M-4-40l-8 3v7l8-1zM4-40l8 3v7l-8-1z" fill="#e8673a"/><circle cx="0" cy="-22" r="1.8" fill="#ff5a1f"/></g>`;
 put('t-cic',`<g transform="rotate(4 192 120)">${cicT(192)}</g>`+cicT(440));
-
-// closing skyline
-city('c-sky',200,40,150,'#93a5ba',null,0,10,81);
-city('c-sky',200,30,110,'#1a2027','rgba(160,180,200,.1)',.08,40,82);
 
 // header state, floating CTA, word reveal
 const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact'),rv=$('reveal'),sky=hero.classList.contains('hero');
