@@ -4,65 +4,366 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="TecTon is a student team developing drone-placed sensor seeds: Cicada for soil and sand, and Onyx for collapsed buildings. They listen for people knocking so rescuers know where to dig.">
-<meta name="theme-color" content="#7f9dc0">
-<title>TecTon</title>
+<meta name="theme-color" content="#7b9bc0">
+<title>Simple Sensor Seeds, Dropped by Drone · TecTon</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cstyle%3E.l%7Bfill:%23121416%7D@media(prefers-color-scheme:dark)%7B.l%7Bfill:%23ebeae4%7D%7D%3C/style%3E%3Cpath class='l' d='M47.9 4.3 66.6 15.2 52.1 38.8 60 50.3 40 63.3 28.5 81.5 9.8 70.6V26.4Z'/%3E%3Cpath fill='%23ff6a1a' d='M71.8 18.8 90.2 29.7V72.7L52.1 95.7 33.4 84.8 45.8 65.4 65.7 53.6 58.2 39.1Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <pattern id="hatchO" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V6" stroke="rgba(255,90,31,.55)" stroke-width="1"/></pattern>
+    <linearGradient id="slabG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b3b7b8"/><stop offset="1" stop-color="#8f9496"/></linearGradient>
+  </defs>
+</svg>
 
 
-<header class="px" id="hdr">
-  <a class="logo" href="index.html" aria-label="TecTon home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M5 12h10M10 12v6" stroke="currentColor" stroke-width="2"/><path d="M2.5 6.5 10 2l7.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>TECTON</a>
-  <nav aria-label="Main"><a href="seeds.html#cicada">Cicada</a><a href="seeds.html#onyx">Onyx</a><a href="seeds.html#how">How it works</a><a href="seeds.html#trench">Trench Watch</a></nav>
+<header class="px clear" id="hdr">
+  <a class="logo" href="#top" aria-label="TecTon home">
+    <svg class="logo-mark" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M47.9 4.3 66.6 15.2 52.1 38.8 60 50.3 40 63.3 28.5 81.5 9.8 70.6V26.4Z" fill="currentColor"/>
+      <path d="M71.8 18.8 90.2 29.7V72.7L52.1 95.7 33.4 84.8 45.8 65.4 65.7 53.6 58.2 39.1Z" fill="#ff6a1a"/>
+    </svg>
+    <svg class="logo-word" width="96" height="11" viewBox="0 0 229 26" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt" stroke-linejoin="miter">
+        <path d="M0 1.5h30M15 1.5V26"/>
+        <path d="M66 1.5H41.5v23H66M41.5 13h22"/>
+        <path d="M104 8.2V6.8c0-3.2-2.6-5.3-6.4-5.3H83.4c-3.8 0-6.4 2.1-6.4 5.3v12.4c0 3.2 2.6 5.3 6.4 5.3h14.2c3.8 0 6.4-2.1 6.4-5.3v-1.4"/>
+        <path d="M114.5 1.5h30M129.5 1.5V26"/>
+        <rect x="155.5" y="1.5" width="30" height="23" rx="5.6"/>
+      </g>
+      <path d="M197.5 26V0h3.1l25.3 21.8V0h3v26h-3.1L200.5 4.2V26Z" fill="currentColor"/>
+    </svg>
+    <span class="sr-only">TECTON</span>
+  </a>
+  <nav aria-label="Main"><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#how">How it works</a><a href="#trench" data-open="trench">Trench Watch</a></nav>
   <div class="hr"><a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
 </header>
 
 <main id="top">
   <section class="hero" id="hero" aria-labelledby="h1">
-    <div class="hcopy px">
-      <h1 id="h1">Sensor seeds that <em>listen</em> for people trapped underground</h1>
-      <p class="hsub">TecTon is a student team developing two drone-placed seeds that listen for knocking, so rescuers know where to dig.</p>
-      <div class="hact">
-        <a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <a class="tlink" href="seeds.html">Meet the seeds</a>
+    <div class="hero-stage" id="hero-stage">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="sky-mist sky-mist-a"></div>
+        <div class="sky-mist sky-mist-b"></div>
       </div>
-    </div>
-    <div class="duo px">
-      <figure class="pd pd-c"><img src="img/cicada.webp" alt="Cicada: an aluminium tube with four orange fins and a dark cap at the top, a dark foot plate near the bottom and a steel spike below it" width="505" height="863"><figcaption><b>Cicada</b><span>Soil and sand</span></figcaption></figure>
-      <figure class="pd pd-o"><img src="img/onyx.webp" alt="Onyx: a round, bright orange puck with three small steel points on its face" width="618" height="489"><figcaption><b>Onyx</b><span>Collapsed buildings</span></figcaption></figure>
+      <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-models" id="hero-models">
+        <figure class="hmodel hmodel-cicada" id="hm-cicada">
+          <div class="hm-rings" id="rings-cicada" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="hm-shadow" id="sh-cicada" aria-hidden="true"></div>
+          <img src="img/cicada.webp" alt="Cicada: an aluminium tube with four orange fins and a dark cap at the top, a dark foot plate near the bottom and a steel spike below it" width="505" height="863" fetchpriority="high">
+          <figcaption id="cap-cicada"><b>Cicada</b><span>Soil, sand &amp; trench edges</span></figcaption>
+        </figure>
+
+        <figure class="hmodel hmodel-onyx" id="hm-onyx">
+          <div class="hm-rings" id="rings-onyx" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="hm-shadow" id="sh-onyx" aria-hidden="true"></div>
+          <div class="onyx-pair">
+            <img class="onyx-air" id="onyx-air" src="img/onyx_tilt.webp" alt="" aria-hidden="true" width="760" height="726" fetchpriority="high">
+            <img class="onyx-rest" id="onyx-rest" src="img/onyx.webp" alt="Onyx: a round, bright orange puck with three small steel points on its face" width="618" height="489" fetchpriority="high">
+          </div>
+          <figcaption id="cap-onyx"><b>Onyx</b><span>Collapsed buildings &amp; rubble</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="hcopy px" id="hero-copy">
+        <p class="eyebrow">UCLA student rescue hardware</p>
+        <h1 id="h1">Simple seeds, <em>dropped by drone.</em></h1>
+        <p class="hsub">Small ground sensors push into soil or settle on rubble, silently listening for vibrations from survivors so rescuers know where to dig first.</p>
+        <div class="hact">
+          <a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="ghost-pill" href="#seeds">Meet Cicada &amp; Onyx</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+        <span>Scroll to drop the seeds</span>
+        <svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 6.5 8 10.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
     </div>
   </section>
 
-  <section class="state px" aria-label="Why seeds">
-    <div class="wrap"><p class="reveal" id="reveal">Today, rescuers carry a few listening sensors onto the pile by hand. We want a drone to place many of them in minutes, so the whole site can be heard <em>from a safe distance</em>.</p></div>
+  <section class="state px" id="state" aria-label="Why sensor seeds">
+    <div class="wrap">
+      <p class="reveal" id="reveal">Today, rescuers carry a few listening sensors onto an unstable pile by hand. We are designing simple seeds a drone can scatter across a site, so teams can hear beneath the ground <em>from a safe distance</em>.</p>
+    </div>
+  </section>
+
+  <section class="dark-shell px" id="how" aria-labelledby="ops-h">
+    <div class="dark-panel wrap" data-reveal>
+      <div class="dark-head">
+        <div>
+          <p class="lab sec-kicker">How it works</p>
+          <h2 id="ops-h">Drop. Listen. <em>Locate.</em></h2>
+        </div>
+        <div class="dark-models" aria-hidden="true">
+          <img class="dm-cicada" src="img/cicada_low.webp" alt="" width="479" height="921" loading="lazy">
+          <img class="dm-onyx" src="img/onyx_tilt.webp" alt="" width="760" height="726" loading="lazy">
+        </div>
+      </div>
+
+      <div class="ops-grid">
+        <article class="op-card">
+          <div class="op-head">
+            <span class="op-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 2v11m0 0-3.5-3.5M10 13l3.5-3.5M3 16.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lab">Drop</span>
+          </div>
+          <h3>Scatter across the site</h3>
+          <p>A drone releases seeds over loose ground or collapsed rubble—or crews place them by hand where needed.</p>
+        </article>
+        <article class="op-card">
+          <div class="op-head">
+            <span class="op-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 10h2.5l2-4.5 3 9 2.5-6.5L14.5 10H17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="lab">Listen</span>
+          </div>
+          <h3>Sense faint vibrations</h3>
+          <p>Coupled directly to soil or broken concrete, every seed goes quiet and listens for tapping and movement below.</p>
+        </article>
+        <article class="op-card">
+          <div class="op-head">
+            <span class="op-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="lab">Locate</span>
+          </div>
+          <h3>Show where to dig first</h3>
+          <p>Vibrations reaching nearby seeds point rescue teams toward the spot that needs attention first.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="teaser px" id="seeds" aria-labelledby="seeds-h">
     <div class="wrap">
-      <div class="sech"><h2 id="seeds-h">Two seeds for two kinds of ground</h2><p>Loose ground and broken concrete carry sound differently, so each gets its own seed.</p></div>
+      <div class="sech" data-reveal>
+        <div>
+          <p class="lab sec-kicker">The sensor seeds</p>
+          <h2 id="seeds-h">Two seeds for two kinds of ground</h2>
+        </div>
+        <p>Loose earth and shattered concrete carry vibration differently, so each rescue site gets a dedicated seed. Select either card to open its design notes and ground cross-section.</p>
+      </div>
       <div class="tcards">
-        <a class="tcard" href="seeds.html#cicada"><div class="art"><img src="img/soil-1440.webp" srcset="img/soil-1440.webp 1440w, img/soil.webp 2880w" sizes="(max-width:760px) 100vw, (max-width:1060px) 60vw, 820px" alt="Cicada planted in sandy ground at dusk" width="2880" height="1440" loading="lazy"><span class="tag">Render</span></div><div class="tx"><h3>Cicada</h3><p class="for">For <span>soil, sand and loose fill</span></p><p>A finned dart that plants a steel spike in the ground and listens through it for tapping and footsteps.</p><span class="tlink">See Cicada</span></div></a>
-        <a class="tcard" href="seeds.html#onyx"><div class="art"><img src="img/rubble-1440.webp" srcset="img/rubble-1440.webp 1440w, img/rubble.webp 2880w" sizes="(max-width:760px) 100vw, (max-width:1060px) 60vw, 820px" alt="Onyx resting on a broken concrete slab among rubble" width="2880" height="1440" loading="lazy"><span class="tag">Render</span></div><div class="tx"><h3>Onyx</h3><p class="for">For <span>collapsed buildings</span></p><p>A two-faced puck that sits firm on broken slabs, knocks to call out, and listens for the answer.</p><span class="tlink">See Onyx</span></div></a>
+        <article class="seed-shell" id="cicada" data-reveal>
+          <button class="tcard" id="cicada-btn" type="button" aria-expanded="false" aria-controls="drawer-cicada" data-toggle="cicada">
+            <span class="art">
+              <img class="art-scene" src="img/soil-1440.webp" srcset="img/soil-1440.webp 1440w, img/soil.webp 2880w" sizes="(max-width:760px) 100vw, (max-width:1060px) 60vw, 680px" alt="Cicada planted in sandy ground at dusk" width="2880" height="1440" loading="lazy">
+              <span class="art-cutout" aria-hidden="true"><img src="img/cicada_low.webp" alt="" width="479" height="921" loading="lazy"></span>
+              <span class="tag">Render</span>
+            </span>
+            <span class="tx">
+              <span class="card-title">Cicada</span>
+              <span class="for">For <span>soil, sand and trench edges</span></span>
+              <span class="card-desc">A slim aluminium body with four tail fins, a surface foot plate, a bottom spike, and a short wire antenna—built to plant nose-down into loose earth and listen below.</span>
+              <span class="card-toggle">
+                <span class="ct-open">Show Cicada details</span>
+                <span class="ct-close">Hide Cicada details</span>
+                <span class="ct-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+
+          <div class="drawer seed-drawer" id="drawer-cicada" role="region" aria-labelledby="cic-detail-h" aria-hidden="true" inert>
+            <div class="drawer-clip">
+              <div class="sd-body">
+                <div class="sd-intro">
+                  <div class="sd-copy">
+                    <p class="lab sec-kicker">How Cicada lands &amp; couples</p>
+                    <h4 id="cic-detail-h">Planted nose-down to listen through loose earth</h4>
+                    <p>Released from a drone or placed by hand, Cicada’s four tail fins keep it upright so the steel spike drives into soil or sand while the circular foot stops it cleanly at the surface.</p>
+                  </div>
+                  <figure class="sd-studio">
+                    <img src="img/cicada_low.webp" alt="Cicada seen from low down: the dark foot plate, the steel spike below it and the orange fins above" width="479" height="921" loading="lazy">
+                  </figure>
+                </div>
+
+                <div class="sd-notes">
+                  <p class="note"><b>Made for loose ground.</b> The bottom spike couples Cicada firmly into soil, sand and loose fill.</p>
+                  <p class="note"><b>Drone or hand placed.</b> Teams can scatter seeds across open ground from the air or set them by hand.</p>
+                  <p class="note"><b>Trench Watch role.</b> Placed along an open trench lip, the same seed warns crews of wall movement.</p>
+                </div>
+
+                <figure class="dp-diagram">
+                  <svg viewBox="0 0 640 420" role="img" aria-label="Cross-section of soil and sand. A trapped person taps below ground as vibrations spread outward to Cicada seeds on the surface.">
+                    <rect width="640" height="120" fill="#e7edf2"/>
+                    <path d="M0 118c80-6 150-4 220 0s170 6 240 0 120-4 180 0V420H0z" fill="#8b7558"/>
+                    <path d="M0 176c90 8 180-6 270 2s200 8 370-4V420H0z" fill="#d6c196"/>
+                    <path d="M0 312c100-10 200 6 320-2s210-8 320 6V420H0z" fill="#9a8968"/>
+                    <g id="x-soil"></g>
+                    <g transform="translate(250 262)" fill="#3b3f45"><circle cx="0" cy="0" r="12"/><rect x="12" y="-10" width="86" height="22" rx="11"/></g>
+                    <g fill="none" stroke="#ff5a1f"><circle cx="262" cy="248" r="26" stroke-opacity=".8"/><circle cx="262" cy="248" r="62" stroke-opacity=".55"/><circle cx="262" cy="248" r="104" stroke-opacity=".35"/><circle cx="262" cy="248" r="150" stroke-opacity=".2"/></g>
+                    <g stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M248 244l-4-7M254 242l2-8M242 248l-7-3"/></g>
+                    <g stroke="#0f141a" stroke-dasharray="4 5" stroke-width="1.2" stroke-opacity=".6"><path d="M262 248 110 150"/><path d="M262 248 300 150"/><path d="M262 248 520 152"/></g>
+                    <g id="x-cic"></g>
+                    <g font-family="Inter Tight,sans-serif" font-size="12.5" font-weight="600">
+                      <g transform="translate(275 22)"><rect width="50" height="24" rx="12" fill="#ff5a1f"/><text x="25" y="16.5" text-anchor="middle" fill="#0f141a">1st</text></g>
+                      <g transform="translate(85 22)"><rect width="50" height="24" rx="12" fill="#0f141a"/><text x="25" y="16.5" text-anchor="middle" fill="#fff">2nd</text></g>
+                      <g transform="translate(495 22)"><rect width="50" height="24" rx="12" fill="#0f141a"/><text x="25" y="16.5" text-anchor="middle" fill="#fff">3rd</text></g>
+                    </g>
+                    <g class="xm"><text x="14" y="148">topsoil</text><text x="14" y="206">sand</text><text x="14" y="342">damp soil</text></g>
+                  </svg>
+                  <figcaption><b>Cicada in soil and sand</b><span>A tap travels outward through earth and reaches nearby planted seeds one after another, pointing back toward the source.</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="seed-shell" id="onyx" data-reveal>
+          <button class="tcard" id="onyx-btn" type="button" aria-expanded="false" aria-controls="drawer-onyx" data-toggle="onyx">
+            <span class="art">
+              <img class="art-scene" src="img/rubble-1440.webp" srcset="img/rubble-1440.webp 1440w, img/rubble.webp 2880w" sizes="(max-width:760px) 100vw, (max-width:1060px) 60vw, 680px" alt="Onyx resting on a broken concrete slab among rubble" width="2880" height="1440" loading="lazy">
+              <span class="art-cutout" aria-hidden="true"><img src="img/onyx_tilt.webp" alt="" width="760" height="726" loading="lazy"></span>
+              <span class="tag">Render</span>
+            </span>
+            <span class="tx">
+              <span class="card-title">Onyx</span>
+              <span class="for">For <span>earthquake rubble and collapsed buildings</span></span>
+              <span class="card-desc">A flat, round, two-faced puck with spiked contact points on both sides, settling cleanly onto broken slabs however it lands to pick up survivor movement.</span>
+              <span class="card-toggle">
+                <span class="ct-open">Show Onyx details</span>
+                <span class="ct-close">Hide Onyx details</span>
+                <span class="ct-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </span>
+          </button>
+
+          <div class="drawer seed-drawer" id="drawer-onyx" role="region" aria-labelledby="onx-detail-h" aria-hidden="true" inert>
+            <div class="drawer-clip">
+              <div class="sd-body">
+                <div class="sd-intro">
+                  <div class="sd-copy">
+                    <p class="lab sec-kicker">How Onyx lands &amp; couples</p>
+                    <h4 id="onx-detail-h">Settled onto broken slabs to listen into voids</h4>
+                    <p>Where spikes cannot penetrate concrete, Onyx uses a low round puck geometry with steel contact points on both faces so it couples onto sloped or fractured rubble whichever side lands down.</p>
+                  </div>
+                  <figure class="sd-studio">
+                    <img src="img/onyx_tilt.webp" alt="Onyx tipped on its edge, showing the steel points on its face" width="760" height="726" loading="lazy">
+                  </figure>
+                </div>
+
+                <div class="sd-notes">
+                  <p class="note"><b>Built for rubble.</b> Low, wide puck geometry rests stably across broken concrete and debris.</p>
+                  <p class="note"><b>Two-faced design.</b> Contact points on both faces let Onyx work either way up.</p>
+                  <p class="note"><b>Quiet listening.</b> Picks up faint knocking and movement carried along fallen slabs.</p>
+                </div>
+
+                <figure class="dp-diagram">
+                  <svg viewBox="0 0 640 420" role="img" aria-label="Cross-section of a collapsed building. Concrete floors have fallen onto each other, leaving gaps. A person is trapped in one gap and taps while three Onyx pucks on the pile listen.">
+                    <rect width="640" height="420" fill="#e7edf2"/>
+                    <rect y="388" width="640" height="32" fill="#7d7468"/>
+                    <g id="x-rub-back"></g>
+                    <path d="M60 388V120h44v268z" fill="url(#slabG)" stroke="#6c7275"/>
+                    <path d="M90 168l470 44 4 26-474-42z" fill="url(#slabG)" stroke="#6c7275"/>
+                    <path d="M104 252l460 30v26L104 280z" fill="url(#slabG)" stroke="#6c7275"/>
+                    <path d="M104 330l480 26v24H104z" fill="url(#slabG)" stroke="#6c7275"/>
+                    <path d="M104 196l456 42v4L104 214z" fill="#2b3036"/>
+                    <path d="M104 280l460 28v22l-460-26z" fill="#2b3036"/>
+                    <g id="x-agg"></g>
+                    <g stroke="#3d4247" stroke-width="1.6"><path d="M560 212l22 6M562 220l24 2M564 286l20 4M566 296l18-2M584 358l18 0M584 366l16 6M90 168l-14-10M94 174l-16-4"/></g>
+                    <g id="x-rub"></g>
+                    <g transform="translate(300 300)" fill="#e8e4dc"><circle cx="0" cy="0" r="10"/><rect x="10" y="-8" width="76" height="18" rx="9"/></g>
+                    <g stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M292 290l-3-7M298 288l2-7"/></g>
+                    <path d="M104 266l460 30" stroke="#ff5a1f" stroke-width="3.5" stroke-opacity=".7"/>
+                    <g fill="none" stroke="#ff5a1f"><circle cx="300" cy="294" r="30" stroke-opacity=".7"/><circle cx="300" cy="294" r="70" stroke-opacity=".4"/></g>
+                    <g id="x-onyx"></g>
+                    <g class="xm"><text x="370" y="262" fill="#b13d0c">vibration along slabs</text><text x="420" y="322" fill="#d7dade" stroke="none">void</text></g>
+                  </svg>
+                  <figcaption><b>Onyx on a collapsed building</b><span>Onyx listens through broken structural slabs for tapping and movement inside survivor voids below.</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="trench-shell" id="trench" data-reveal>
+        <button class="trench-banner" id="trench-btn" type="button" aria-expanded="false" aria-controls="drawer-trench" data-toggle="trench">
+          <span class="tb-copy">
+            <span class="lab sec-kicker">Trench Watch · Crew safety</span>
+            <span class="tb-title">A line of Cicadas along a trench lip warns before a wall gives way.</span>
+            <span class="tb-desc">Placed by hand while teams dig, the same soil seed monitors ground movement along unstable trench edges so crews can step clear early.</span>
+          </span>
+          <span class="card-toggle card-toggle-dark">
+            <span class="ct-open">Show Trench Watch</span>
+            <span class="ct-close">Hide Trench Watch</span>
+            <span class="ct-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </button>
+
+        <div class="drawer trench-drawer" id="drawer-trench" role="region" aria-labelledby="tw-detail-h" aria-hidden="true" inert>
+          <div class="drawer-clip">
+            <div class="tw-panel">
+              <div class="tw">
+                <div class="l">
+                  <h4 id="tw-detail-h">A warning before a trench wall falls</h4>
+                  <p>Cicadas placed by hand along the lip of a trench sense the ground starting to tilt as a soil block leans, giving rescue crews an early cue to move clear while digging.</p>
+                  <div class="lv">
+                    <div><i></i><span><b>Watch this wall</b>The trench wall has started to lean</span></div>
+                    <div><i></i><span><b>Get out</b>The lean is speeding up</span></div>
+                  </div>
+                </div>
+                <figure class="tplate">
+                  <svg viewBox="0 0 640 400" role="img" aria-label="Cross-section of a trench. Cicada seeds stand on both edges. On the left, a crack has opened behind the wall and the soil block is starting to lean.">
+                    <rect width="640" height="400" fill="#f4f3ef"/>
+                    <path d="M0 120H232l18 250h140l18-250H640V400H0z" fill="#b39f7f"/>
+                    <g id="t-soil"></g>
+                    <path d="M232 120l18 250h140l18-250z" fill="#f4f3ef"/>
+                    <path d="M150 120H232l18 250h-4C180 260 160 180 150 120z" fill="url(#hatchO)"/>
+                    <path d="M150 120c10 60 30 140 96 250" fill="none" stroke="#0f141a" stroke-width="1.6" stroke-dasharray="6 5"/>
+                    <path d="M232 120l18 250M408 120l-18 250M0 120H232M408 120H640M250 370h140" stroke="#0f141a" stroke-width="2"/>
+                    <g id="t-cic"></g>
+                    <g transform="translate(192 120)"><path d="M0 0V-74" stroke="#4a525b" stroke-dasharray="3 4"/><path d="M0 0 12-72" stroke="#ff5a1f" stroke-width="2"/><path d="M0-58a58 58 0 0 1 10-1" fill="none" stroke="#ff5a1f"/></g>
+                    <g fill="#0f141a" transform="translate(318 300)"><circle cx="0" cy="0" r="10"/><path d="M-12 14h24v40h-24z"/><path d="M-12 54h10v16h-10zM2 54h10v16H2z"/><path d="M-11-5a12 9 0 0 1 22 0z" fill="#e8a33a"/></g>
+                    <g class="xm"><text x="210" y="40">tilt</text><text x="14" y="176">tension crack</text><text x="470" y="390">trench floor</text></g>
+                    <path d="M104 182 162 190" stroke="#4a525b" stroke-width=".8"/>
+                  </svg>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="close px" id="contact" aria-labelledby="close-h">
-    <h2 id="close-h">Work with us on <em>Cicada</em> and <em>Onyx</em></h2>
-    <p>We are looking for rescue teams, mentors and supporters. If you can help us test, advise or fund the work, write to us.</p>
-    <a class="pill" href="mailto:hello@tecton.example">Email the team <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="mail" href="mailto:hello@tecton.example">hello@tecton.example</a>
+    <div data-reveal>
+      <p class="lab sec-kicker">Civilian search &amp; rescue</p>
+      <h2 id="close-h">Work with us on <em>Cicada</em> and <em>Onyx</em></h2>
+      <p>We are a UCLA student team looking for search-and-rescue partners, mentors and supporters. If you would like to advise, test or back the work, write to us.</p>
+      <a class="pill" href="mailto:hello@tecton.example">Email the team <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="mail" href="mailto:hello@tecton.example">hello@tecton.example</a>
+    </div>
   </section>
 </main>
 
 <footer class="px">
   <div class="wrap">
     <div class="ft">
-      <div><a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M5 12h10M10 12v6" stroke="currentColor" stroke-width="2"/><path d="M2.5 6.5 10 2l7.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>TECTON</a><p class="about">A student team designing Cicada and Onyx, sensor seeds that help rescuers find people trapped underground.</p></div>
-      <div><p class="lab">Seeds</p><a href="seeds.html#cicada">Cicada</a><a href="seeds.html#onyx">Onyx</a><a href="seeds.html#trench">Trench Watch</a><a href="seeds.html#how">How it works</a></div>
+      <div>
+        <a class="logo" href="#top">
+          <svg class="logo-mark" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M47.9 4.3 66.6 15.2 52.1 38.8 60 50.3 40 63.3 28.5 81.5 9.8 70.6V26.4Z" fill="currentColor"/>
+            <path d="M71.8 18.8 90.2 29.7V72.7L52.1 95.7 33.4 84.8 45.8 65.4 65.7 53.6 58.2 39.1Z" fill="#ff6a1a"/>
+          </svg>
+          <svg class="logo-word" width="106" height="12" viewBox="0 0 229 26" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt" stroke-linejoin="miter">
+              <path d="M0 1.5h30M15 1.5V26"/>
+              <path d="M66 1.5H41.5v23H66M41.5 13h22"/>
+              <path d="M104 8.2V6.8c0-3.2-2.6-5.3-6.4-5.3H83.4c-3.8 0-6.4 2.1-6.4 5.3v12.4c0 3.2 2.6 5.3 6.4 5.3h14.2c3.8 0 6.4-2.1 6.4-5.3v-1.4"/>
+              <path d="M114.5 1.5h30M129.5 1.5V26"/>
+              <rect x="155.5" y="1.5" width="30" height="23" rx="5.6"/>
+            </g>
+            <path d="M197.5 26V0h3.1l25.3 21.8V0h3v26h-3.1L200.5 4.2V26Z" fill="currentColor"/>
+          </svg>
+          <span class="sr-only">TECTON</span>
+        </a>
+        <p class="about">An early-stage UCLA student startup designing ground-based sensor seeds for civilian rescue.</p>
+      </div>
+      <div><p class="lab">Seeds</p><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#trench" data-open="trench">Trench Watch</a><a href="#how">How it works</a></div>
       <div><p class="lab">Work with us</p><a href="mailto:hello@tecton.example">Rescue teams</a><a href="mailto:hello@tecton.example">Mentors</a><a href="mailto:hello@tecton.example">Supporters</a></div>
     </div>
     <div class="fb"><span>© 2026 TecTon</span><span>Images are renders of concept designs; diagrams are illustrations.</span></div>
