@@ -12,6 +12,9 @@ The design comes from the team's Figma Make file "Prepare Import Setup" (Dec 3 2
 ## Run it
 Open `index.html` in a browser.
 
+## Hosting
+GitHub Pages from `main` (root), custom domain `tecton.systems` (see `CNAME`). `.nojekyll` makes Pages serve the files as they are.
+
 ## Content rules
 - Keep the site at overview level: no specifications, performance figures, prices, or progress claims.
 - Do not show app screens; there is no app.
