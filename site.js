@@ -10,27 +10,38 @@ function dots(id,x,y,w,h,n,fills,rmin,rmax,seed){const r=rng(seed);let s='';for(
 // broken rubble chunks
 function chunks(id,x,y,w,h,n,fills,smin,smax,seed){const r=rng(seed);let s='';for(let i=0;i<n;i++){const cx=x+r()*w,cy=y+r()*h,sz=smin+r()*(smax-smin),k=5+Math.floor(r()*3);let p='';for(let j=0;j<k;j++){const a=j/k*6.283+r()*.6,d=sz*(.6+r()*.5);p+=`${f(cx+Math.cos(a)*d)},${f(cy+Math.sin(a)*d*.7)} `}s+=`<polygon points="${p}" fill="${pick(r,fills)}"/>`}put(id,s)}
 
-// soil cross-section
-dots('x-soil',0,122,640,56,420,['#6f5c44','#a28a68','#5b4b38'],.7,2.2,41);
-dots('x-soil',0,180,640,132,900,['#c4ad80','#e6d4ab','#b39b6e'],.5,1.6,42);
-dots('x-soil',0,316,640,104,380,['#857456','#b2a17e','#6e6047'],.6,2,43);
-chunks('x-soil',0,140,640,270,26,['#8f8c86','#7a776f','#a5a29a'],4,10,44);
-put('x-soil','<g fill="none" stroke="#5b4b38" stroke-width="1"><path d="M70 122c4 16-2 26 6 40"/><path d="M420 122c-6 14 4 22-2 36"/><path d="M560 120c2 12 8 18 4 30"/></g>');
-const cicX=x=>`<g transform="translate(${x} 120)"><path d="M-2 0v26l2 5 2-5V0z" fill="#3b3f45"/><rect x="-14" y="-3" width="28" height="3" fill="#2b3036"/><rect x="-6" y="-60" width="12" height="57" rx="2" fill="#a7adb3"/><path d="M-6-60l-12 4v10l12-2zM6-60l12 4v10l-12-2z" fill="#e8673a"/><path d="M0-60v-18" stroke="#2b3036" stroke-width="1.4"/><circle cx="0" cy="-30" r="2.2" fill="#ff5a1f"/></g>`;
-put('x-cic',cicX(110)+cicX(300)+cicX(520));
+// Cicada: collapsed trench in soil
+dots('c-tex',0,170,960,70,900,['#5b4733','#8d7556','#4a3a2a'],.6,1.9,41);
+dots('c-tex',0,236,960,186,1700,['#e0cba3','#b59a71','#c9ae84','#9d835f'],.5,1.5,42);
+dots('c-tex',0,418,960,122,700,['#7a644c','#5c4a38','#94806a'],.6,1.8,43);
+chunks('c-tex',0,226,960,300,30,['#8f8c86','#7a776f','#a5a29a'],3,7,44);
+dots('c-tex',458,180,154,250,520,['#7d6549','#c6ab82','#5e4a35','#9a8060'],.7,2.4,45);
+chunks('c-tex',460,190,150,236,40,['#6c5a44','#8f8c86','#a28766','#5a4b3a'],3,8,46);
+put('c-tex','<g fill="none" stroke="#3e3022" stroke-opacity=".55" stroke-width="1"><path d="M120 204c3 10-2 18 4 30"/><path d="M262 203c-4 12 3 20-1 32"/><path d="M820 203c2 10 7 16 3 28"/><path d="M688 200c-2 8 3 14 0 24"/></g><g fill="none" stroke="#6d5a44" stroke-opacity=".35"><path d="M0 312C200 318 380 306 452 312M616 312C760 318 880 306 960 312"/><path d="M0 372C180 366 360 378 452 372M616 372C760 366 880 378 960 372"/></g>');
 
-// rubble cross-section
-chunks('x-rub-back',300,330,340,60,40,['#9da3a6','#b7b0a6','#a0634a','#8a8f91'],6,16,51);
-dots('x-agg',90,160,500,230,520,['rgba(80,86,90,.45)','rgba(255,255,255,.35)'],.6,1.8,52);
-chunks('x-rub',150,372,480,22,46,['#a9afb2','#8f9599','#a86a4f','#c0b8ad'],5,13,53);
-chunks('x-rub',10,362,48,28,10,['#a9afb2','#8f9599','#a86a4f'],5,12,54);
-const onyX=(x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-15}" y="${y-9}" width="30" height="9" rx="4" fill="#ff5a1f" stroke="#7a2a08"/><path d="M${x-15} ${y-4.5}h30" stroke="#7a2a08"/><path d="M${x-10} ${y}l2 3 2-3M${x+6} ${y}l2 3 2-3" fill="#0f141a"/></g>`;
-put('x-onyx',onyX(180,175,5.3)+onyX(400,195,5.3)+onyX(82,120,0));
+// Onyx: pancaked building between standing ones
+{const r=rng(61);let s='',x=150;while(x<830){const w=40+r()*70,h=90+r()*150;s+=`<rect x="${f(x)}" y="${f(470-h-120)}" width="${f(w)}" height="${f(h+120)}" fill="#a7adb2"/>`;x+=w+4+r()*10}put('o-city',s)}
+{let s='';const win=(x0,x1,y0,y1,seed,broken)=>{const r=rng(seed);for(let y=y0;y<y1;y+=38)for(let x=x0;x<x1;x+=30){const b=broken&&r()<.18;s+=`<rect x="${x}" y="${y}" width="16" height="20" fill="${b?'#2a2e33':'#6f7a84'}" opacity="${b?.95:.55}"/>`}};win(10,126,140,450,62,1);win(846,950,112,450,63,1);put('o-win',s)}
+chunks('o-voidrub',168,400,430,40,70,['#6b7074','#545a5f','#7d6f62','#4a4f54'],3,9,64);
+chunks('o-voidrub',200,340,560,50,60,['#5a5f64','#6f7478','#4b5055'],3,10,65);
+put('o-voidrub','<g stroke="#8a8f93" stroke-width="1" fill="none" opacity=".55"><path d="M240 392l22 14 18-6 20 12M360 404l16 8 30-4M520 414l20 6M300 330l40 12 30-6M560 352l40 18"/></g>');
+dots('o-agg',140,270,680,200,900,['rgba(70,76,80,.45)','rgba(255,255,255,.4)','rgba(120,104,88,.35)'],.5,1.6,66);
+put('o-agg','<g fill="none" stroke="#5c6166" stroke-width=".9" opacity=".7"><path d="M260 438l6 8-4 8M420 444l-5 9M640 446l7 9M330 376l6 10M520 390l-4 12M300 300l5 10M560 316l-4 10M680 336l5 12"/></g>');
+chunks('o-rub',150,416,90,32,16,['#a9afb2','#8f9599','#a86a4f','#c0b8ad'],4,11,67);
+chunks('o-rub',600,412,230,52,44,['#a9afb2','#8f9599','#a86a4f','#c0b8ad','#7c8286'],4,13,68);
+chunks('o-rub',176,286,300,14,22,['#b7bcbf','#9aa0a4','#a86a4f'],3,7,69);
+{const r=rng(71);let s='';for(let i=0;i<24;i++){const t=r(),x=476+t*286,y=292+t*62-4-r()*6;s+=`<polygon points="${f(x-5)},${f(y+4)} ${f(x-2)},${f(y-3)} ${f(x+4)},${f(y-2)} ${f(x+6)},${f(y+4)}" fill="${pick(r,['#b7bcbf','#9aa0a4','#8c6a55'])}"/>`}s+='<g stroke="#3a3f44" stroke-width="1.4" stroke-linecap="round"><path d="M470 300l-10-26M480 296l6-30M612 410l20-28M618 412l26-12M760 360l14-22M158 380l-18-14"/></g>';put('o-rub',s)}
 
-// trench
-dots('t-soil',0,124,640,276,700,['#9c8869','#c8b592','#8a7759'],.6,1.9,71);
-const cicT=x=>`<g transform="translate(${x} 120)"><rect x="-10" y="-2" width="20" height="2" fill="#2b3036"/><rect x="-4" y="-40" width="8" height="38" rx="1.5" fill="#a7adb3"/><path d="M-4-40l-8 3v7l8-1zM4-40l8 3v7l-8-1z" fill="#e8673a"/><circle cx="0" cy="-22" r="1.8" fill="#ff5a1f"/></g>`;
-put('t-cic',`<g transform="rotate(4 192 120)">${cicT(192)}</g>`+cicT(440));
+// Trench Watch: hillside after a mudslide
+{const r=rng(81);let s='';for(let i=0;i<620;i++){const x=r()*960,y=160+r()*380;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.8+r()*2.2)}" fill="${pick(r,['#5d6140','#4f5536','#74774c','#686a43'])}"/>`}
+for(let i=0;i<48;i++){const x=r()*960,y=190+r()*300,w=3+r()*8;s+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w*.55)}" fill="${pick(r,['#565d3a','#4a5232','#626a40'])}" opacity=".7"/>`}
+for(let i=0;i<9;i++){const x=40+r()*880;if(x>300&&x<680)continue;const y=200+r()*40+(x<300?(300-x)*.2:0),h=20+r()*18;s+=`<g transform="translate(${f(x)} ${f(y)})"><rect x="-1.4" y="-${f(h*.5)}" width="2.8" height="${f(h*.5)}" fill="#4a3c2c"/><ellipse cy="-${f(h*.65)}" rx="${f(h*.32)}" ry="${f(h*.42)}" fill="#46502f"/></g>`}put('r-veg',s)}
+{const r=rng(82);let s='<g fill="none">';for(let i=0;i<9;i++){const y=206+i*16+r()*6;let d=`M300 ${f(y)}`;for(let x=330;x<=690;x+=30)d+=` L${x} ${f(y+Math.sin(x/40+i)*3+r()*3)}`;s+=`<path d="${d}" stroke="${i%3?'#7d5d3e':'#5e4530'}" stroke-opacity=".55" stroke-width="${f(1+r()*1.6)}"/>`}
+for(let i=0;i<16;i++){const x=340+r()*300,y=214+r()*110;s+=`<path d="M${f(x)} ${f(y)}l${f(-3+r()*6)} ${f(8+r()*16)}" stroke="#6a4e35" stroke-opacity=".5" stroke-width="1"/>`}s+='</g>';put('r-strata',s)
+chunks('r-strata',320,200,340,150,26,['#9c7a58','#7f6145','#b08a62'],3,7,83);}
+dots('r-deb',230,330,560,200,900,['#6d5440','#8b6c4e','#5a4433','#a08060'],.7,2.2,84);
+chunks('r-deb',240,340,540,180,60,['#8e8b84','#77746d','#a3a097','#6a6862'],4,14,85);
+put('r-deb','<g fill="none" stroke="#4f3b2a" stroke-opacity=".45" stroke-width="1.2"><path d="M300 470c60-10 140-8 220 0s160 6 220-6"/><path d="M330 430c50-8 120-6 190 2s130 4 180-6"/><path d="M380 384c40-6 100-6 150 0s80 2 110-4"/></g><g fill="#4b5b63" opacity=".55"><path d="M260 498c40-4 90-2 120 6-40 6-90 6-120-6z"/><path d="M600 506c30-4 70-2 90 4-30 6-60 4-90-4z"/></g>');
 
 // header state, floating CTA, word reveal
 const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact'),rv=$('reveal');
