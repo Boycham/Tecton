@@ -200,6 +200,18 @@ h1 em,h2 em{font-style:italic}
 .mk.hot{background:var(--sig-ink);color:#fff;box-shadow:0 0 0 1.5px #fff,0 4px 10px -4px rgba(15,20,26,.5)}
 .mk.amb{background:#8a5306;color:#fff;box-shadow:0 0 0 1.5px #fff,0 4px 10px -4px rgba(15,20,26,.5)}
 .scene-note{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:var(--mute);background:rgba(255,255,255,.75);padding:3px 9px;border-radius:999px}
+/* photo-style scene: the render fills the frame, so lines and notes sit on a picture, not on paper */
+.scene-photo{background:#20262c}
+.scene-photo .scene-media>img{filter:none}
+.scene-photo .scene-lines .ld{stroke:#fff;stroke-width:1.4;filter:drop-shadow(0 1px 1.5px rgba(10,14,18,.8))}
+.scene-photo .scene-lines .ld.amb{stroke:#ffc65c}
+.scene-photo .scene-lines .dot{stroke:#12171d}
+.scene-photo .scene-lines .dot.amb{stroke:#8a5306}
+.scene-photo .cl{background:rgba(255,255,255,.95);box-shadow:0 8px 18px -8px rgba(10,14,18,.6)}
+.scene-photo .cl.amb.strong{background:#8a5306}
+.scene-photo .scene-note{color:#fff;background:rgba(15,20,26,.66)}
+.tw-ring{fill:none;stroke:#ffb020;stroke-width:2.4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px rgba(10,14,18,.7));opacity:0;animation:tw-ring 2.8s var(--ease) calc(var(--i)*.32s) infinite}
+@keyframes tw-ring{0%{opacity:0}18%{opacity:1}70%,100%{opacity:0}}
 .scene figcaption{padding:16px 20px 18px;box-shadow:inset 0 1px 0 var(--line);background:#fff;display:grid;gap:4px}
 .scene figcaption b{font-weight:600;font-size:15.5px}
 .scene figcaption span{color:var(--mute);font-size:14.5px;max-width:46em}
@@ -257,6 +269,7 @@ footer{padding-top:56px;padding-bottom:30px;font-size:15px;background:var(--sand
 @media(max-width:480px){.float{left:var(--g);right:var(--gr)}.float .pill{width:100%;justify-content:center}.more{bottom:max(76px,calc(env(safe-area-inset-bottom,0px) + 56px))}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .tw-ring{opacity:.95}
   html{scroll-behavior:auto}
   .hero{height:100svh}
   .hero-stage{position:relative}
