@@ -15,8 +15,35 @@
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
-    <pattern id="hatchO" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V6" stroke="rgba(255,90,31,.55)" stroke-width="1"/></pattern>
-    <linearGradient id="slabG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b3b7b8"/><stop offset="1" stop-color="#8f9496"/></linearGradient>
+
+    <linearGradient id="g-tube" x1="0" x2="1"><stop offset="0" stop-color="#7d848b"/><stop offset=".45" stop-color="#eef1f3"/><stop offset=".72" stop-color="#b9bfc5"/><stop offset="1" stop-color="#7a8188"/></linearGradient>
+    <linearGradient id="g-fin" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7d3c"/><stop offset="1" stop-color="#d4501b"/></linearGradient>
+    <linearGradient id="g-onyx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a4c"/><stop offset=".5" stop-color="#e8571c"/><stop offset="1" stop-color="#b8400f"/></linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <symbol id="sym-cic" viewBox="-22 -96 44 124" overflow="visible">
+      <path d="M-1.6 0V21L0 28 1.6 21V0Z" fill="#45494f"/>
+      <ellipse cx="0" cy="-1.3" rx="15" ry="2.8" fill="#24282d"/>
+      <rect x="-15" y="-2.6" width="30" height="2.6" fill="#2c3136"/>
+      <rect x="-4.5" y="-66" width="9" height="64" rx="1" fill="url(#g-tube)"/>
+      <rect x="-5.5" y="-76" width="11" height="11" rx="1.5" fill="#1d2125"/>
+      <path d="M-5.5-76-19-79V-64L-5.5-66Z" fill="url(#g-fin)"/>
+      <path d="M5.5-76 19-79V-64L5.5-66Z" fill="url(#g-fin)"/>
+      <rect x="-1.4" y="-80" width="2.8" height="15" fill="#ff9a66"/>
+      <path d="M0-76V-95" stroke="#1d2125" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="sym-onyx" viewBox="-22 -18 44 22" overflow="visible">
+      <path d="M-12-16l1.5-2 1.5 2M-1.5-16l1.5-2 1.5 2M10.5-16l1.5-2 1.5 2" fill="#8d949c"/>
+      <path d="M-20-13.5Q-20-16-17-16H17Q20-16 20-13.5V-3.5Q20-1 17-1H-17Q-20-1-20-3.5Z" fill="url(#g-onyx)"/>
+      <path d="M-17-15H17" stroke="#ffc2a0" stroke-width=".8" opacity=".75"/>
+      <path d="M-20-8.5H20" stroke="#8f330e" stroke-width=".7"/>
+      <path d="M-12-1l1.5 3 1.5-3M10.5-1l1.5 3 1.5-3M-1.5-1 0 2l1.5-3" fill="#59606a"/>
+    </symbol>
+    <symbol id="sym-person" viewBox="0 0 64 24" overflow="visible">
+      <circle cx="8" cy="12" r="6"/>
+      <path d="M15 8.5Q30 5.5 41 9L53 8Q59 8.8 58.4 13.2L45 15.5Q33 17.5 16 17.2Q12 15 15 8.5Z"/>
+      <path d="M24 9 29 1.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -190,55 +217,89 @@
                 <div class="sd-notes">
                   <p class="note"><b>Made for loose ground.</b> The bottom spike couples Cicada firmly into soil, sand and loose fill.</p>
                   <p class="note"><b>Drone or hand placed.</b> Teams can scatter seeds across open ground from the air or set them by hand.</p>
-                  <p class="note"><b>Trench Watch.</b> Placed along an open trench lip, the same seed warns crews of wall movement (below).</p>
+                  <p class="note"><b>Trench Watch.</b> Lined up along a ridge or trench lip, the same seed warns crews when the ground starts to move (below).</p>
                 </div>
 
                 <figure class="dp-diagram">
-                  <svg viewBox="0 0 640 420" role="img" aria-label="Cross-section of soil and sand. A trapped person taps below ground as vibrations spread outward to Cicada seeds on the surface.">
-                    <rect width="640" height="120" fill="#e7edf2"/>
-                    <path d="M0 118c80-6 150-4 220 0s170 6 240 0 120-4 180 0V420H0z" fill="#8b7558"/>
-                    <path d="M0 176c90 8 180-6 270 2s200 8 370-4V420H0z" fill="#d6c196"/>
-                    <path d="M0 312c100-10 200 6 320-2s210-8 320 6V420H0z" fill="#9a8968"/>
-                    <g id="x-soil"></g>
-                    <g transform="translate(250 262)" fill="#3b3f45"><circle cx="0" cy="0" r="12"/><rect x="12" y="-10" width="86" height="22" rx="11"/></g>
-                    <g fill="none" stroke="#ff5a1f"><circle cx="262" cy="248" r="26" stroke-opacity=".8"/><circle cx="262" cy="248" r="62" stroke-opacity=".55"/><circle cx="262" cy="248" r="104" stroke-opacity=".35"/><circle cx="262" cy="248" r="150" stroke-opacity=".2"/></g>
-                    <g stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M248 244l-4-7M254 242l2-8M242 248l-7-3"/></g>
-                    <g stroke="#0f141a" stroke-dasharray="4 5" stroke-width="1.2" stroke-opacity=".6"><path d="M262 248 110 150"/><path d="M262 248 300 150"/><path d="M262 248 520 152"/></g>
-                    <g id="x-cic"></g>
-                    <g font-family="Inter Tight,sans-serif" font-size="12.5" font-weight="600">
-                      <g transform="translate(275 22)"><rect width="50" height="24" rx="12" fill="#ff5a1f"/><text x="25" y="16.5" text-anchor="middle" fill="#0f141a">1st</text></g>
-                      <g transform="translate(85 22)"><rect width="50" height="24" rx="12" fill="#0f141a"/><text x="25" y="16.5" text-anchor="middle" fill="#fff">2nd</text></g>
-                      <g transform="translate(495 22)"><rect width="50" height="24" rx="12" fill="#0f141a"/><text x="25" y="16.5" text-anchor="middle" fill="#fff">3rd</text></g>
-                    </g>
-                    <g class="xm"><text x="14" y="148">topsoil</text><text x="14" y="206">sand</text><text x="14" y="342">damp soil</text></g>
+                  <svg viewBox="0 0 960 540" role="img" aria-label="Cross-section of a collapsed trench in soil. A person is trapped in an air pocket under loose soil and taps. The vibration spreads outward and reaches five Cicada seeds on the surface one after another. A shaded oval marks the likely area to dig, a little off from the person's exact spot.">
+                    <defs>
+                      <linearGradient id="c-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cdd9e4"/><stop offset="1" stop-color="#f1eadf"/></linearGradient>
+                      <linearGradient id="c-top" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a6449"/><stop offset="1" stop-color="#5e4b37"/></linearGradient>
+                      <linearGradient id="c-sand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cfb68f"/><stop offset="1" stop-color="#b59a72"/></linearGradient>
+                      <linearGradient id="c-clay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b7357"/><stop offset="1" stop-color="#6a5642"/></linearGradient>
+                      <radialGradient id="c-zone"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".34"/><stop offset=".75" stop-color="#ff5a1f" stop-opacity=".14"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+                      <clipPath id="c-under"><path d="M0 202C110 198 230 205 330 201C390 199 420 186 455 176C500 163 565 162 612 174C650 184 690 199 750 202C840 205 900 199 960 202V540H0Z"/></clipPath>
+                    </defs>
+                    <rect width="960" height="220" fill="url(#c-sky)"/>
+                    <path d="M0 184C160 176 320 181 480 175S800 178 960 172V206H0Z" fill="#b5ad95" opacity=".55"/>
+                    <path d="M0 202C110 198 230 205 330 201C390 199 420 186 455 176C500 163 565 162 612 174C650 184 690 199 750 202C840 205 900 199 960 202V540H0Z" fill="url(#c-top)"/>
+                    <path d="M0 238C150 246 300 232 440 240S760 248 960 236V540H0Z" fill="url(#c-sand)"/>
+                    <path d="M0 420C170 410 330 428 500 418S800 410 960 424V540H0Z" fill="url(#c-clay)"/>
+                    <path d="M452 177C470 250 476 330 482 438H606C610 330 616 250 616 174C580 163 500 163 452 177Z" fill="#a78c67"/>
+                    <g id="c-tex" clip-path="url(#c-under)"></g>
+                    <rect width="960" height="540" filter="url(#grain)" clip-path="url(#c-under)" opacity=".22"/>
+                    <path d="M458 200 482 438H606L612 200" fill="none" stroke="#3b2f22" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="6 6"/>
+                    <ellipse cx="524" cy="418" rx="44" ry="17" fill="#241c15" opacity=".92"/>
+                    <use href="#sym-person" x="494" y="404" width="62" height="23" style="color:#e9e2d6" fill="#e9e2d6"/>
+                    <g stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M517 400l-3-6M523 399l1-7M529 401l4-5"/></g>
+                    <g clip-path="url(#c-under)" fill="none" stroke="#ff5a1f"><circle cx="522" cy="410" r="70" stroke-opacity=".6"/><circle cx="522" cy="410" r="140" stroke-opacity=".4"/><circle cx="522" cy="410" r="220" stroke-opacity=".25"/><circle cx="522" cy="410" r="310" stroke-opacity=".14"/></g>
+                    <g stroke="#14191f" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="3 5"><path d="M522 410L150 201"/><path d="M522 410L320 201"/><path d="M522 410L560 164"/><path d="M522 410L770 202"/><path d="M522 410L885 200"/></g>
+                    <ellipse cx="548" cy="396" rx="104" ry="58" fill="url(#c-zone)" stroke="#ff5a1f" stroke-width="1.6" stroke-dasharray="6 5"/>
+                    <path d="M472 172C505 161 568 159 626 178" fill="none" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+                    <g transform="translate(722 52) scale(.9)" fill="#3a4048"><rect x="-16" y="-3" width="32" height="6" rx="3"/><rect x="-26" y="-6" width="10" height="2" rx="1"/><rect x="16" y="-6" width="10" height="2" rx="1"/><path d="M-21-6v-2M21-6v-2" stroke="#3a4048" stroke-width="1.4"/><ellipse cx="-21" cy="-9" rx="9" ry="1.6" opacity=".45"/><ellipse cx="21" cy="-9" rx="9" ry="1.6" opacity=".45"/></g>
+                    <use href="#sym-cic" x="-11.0" y="-48.0" width="22.0" height="62.0" transform="translate(150 201) rotate(0)"/><use href="#sym-cic" x="-11.0" y="-48.0" width="22.0" height="62.0" transform="translate(320 201) rotate(0)"/><use href="#sym-cic" x="-11.0" y="-48.0" width="22.0" height="62.0" transform="translate(560 164) rotate(4)"/><use href="#sym-cic" x="-11.0" y="-48.0" width="22.0" height="62.0" transform="translate(770 202) rotate(0)"/><use href="#sym-cic" x="-11.0" y="-48.0" width="22.0" height="62.0" transform="translate(885 200) rotate(0)"/>
+                    <g font-family="Inter Tight,sans-serif" font-size="12" font-weight="700"><g transform="translate(165 143)"><circle r="9" fill="#0f141a"/><text y="4" text-anchor="middle" fill="#fff">5</text></g><g transform="translate(335 143)"><circle r="9" fill="#0f141a"/><text y="4" text-anchor="middle" fill="#fff">2</text></g><g transform="translate(575 106)"><circle r="9" fill="#ff5a1f"/><text y="4" text-anchor="middle" fill="#0f141a">1</text></g><g transform="translate(785 144)"><circle r="9" fill="#0f141a"/><text y="4" text-anchor="middle" fill="#fff">3</text></g><g transform="translate(900 142)"><circle r="9" fill="#0f141a"/><text y="4" text-anchor="middle" fill="#fff">4</text></g></g>
+                    <g class="xm"><text x="16" y="226">topsoil</text><text x="16" y="300">sand</text><text x="16" y="470">damp clay</text><text x="640" y="300">collapsed trench, loose soil</text><text x="578" y="456">air pocket</text><text x="196" y="190">Cicada seeds</text></g>
+                    <path d="M548 90V156" stroke="#b13d0c" stroke-width="1.2"/>
+                    <text x="548" y="84" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="600" fill="#b13d0c" class="xm-strong">Likely area: dig here first</text>
+                    <text x="944" y="528" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="11" fill="#fff" fill-opacity=".8">Illustration. Seeds drawn larger than scale.</text>
                   </svg>
-                  <figcaption><b>Cicada in soil and sand</b><span>A tap travels outward through earth and reaches nearby planted seeds one after another, pointing back toward the source.</span></figcaption>
+                  <figcaption><b>Cicada after a trench collapse</b><span>A tap travels through the soil and reaches nearby seeds one after another. Together they mark a likely area to dig, not an exact spot, and crews narrow it down from there.</span></figcaption>
                 </figure>
 
                 <div class="sd-trench" id="trench">
                   <p class="lab sec-kicker">Trench Watch · Crew safety</p>
-                  <h4>A warning before a trench wall falls</h4>
-                  <p>While crews dig, Cicadas placed by hand along the lip of the trench sense the ground starting to tilt as a soil block leans, giving rescuers an early cue to move clear.</p>
+                  <h4>A warning before the slope comes down again</h4>
+                  <p>After a mudslide or a rock-wall collapse, crews dig below ground that may still move. Cicadas placed by hand in a line along the ridge, behind the fresh edge, sense the ground starting to tilt and warn the crew to move clear. The same works along the lip of an open trench.</p>
                   <div class="lv">
-                    <div><i></i><span><b>Watch this wall</b>The trench wall has started to lean</span></div>
-                    <div><i></i><span><b>Get out</b>The lean is speeding up</span></div>
+                    <div><i></i><span><b>Watch this slope</b>The ground behind the edge has started to tilt</span></div>
+                    <div><i></i><span><b>Get out</b>The tilt is speeding up</span></div>
                   </div>
                   <figure class="dp-diagram">
-                    <svg viewBox="0 0 640 400" role="img" aria-label="Cross-section of a trench. Cicada seeds stand on both edges. On the left, a crack has opened behind the wall and the soil block is starting to lean.">
-                    <rect width="640" height="400" fill="#f4f3ef"/>
-                    <path d="M0 120H232l18 250h140l18-250H640V400H0z" fill="#b39f7f"/>
-                    <g id="t-soil"></g>
-                    <path d="M232 120l18 250h140l18-250z" fill="#f4f3ef"/>
-                    <path d="M150 120H232l18 250h-4C180 260 160 180 150 120z" fill="url(#hatchO)"/>
-                    <path d="M150 120c10 60 30 140 96 250" fill="none" stroke="#0f141a" stroke-width="1.6" stroke-dasharray="6 5"/>
-                    <path d="M232 120l18 250M408 120l-18 250M0 120H232M408 120H640M250 370h140" stroke="#0f141a" stroke-width="2"/>
-                    <g id="t-cic"></g>
-                    <g transform="translate(192 120)"><path d="M0 0V-74" stroke="#4a525b" stroke-dasharray="3 4"/><path d="M0 0 12-72" stroke="#ff5a1f" stroke-width="2"/><path d="M0-58a58 58 0 0 1 10-1" fill="none" stroke="#ff5a1f"/></g>
-                    <g fill="#0f141a" transform="translate(318 300)"><circle cx="0" cy="0" r="10"/><path d="M-12 14h24v40h-24z"/><path d="M-12 54h10v16h-10zM2 54h10v16H2z"/><path d="M-11-5a12 9 0 0 1 22 0z" fill="#e8a33a"/></g>
-                    <g class="xm"><text x="210" y="40">tilt</text><text x="14" y="176">tension crack</text><text x="470" y="390">trench floor</text></g>
-                    <path d="M104 182 162 190" stroke="#4a525b" stroke-width=".8"/>
+                    <svg viewBox="0 0 960 540" role="img" aria-label="A hillside after a mudslide. A fresh bare scarp has been torn out of the slope and a lobe of mud and boulders lies below it, where a rescue crew is digging. A line of Cicada seeds stands along the ridge just behind the scarp edge, beyond a tension crack. One seed is tilting and shows a warning.">
+                    <defs>
+                      <linearGradient id="r-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c6d4e2"/><stop offset="1" stop-color="#efe6d8"/></linearGradient>
+                      <linearGradient id="r-hill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8c8a5e"/><stop offset="1" stop-color="#6b6a48"/></linearGradient>
+                      <linearGradient id="r-scarp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c09468"/><stop offset="1" stop-color="#8e6b48"/></linearGradient>
+                      <linearGradient id="r-debris" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9a7854"/><stop offset="1" stop-color="#7a5f43"/></linearGradient>
+                      <linearGradient id="r-floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#aaa07f"/><stop offset="1" stop-color="#958b6b"/></linearGradient>
+                      <clipPath id="r-hillc"><path d="M0 250C90 220 170 196 260 186 330 178 420 170 500 168 600 166 700 172 790 182 860 190 920 200 960 206V540H0Z"/></clipPath>
+                      <clipPath id="r-scarpc"><path d="M318 182C360 214 420 228 486 230 560 230 618 214 662 178 650 260 640 300 620 330 560 352 420 352 360 330 340 290 330 240 318 182Z"/></clipPath>
+                      <clipPath id="r-debrisc"><path d="M360 330C420 352 560 352 620 330 660 380 720 430 770 470 700 520 520 528 330 516 260 500 230 470 250 440 290 410 330 370 360 330Z"/></clipPath>
+                    </defs>
+                    <rect width="960" height="540" fill="url(#r-sky)"/>
+                    <path d="M0 190C120 150 260 170 360 150 480 128 600 160 720 140 820 124 900 150 960 138V280H0Z" fill="#aab6bf" opacity=".75"/>
+                    <path d="M0 222C140 196 300 210 420 192 560 176 700 200 820 186 890 180 930 188 960 184V300H0Z" fill="#9ea78d" opacity=".7"/>
+                    <path d="M0 250C90 220 170 196 260 186 330 178 420 170 500 168 600 166 700 172 790 182 860 190 920 200 960 206V540H0Z" fill="url(#r-hill)"/>
+                    <g id="r-veg" clip-path="url(#r-hillc)"></g>
+                    <path d="M318 182C360 214 420 228 486 230 560 230 618 214 662 178 650 260 640 300 620 330 560 352 420 352 360 330 340 290 330 240 318 182Z" fill="url(#r-scarp)"/>
+                    <g id="r-strata" clip-path="url(#r-scarpc)"></g>
+                    <rect width="960" height="540" filter="url(#grain)" clip-path="url(#r-scarpc)" opacity=".25"/>
+                    <path d="M0 470C200 462 400 500 600 505S860 480 960 470V540H0Z" fill="url(#r-floor)"/>
+                    <path d="M360 330C420 352 560 352 620 330 660 380 720 430 770 470 700 520 520 528 330 516 260 500 230 470 250 440 290 410 330 370 360 330Z" fill="url(#r-debris)"/>
+                    <g id="r-deb" clip-path="url(#r-debrisc)"></g>
+                    <rect width="960" height="540" filter="url(#grain)" clip-path="url(#r-debrisc)" opacity=".25"/>
+                    <path d="M318 182C360 214 420 228 486 230 560 230 618 214 662 178" fill="none" stroke="#5a4630" stroke-width="1.6"/>
+                    <path d="M332 178C372 204 428 216 486 218 552 218 604 204 648 176" fill="none" stroke="#2a2118" stroke-width="1.3" stroke-dasharray="5 4"/>
+                    <use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(282 183) rotate(0)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(702 173) rotate(0)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(350 179.7) rotate(0)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(398 197.7) rotate(0)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(446 208.1) rotate(0)"/><g fill="none" stroke="#e8a33a" stroke-width="1.4"><ellipse cx="494" cy="210.9" rx="14" ry="3.5" opacity=".9"/><ellipse cx="494" cy="210.9" rx="24" ry="6" opacity=".55"/><ellipse cx="494" cy="210.9" rx="34" ry="8.5" opacity=".3"/></g><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(494 210.9) rotate(9)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(542 206.2) rotate(0)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(590 193.9) rotate(0)"/><use href="#sym-cic" x="-7.3" y="-31.7" width="14.5" height="40.9" transform="translate(634 176.0) rotate(0)"/>
+                    <g transform="translate(300 490) scale(1 1)"><path d="M-2.5 0V-9M2.5 0V-9" stroke="#2b3036" stroke-width="2.6"/><rect x="-4.2" y="-19" width="8.4" height="11" rx="2" fill="#ffb21f"/><rect x="-4.2" y="-14" width="8.4" height="1.6" fill="#f4f1e6"/><circle cy="-22.5" r="3.2" fill="#e3b48c"/><path d="M-3.6-24.2a3.8 3 0 0 1 7.2 0z" fill="#ff6a1a"/><path d="M3.5-16 11-4" stroke="#5a4a35" stroke-width="1.4"/><path d="M9.8-5.5 13-2" stroke="#3b3f45" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(330 496) scale(-1 1)"><path d="M-2.5 0V-9M2.5 0V-9" stroke="#2b3036" stroke-width="2.6"/><rect x="-4.2" y="-19" width="8.4" height="11" rx="2" fill="#ffb21f"/><rect x="-4.2" y="-14" width="8.4" height="1.6" fill="#f4f1e6"/><circle cy="-22.5" r="3.2" fill="#e3b48c"/><path d="M-3.6-24.2a3.8 3 0 0 1 7.2 0z" fill="#ff6a1a"/><path d="M3.5-16 11-4" stroke="#5a4a35" stroke-width="1.4"/><path d="M9.8-5.5 13-2" stroke="#3b3f45" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(612 500) scale(1 1)"><path d="M-2.5 0V-9M2.5 0V-9" stroke="#2b3036" stroke-width="2.6"/><rect x="-4.2" y="-19" width="8.4" height="11" rx="2" fill="#ffb21f"/><rect x="-4.2" y="-14" width="8.4" height="1.6" fill="#f4f1e6"/><circle cy="-22.5" r="3.2" fill="#e3b48c"/><path d="M-3.6-24.2a3.8 3 0 0 1 7.2 0z" fill="#ff6a1a"/><path d="M3.5-16 11-4" stroke="#5a4a35" stroke-width="1.4"/><path d="M9.8-5.5 13-2" stroke="#3b3f45" stroke-width="3" stroke-linecap="round"/></g>
+                    <g class="xm"><text x="730" y="128">Cicadas along the ridge</text><text x="664" y="214">tension crack</text><text x="438" y="300" fill="#fff" stroke="none">fresh scarp</text><text x="480" y="448" fill="#f6efe3" stroke="none">mud and boulders</text><text x="315" y="522" text-anchor="middle">rescue crew digging</text></g>
+                    <path d="M728 132 710 146" stroke="#4a525b" stroke-width=".8"/><path d="M660 210 628 202" stroke="#4a525b" stroke-width=".8"/>
+                    <text x="494" y="128" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="600" fill="#9a5b06" class="xm-strong">Ground starts to tilt: seeds warn the crew</text>
+                    <path d="M494 134V176" stroke="#9a5b06" stroke-width="1.2"/>
+                    <text x="944" y="528" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="11" fill="#fff" fill-opacity=".85">Illustration. Seeds drawn larger than scale.</text>
                   </svg>
-                    <figcaption><b>Cicada on a trench lip</b><span>A crack opens behind the wall and the soil block starts to lean; the seed on top tilts with it.</span></figcaption>
+                    <figcaption><b>Trench Watch after a mudslide</b><span>A line of Cicadas watches the ground behind the fresh scarp while the crew digs in the debris below. If a seed starts to tilt, the crew is warned to move clear.</span></figcaption>
                   </figure>
                 </div>
               </div>
@@ -286,27 +347,48 @@
                 </div>
 
                 <figure class="dp-diagram">
-                  <svg viewBox="0 0 640 420" role="img" aria-label="Cross-section of a collapsed building. Concrete floors have fallen onto each other, leaving gaps. A person is trapped in one gap and taps while three Onyx pucks on the pile listen.">
-                    <rect width="640" height="420" fill="#e7edf2"/>
-                    <rect y="388" width="640" height="32" fill="#7d7468"/>
-                    <g id="x-rub-back"></g>
-                    <path d="M60 388V120h44v268z" fill="url(#slabG)" stroke="#6c7275"/>
-                    <path d="M90 168l470 44 4 26-474-42z" fill="url(#slabG)" stroke="#6c7275"/>
-                    <path d="M104 252l460 30v26L104 280z" fill="url(#slabG)" stroke="#6c7275"/>
-                    <path d="M104 330l480 26v24H104z" fill="url(#slabG)" stroke="#6c7275"/>
-                    <path d="M104 196l456 42v4L104 214z" fill="#2b3036"/>
-                    <path d="M104 280l460 28v22l-460-26z" fill="#2b3036"/>
-                    <g id="x-agg"></g>
-                    <g stroke="#3d4247" stroke-width="1.6"><path d="M560 212l22 6M562 220l24 2M564 286l20 4M566 296l18-2M584 358l18 0M584 366l16 6M90 168l-14-10M94 174l-16-4"/></g>
-                    <g id="x-rub"></g>
-                    <g transform="translate(300 300)" fill="#e8e4dc"><circle cx="0" cy="0" r="10"/><rect x="10" y="-8" width="76" height="18" rx="9"/></g>
-                    <g stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M292 290l-3-7M298 288l2-7"/></g>
-                    <path d="M104 266l460 30" stroke="#ff5a1f" stroke-width="3.5" stroke-opacity=".7"/>
-                    <g fill="none" stroke="#ff5a1f"><circle cx="300" cy="294" r="30" stroke-opacity=".7"/><circle cx="300" cy="294" r="70" stroke-opacity=".4"/></g>
-                    <g id="x-onyx"></g>
-                    <g class="xm"><text x="370" y="262" fill="#b13d0c">vibration along slabs</text><text x="420" y="322" fill="#d7dade" stroke="none">void</text></g>
+                  <svg viewBox="0 0 960 540" role="img" aria-label="Cross-section of a collapsed three-storey building between two standing buildings. The floors have fallen onto each other, leaving gaps. A person trapped in the lowest gap taps; the vibration travels along the fallen slabs to five Onyx pucks resting on the pile. A shaded band marks the most likely section of the building to search first.">
+                    <defs>
+                      <linearGradient id="o-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d3d9de"/><stop offset="1" stop-color="#ece5da"/></linearGradient>
+                      <linearGradient id="o-slab" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c4c8c9"/><stop offset="1" stop-color="#8d9295"/></linearGradient>
+                      <linearGradient id="o-bl" x1="0" x2="1"><stop offset="0" stop-color="#bdb5a8"/><stop offset="1" stop-color="#d3ccc0"/></linearGradient>
+                      <linearGradient id="o-br" x1="0" x2="1"><stop offset="0" stop-color="#cfc8bb"/><stop offset="1" stop-color="#aaa296"/></linearGradient>
+                      <radialGradient id="o-dust" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#efe6d8" stop-opacity=".9"/><stop offset="1" stop-color="#efe6d8" stop-opacity="0"/></radialGradient>
+                      <clipPath id="o-slabs"><path d="M150 436 806 446V462L150 452ZM158 372 612 402V420L158 390ZM180 298 472 280 476 298 182 316ZM468 288 768 352 762 370 464 306Z"/></clipPath>
+                      <clipPath id="o-voids"><path d="M168 392 590 420 600 438H168ZM190 316 470 300 758 366 612 402 190 374Z"/></clipPath>
+                    </defs>
+                    <rect width="960" height="540" fill="url(#o-sky)"/>
+                    <g id="o-city" opacity=".45"></g>
+                    <path d="M0 120H142V250L133 262 142 282V470H0Z" fill="url(#o-bl)"/>
+                    <path d="M834 96H960V470H834V302L826 288 834 270Z" fill="url(#o-br)"/>
+                    <g id="o-win"></g>
+                    <rect y="468" width="960" height="72" fill="#79716a"/>
+                    <rect y="468" width="960" height="3" fill="#5f5851"/>
+                    <path d="M140 470C200 432 262 440 322 446C420 452 520 430 600 420 680 410 760 430 836 470Z" fill="#9b948a"/>
+                    <path d="M168 392 590 420 600 438H168Z" fill="#1d2126"/>
+                    <path d="M190 316 470 300 758 366 612 402 190 374Z" fill="#262a30"/>
+                    <g id="o-voidrub" clip-path="url(#o-voids)"></g>
+                    <rect x="196" y="314" width="14" height="60" fill="url(#o-slab)"/>
+                    <path d="M716 376 734 372 742 446 724 448Z" fill="url(#o-slab)"/>
+                    <path d="M150 436 806 446V462L150 452Z" fill="url(#o-slab)"/>
+                    <path d="M158 372 612 402V420L158 390Z" fill="url(#o-slab)"/>
+                    <path d="M180 298 472 280 476 298 182 316Z" fill="url(#o-slab)"/>
+                    <path d="M468 288 768 352 762 370 464 306Z" fill="url(#o-slab)"/>
+                    <g id="o-agg" clip-path="url(#o-slabs)"></g>
+                    <g stroke="#4a4f55" stroke-width="1.3" fill="none"><path d="M472 281l13-9M475 292l16-5M612 404l12-6M612 414l15 1M768 353l13-5M158 374l-12-6M150 440l-11-4"/></g>
+                    <g id="o-rub"></g>
+                    <ellipse cx="480" cy="250" rx="460" ry="90" fill="url(#o-dust)" opacity=".55"/>
+                    <use href="#sym-person" x="270" y="414" width="58" height="22" style="color:#e7e1d6" fill="#e7e1d6"/>
+                    <g stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M290 410l-3-6M296 409l1-7"/></g>
+                    <g fill="none" stroke="#ff5a1f" stroke-linecap="round"><path d="M158 381 612 411" stroke-width="5" opacity=".35" filter="url(#soft)"/><path d="M158 381 612 411" stroke-width="2" opacity=".85"/><path d="M203 374V316" stroke-width="2" opacity=".7"/><path d="M182 307 472 289" stroke-width="2" opacity=".5"/></g>
+                    <g fill="none" stroke="#ff5a1f"><circle cx="294" cy="416" r="22" stroke-opacity=".7"/><circle cx="294" cy="416" r="44" stroke-opacity=".4"/></g>
+                    <rect x="246" y="262" width="236" height="200" rx="14" fill="#ff5a1f" fill-opacity=".1" stroke="#ff5a1f" stroke-width="1.6" stroke-dasharray="7 6"/>
+                    <use href="#sym-onyx" x="-17.2" y="-14.0" width="34.3" height="17.2" transform="translate(240 294.3) rotate(-3.5)"/><use href="#sym-onyx" x="-17.2" y="-14.0" width="34.3" height="17.2" transform="translate(400 284.4) rotate(-3.5)"/><use href="#sym-onyx" x="-17.2" y="-14.0" width="34.3" height="17.2" transform="translate(560 307.6) rotate(12)"/><use href="#sym-onyx" x="-17.2" y="-14.0" width="34.3" height="17.2" transform="translate(700 337.5) rotate(12)"/><use href="#sym-onyx" x="-17.2" y="-14.0" width="34.3" height="17.2" transform="translate(796 446) rotate(20)"/>
+                    <text x="364" y="250" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="600" fill="#b13d0c" class="xm-strong">Most likely section: search here first</text>
+                    <g class="xm"><text x="12" y="108">standing building</text><text x="626" y="300">pancaked floors</text><text x="716" y="330" transform="translate(0 -14)">Onyx pucks</text><text x="452" y="433" fill="#d7dbde" stroke="none">void</text></g>
+                    <text x="944" y="528" text-anchor="end" font-family="Inter Tight,sans-serif" font-size="11" fill="#fff" fill-opacity=".85">Illustration. Pucks drawn larger than scale.</text>
                   </svg>
-                  <figcaption><b>Onyx on a collapsed building</b><span>Onyx listens through broken structural slabs for tapping and movement inside survivor voids below.</span></figcaption>
+                  <figcaption><b>Onyx on a collapsed building</b><span>Knocking travels along the fallen floors to the pucks on top. They point crews to the part of the building most likely to hold someone, so search teams and dogs can start there.</span></figcaption>
                 </figure>
               </div>
             </div>
