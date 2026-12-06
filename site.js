@@ -261,4 +261,43 @@ const syncHashPanel=()=>{
 };
 addEventListener('hashchange',syncHashPanel);
 syncHashPanel();
+
+// intro background: ASCII continents drifting apart and back together
+(()=>{
+const cv=$('intro-ascii');if(!cv||!cv.getContext)return;
+const ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=rng(1907),N=48,PERIOD=70;
+// each plate: a smoothed noise patch with a drift direction away from the supercontinent
+const noise=()=>{const g=[];for(let i=0;i<N*N;i++)g.push(R());const o=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0,c=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<N){t+=g[yy*N+xx];c++}}o.push(t/c)}let lo=Math.min(...o),hi=Math.max(...o);return o.map(v=>(v-lo)/(hi-lo))};
+const plates=[[-.06,-.1,.2,.17,-.9,-.5],[.1,-.07,.18,.16,.9,-.45],[-.08,.1,.16,.18,-.75,.7],[.11,.11,.19,.15,.85,.6],[.01,0,.13,.12,.1,-.95],[-.19,.01,.12,.15,-1,.05]].map(p=>({x:p[0],y:p[1],rx:p[2],ry:p[3],dx:p[4],dy:p[5],n:noise(),rot:R()*6.28}));
+const samp=(n,u,v)=>{u=Math.min(N-1.001,Math.max(0,u*(N-1)));v=Math.min(N-1.001,Math.max(0,v*(N-1)));const i=u|0,j=v|0,a=u-i,b=v-j;return n[j*N+i]*(1-a)*(1-b)+n[j*N+i+1]*a*(1-b)+n[j*N+N+i]*(1-a)*b+n[j*N+N+i+1]*a*b};
+let W=0,H=0,cw=8,ch=14,cols=0,rows=0,dpr=1;
+const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;const small=W<700;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font=`${small?12:13}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;ctx.textBaseline='top';cw=ctx.measureText('M').width;ch=small?17:16;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch)};
+const LAND=':;+x*#',HIGH='^';
+const frame=t=>{
+  const k=.5-.5*Math.cos(t/PERIOD*6.283),aspect=W/H;
+  const cx=W>900?.7:.5,cy=.5,sp=.36;
+  const P=plates.map(p=>({x:cx+(p.x+p.dx*k*sp)/aspect*1.4,y:cy+p.y+p.dy*k*sp*.9,rx:p.rx/aspect*1.4,ry:p.ry,n:p.n,c:Math.cos(p.rot+k*.6),s:Math.sin(p.rot+k*.6)}));
+  ctx.clearRect(0,0,W,H);
+  const rowsO=[],rowsL=[],rowsH=[];
+  for(let r=0;r<rows;r++){let o='',l='',h='';const v=(r+.5)/rows;
+    for(let c=0;c<cols;c++){const u=(c+.5)/cols;let best=0,second=0;
+      for(const p of P){let du=(u-p.x)/p.rx,dv=(v-p.y)/p.ry;const d2=du*du+dv*dv;if(d2>2.2)continue;const a=du*p.c-dv*p.s,b=du*p.s+dv*p.c;const e=(1-d2/2.2)*.78+.62*(samp(p.n,.5+a*.4,.5+b*.4)-.5);if(e>best){second=best;best=e}else if(e>second)second=e}
+      let co=' ',cl=' ',chh=' ';
+      if(best>.56&&second>.53)chh=HIGH;
+      else if(best>.5){cl=LAND[Math.min(LAND.length-1,((best-.5)*14)|0)]}
+      else if(best>.44)cl='.';
+      else if(((c*7+r*13+((t*1.5)|0))%23)===0)co='~';
+      o+=co;l+=cl;h+=chh}
+    rowsO.push(o);rowsL.push(l);rowsH.push(h)}
+  ctx.fillStyle='rgba(95,114,134,.26)';rowsO.forEach((s,i)=>ctx.fillText(s,0,i*ch));
+  ctx.fillStyle='rgba(52,68,86,.46)';rowsL.forEach((s,i)=>ctx.fillText(s,0,i*ch));
+  ctx.fillStyle='rgba(214,84,30,.6)';rowsH.forEach((s,i)=>ctx.fillText(s,0,i*ch));
+};
+size();
+let vis=true,last=0,t0=performance.now()-PERIOD*1000*.18;
+const loop=now=>{if(vis&&!document.hidden&&now-last>110){last=now;frame((now-t0)/1000)}requestAnimationFrame(loop)};
+if(still)frame(PERIOD*.3);else{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);requestAnimationFrame(loop)}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();frame(still?PERIOD*.3:(performance.now()-t0)/1000)},150)});
+})();
 }
