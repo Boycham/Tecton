@@ -163,7 +163,7 @@ const getHeroU=()=>{
 };
 
 const onScroll=()=>{raf=0;const hb=hero.getBoundingClientRect().bottom,ct=close.getBoundingClientRect().top;
-  hdr.classList.toggle('clear',sky&&hb>120);
+  hdr.classList.toggle('clear',scrollY<24);
   fl.classList.toggle('off',hb>0||ct<innerHeight);
   if(sky){
     if(reduce){
