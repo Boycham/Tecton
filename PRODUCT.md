@@ -19,11 +19,11 @@ Static HTML/CSS/JS in one `index.html`, no build step (existing codebase). Fonts
 
 ## Company and Product Purpose
 
-TecTon is an early-stage UCLA student startup. It is designing small sensor seeds that can be dropped from a drone or placed by hand. The seeds push into or sit against the ground, silently listen for vibrations from people trapped beneath collapsed ground or buildings, and help rescuers decide where to dig.
+TecTon is an early-stage student startup with team members at UCLA and UC Irvine. It is designing small sensor seeds that can be dropped from a drone or placed by hand. The seeds push into or sit against the ground, silently listen for vibrations from people trapped beneath collapsed ground or buildings, and help rescuers decide where to dig.
 
 ## The two seeds
 
-**Cicada.** A slim, tube-shaped aluminium seed with a bottom spike, four tail fins and a short wire antenna. It is for soil, sand and trench edges. In Trench Watch, a line of Cicadas along a trench lip warns before a wall collapses.
+**Cicada.** A slim, tube-shaped aluminium seed with a bottom spike, four tail fins and a short wire antenna. It is for soil, sand and trench edges. In Trench Watch, a line of Cicadas along a trench lip or a ridge above a slide warns before a wall collapses.
 
 **Onyx.** A flat, round, two-faced puck with spiked points. It is for earthquake rubble and collapsed buildings.
 
