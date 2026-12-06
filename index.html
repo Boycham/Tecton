@@ -39,7 +39,7 @@
     </svg>
     <span class="sr-only">TECTON</span>
   </a>
-  <nav aria-label="Main"><a href="#team">Team</a><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#how">How it works</a><a href="#trench" data-open="trench">Trench Watch</a></nav>
+  <nav aria-label="Main"><a href="#team">Team</a><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#how">How it works</a></nav>
   <div class="hr"><a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
 </header>
 
@@ -49,8 +49,8 @@
       <p class="eyebrow">The team</p>
       <h1 id="intro-h">We’re <em>TecTon</em>, a student team building tools that help rescuers find people trapped underground.</h1>
       <div class="intro-grid">
-        <div class="intro-col"><p class="lab">Who we are</p><p>University students at UCLA and UC Irvine, plus a high school senior, working across mechanical design, electronics and software.</p></div>
-        <div class="intro-col"><p class="lab">What we’re making</p><p>Small sensor seeds that a drone can drop across a collapse site, so rescue teams can listen beneath the ground.</p></div>
+        <div class="intro-col"><p class="lab">Who we are</p><p>University students at UCLA and UC Irvine, working across mechanical design, electronics and software.</p></div>
+        <div class="intro-col"><p class="lab">What we’re making</p><p>Tools that keep rescuers off unstable ground. A drone drops small sensor seeds across a collapse site, so crews can listen for survivors from a safe distance and get a warning before a trench wall gives way.</p></div>
       </div>
       <a class="intro-next" href="#hero">Meet the seeds <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
@@ -93,10 +93,6 @@
         </div>
       </div>
 
-      <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
-        <span>Scroll to drop the seeds</span>
-        <svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 6.5 8 10.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
     </div>
   </section>
 
@@ -194,7 +190,7 @@
                 <div class="sd-notes">
                   <p class="note"><b>Made for loose ground.</b> The bottom spike couples Cicada firmly into soil, sand and loose fill.</p>
                   <p class="note"><b>Drone or hand placed.</b> Teams can scatter seeds across open ground from the air or set them by hand.</p>
-                  <p class="note"><b>Trench Watch role.</b> Placed along an open trench lip, the same seed warns crews of wall movement.</p>
+                  <p class="note"><b>Trench Watch.</b> Placed along an open trench lip, the same seed warns crews of wall movement (below).</p>
                 </div>
 
                 <figure class="dp-diagram">
@@ -218,6 +214,33 @@
                   </svg>
                   <figcaption><b>Cicada in soil and sand</b><span>A tap travels outward through earth and reaches nearby planted seeds one after another, pointing back toward the source.</span></figcaption>
                 </figure>
+
+                <div class="sd-trench" id="trench">
+                  <p class="lab sec-kicker">Trench Watch · Crew safety</p>
+                  <h4>A warning before a trench wall falls</h4>
+                  <p>While crews dig, Cicadas placed by hand along the lip of the trench sense the ground starting to tilt as a soil block leans, giving rescuers an early cue to move clear.</p>
+                  <div class="lv">
+                    <div><i></i><span><b>Watch this wall</b>The trench wall has started to lean</span></div>
+                    <div><i></i><span><b>Get out</b>The lean is speeding up</span></div>
+                  </div>
+                  <figure class="dp-diagram">
+                    <svg viewBox="0 0 640 400" role="img" aria-label="Cross-section of a trench. Cicada seeds stand on both edges. On the left, a crack has opened behind the wall and the soil block is starting to lean.">
+                    <rect width="640" height="400" fill="#f4f3ef"/>
+                    <path d="M0 120H232l18 250h140l18-250H640V400H0z" fill="#b39f7f"/>
+                    <g id="t-soil"></g>
+                    <path d="M232 120l18 250h140l18-250z" fill="#f4f3ef"/>
+                    <path d="M150 120H232l18 250h-4C180 260 160 180 150 120z" fill="url(#hatchO)"/>
+                    <path d="M150 120c10 60 30 140 96 250" fill="none" stroke="#0f141a" stroke-width="1.6" stroke-dasharray="6 5"/>
+                    <path d="M232 120l18 250M408 120l-18 250M0 120H232M408 120H640M250 370h140" stroke="#0f141a" stroke-width="2"/>
+                    <g id="t-cic"></g>
+                    <g transform="translate(192 120)"><path d="M0 0V-74" stroke="#4a525b" stroke-dasharray="3 4"/><path d="M0 0 12-72" stroke="#ff5a1f" stroke-width="2"/><path d="M0-58a58 58 0 0 1 10-1" fill="none" stroke="#ff5a1f"/></g>
+                    <g fill="#0f141a" transform="translate(318 300)"><circle cx="0" cy="0" r="10"/><path d="M-12 14h24v40h-24z"/><path d="M-12 54h10v16h-10zM2 54h10v16H2z"/><path d="M-11-5a12 9 0 0 1 22 0z" fill="#e8a33a"/></g>
+                    <g class="xm"><text x="210" y="40">tilt</text><text x="14" y="176">tension crack</text><text x="470" y="390">trench floor</text></g>
+                    <path d="M104 182 162 190" stroke="#4a525b" stroke-width=".8"/>
+                  </svg>
+                    <figcaption><b>Cicada on a trench lip</b><span>A crack opens behind the wall and the soil block starts to lean; the seed on top tilts with it.</span></figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
@@ -290,54 +313,6 @@
           </div>
         </article>
       </div>
-
-      <div class="trench-shell" id="trench" data-reveal>
-        <button class="trench-banner" id="trench-btn" type="button" aria-expanded="false" aria-controls="drawer-trench" data-toggle="trench">
-          <span class="tb-copy">
-            <span class="lab sec-kicker">Trench Watch · Crew safety</span>
-            <span class="tb-title">A line of Cicadas along a trench lip warns before a wall gives way.</span>
-            <span class="tb-desc">Placed by hand while teams dig, the same soil seed monitors ground movement along unstable trench edges so crews can step clear early.</span>
-          </span>
-          <span class="card-toggle card-toggle-dark">
-            <span class="ct-open">Show Trench Watch</span>
-            <span class="ct-close">Hide Trench Watch</span>
-            <span class="ct-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </span>
-        </button>
-
-        <div class="drawer trench-drawer" id="drawer-trench" role="region" aria-labelledby="tw-detail-h" aria-hidden="true" inert>
-          <div class="drawer-clip">
-            <div class="tw-panel">
-              <div class="tw">
-                <div class="l">
-                  <h4 id="tw-detail-h">A warning before a trench wall falls</h4>
-                  <p>Cicadas placed by hand along the lip of a trench sense the ground starting to tilt as a soil block leans, giving rescue crews an early cue to move clear while digging.</p>
-                  <div class="lv">
-                    <div><i></i><span><b>Watch this wall</b>The trench wall has started to lean</span></div>
-                    <div><i></i><span><b>Get out</b>The lean is speeding up</span></div>
-                  </div>
-                </div>
-                <figure class="tplate">
-                  <svg viewBox="0 0 640 400" role="img" aria-label="Cross-section of a trench. Cicada seeds stand on both edges. On the left, a crack has opened behind the wall and the soil block is starting to lean.">
-                    <rect width="640" height="400" fill="#f4f3ef"/>
-                    <path d="M0 120H232l18 250h140l18-250H640V400H0z" fill="#b39f7f"/>
-                    <g id="t-soil"></g>
-                    <path d="M232 120l18 250h140l18-250z" fill="#f4f3ef"/>
-                    <path d="M150 120H232l18 250h-4C180 260 160 180 150 120z" fill="url(#hatchO)"/>
-                    <path d="M150 120c10 60 30 140 96 250" fill="none" stroke="#0f141a" stroke-width="1.6" stroke-dasharray="6 5"/>
-                    <path d="M232 120l18 250M408 120l-18 250M0 120H232M408 120H640M250 370h140" stroke="#0f141a" stroke-width="2"/>
-                    <g id="t-cic"></g>
-                    <g transform="translate(192 120)"><path d="M0 0V-74" stroke="#4a525b" stroke-dasharray="3 4"/><path d="M0 0 12-72" stroke="#ff5a1f" stroke-width="2"/><path d="M0-58a58 58 0 0 1 10-1" fill="none" stroke="#ff5a1f"/></g>
-                    <g fill="#0f141a" transform="translate(318 300)"><circle cx="0" cy="0" r="10"/><path d="M-12 14h24v40h-24z"/><path d="M-12 54h10v16h-10zM2 54h10v16H2z"/><path d="M-11-5a12 9 0 0 1 22 0z" fill="#e8a33a"/></g>
-                    <g class="xm"><text x="210" y="40">tilt</text><text x="14" y="176">tension crack</text><text x="470" y="390">trench floor</text></g>
-                    <path d="M104 182 162 190" stroke="#4a525b" stroke-width=".8"/>
-                  </svg>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -375,12 +350,14 @@
         </a>
         <p class="about">An early-stage student startup from UCLA and UC Irvine designing ground-based sensor seeds for civilian rescue.</p>
       </div>
-      <div><p class="lab">TecTon</p><a href="#team">Team</a><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#trench" data-open="trench">Trench Watch</a><a href="#how">How it works</a></div>
+      <div><p class="lab">TecTon</p><a href="#team">Team</a><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#how">How it works</a></div>
       <div><p class="lab">Work with us</p><a href="mailto:hello@tecton.example">Rescue teams</a><a href="mailto:hello@tecton.example">Mentors</a><a href="mailto:hello@tecton.example">Supporters</a></div>
     </div>
     <div class="fb"><span>© 2026 TecTon</span><span>Images are renders of concept designs; diagrams are illustrations.</span></div>
   </div>
 </footer>
+
+<button class="more" id="more" type="button" aria-label="Scroll down to see more"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <div class="float off" id="float"><a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
 

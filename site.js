@@ -34,7 +34,7 @@ put('t-cic',`<g transform="rotate(4 192 120)">${cicT(192)}</g>`+cicT(440));
 
 // header state, floating CTA, word reveal
 const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact'),rv=$('reveal');
-const heroStage=$('hero-stage'),heroGlow=$('hero-glow'),heroCopy=$('hero-copy'),scrollHint=$('scroll-hint');
+const heroStage=$('hero-stage'),heroGlow=$('hero-glow'),heroCopy=$('hero-copy'),more=$('more');
 const heroSky=heroStage?heroStage.querySelector('.hero-sky'):null,heroModels=$('hero-models');
 const hmCicada=$('hm-cicada'),hmOnyx=$('hm-onyx'),onyxAir=$('onyx-air'),onyxRest=$('onyx-rest');
 const shCicada=$('sh-cicada'),shOnyx=$('sh-onyx'),ringsCicada=$('rings-cicada'),ringsOnyx=$('rings-onyx');
@@ -123,7 +123,6 @@ const renderHeroScene=u=>{
     heroCopy.style.transform=`translate3d(0,${-lift*38}px,0)`;
     heroCopy.style.pointerEvents=lift>.6?'none':'auto';
   }
-  if(scrollHint)scrollHint.style.opacity=String(1-range(p,.02,.14));
 
   // fade the sky, glow and seeds into the page as the hero scrolls away
   if(!reduce){
@@ -173,6 +172,7 @@ const onScroll=()=>{raf=0;const hb=hero.getBoundingClientRect().bottom,ct=close.
       wakeHero();
     }
   }
+  if(more)more.classList.toggle('gone',scrollY+innerHeight>=document.documentElement.scrollHeight-4);
   if(tick)tick()};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
 addEventListener('resize',()=>{onScroll();if(sky)renderHeroScene(reduce ? .95 : curP)});
@@ -202,11 +202,13 @@ if(sky&&!reduce){
   });
 }
 
+// scroll cue: one screen further down per click
+if(more)more.addEventListener('click',()=>scrollBy({top:innerHeight*.85,behavior:reduce?'auto':'smooth'}));
+
 // expandable panels for Cicada, Onyx and Trench Watch
 const panels={
   cicada:{shell:$('cicada'),btn:$('cicada-btn'),drawer:$('drawer-cicada')},
-  onyx:{shell:$('onyx'),btn:$('onyx-btn'),drawer:$('drawer-onyx')},
-  trench:{shell:$('trench'),btn:$('trench-btn'),drawer:$('drawer-trench')}
+  onyx:{shell:$('onyx'),btn:$('onyx-btn'),drawer:$('drawer-onyx')}
 };
 
 const setPanel=(key,open)=>{
@@ -243,7 +245,8 @@ document.addEventListener('keydown',e=>{
 
 const syncHashPanel=()=>{
   const h=location.hash.replace('#','');
-  if(panels[h])setPanel(h,true);
+  const key=h==='trench'?'cicada':h;
+  if(panels[key])setPanel(key,true);
 };
 addEventListener('hashchange',syncHashPanel);
 syncHashPanel();
