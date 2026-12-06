@@ -204,11 +204,12 @@ h1 em,h2 em{font-style:italic}
 .close{background:linear-gradient(180deg,var(--paper) 0%,#dde6ef 28%,#b2c4d6 64%,var(--sand) 100%);text-align:center;padding-block:clamp(100px,13vw,180px)}
 .close h2{font:400 clamp(40px,4.6vw,64px)/1.02 var(--serif);letter-spacing:-.01em;max-width:13ch;margin:0 auto;text-wrap:balance}
 .close p{max-width:32em;margin:22px auto 30px;color:#26303a;font-size:17px}
-.close .mail{display:block;margin-top:14px;font-size:14px;color:#26303a}
+.close .mail{display:block;margin:16px auto 0;font-size:14px;color:#26303a}
+.close .mail a{text-decoration:underline;text-underline-offset:3px}
 .close .sec-kicker{margin-bottom:14px}
 
 footer{padding-top:56px;padding-bottom:30px;font-size:15px;background:var(--sand)}
-.ft{display:grid;grid-template-columns:2fr repeat(2,minmax(0,1fr));gap:28px}
+.ft{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:28px}
 .ft .lab{color:var(--mute);margin-bottom:18px}
 .ft a{display:block;line-height:1.7;width:max-content}
 .ft a.logo{display:inline-flex}

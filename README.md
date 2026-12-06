@@ -19,4 +19,4 @@ GitHub Pages from `main` (root), custom domain `tecton.systems` (see `CNAME`). `
 - Keep the site at overview level: no specifications, performance figures, prices, or progress claims.
 - Do not show app screens; there is no app.
 - Keep all use cases focused on civilian rescue.
-- Replace the placeholder email `hello@tecton.example` when a public contact is available.
+- Contact: team@tecton.systems, (510) 326-9718.
