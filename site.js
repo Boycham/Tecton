@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 
 // header state, floating CTA, word reveal
 const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact'),rv=$('reveal');
+const panel=document.querySelector('.dark-panel');
 const heroStage=$('hero-stage'),heroGlow=$('hero-glow'),heroCopy=$('hero-copy'),more=$('more');
 const heroSky=heroStage?heroStage.querySelector('.hero-sky'):null,heroModels=$('hero-models');
 const hmCicada=$('hm-cicada'),hmOnyx=$('hm-onyx'),onyxAir=$('onyx-air'),onyxRest=$('onyx-rest');
@@ -142,6 +143,13 @@ const onScroll=()=>{raf=0;const hb=hero.getBoundingClientRect().bottom,ct=close.
     }
   }
   if(more)more.classList.toggle('gone',scrollY+innerHeight>=document.documentElement.scrollHeight-4);
+  // page tone: dim the page while the dark panel holds the screen, cool it on the way into contact
+  if(panel&&!reduce){
+    const vh=innerHeight,p=panel.getBoundingClientRect(),od=document.querySelector('.detail.open');
+    const dark=p.top<vh*.55&&p.bottom>vh*.45&&hb<=0&&ct>=vh&&(!od||od.getBoundingClientRect().top>=vh);
+    document.body.classList.toggle('tone-dark',dark);
+    document.body.classList.toggle('tone-cool',!dark&&ct<vh*.72);
+  }
   if(tick)tick()};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
 addEventListener('resize',()=>{onScroll();if(sky)renderHeroScene(reduce ? .95 : curP)});
