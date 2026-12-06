@@ -171,8 +171,36 @@ if(sky&&!reduce){
   });
 }
 
-// scroll cue: one screen further down per click
-if(more)more.addEventListener('click',()=>scrollBy({top:innerHeight*.85,behavior:reduce?'auto':'smooth'}));
+// scroll cue: each press moves to the next section and frames it in the clear part of the window
+// (below the header, above the bottom buttons). An open Cicada/Onyx panel is its own stop.
+const BOTTOM_CLEAR=76;
+const sectionStops=()=>{
+  const hh=hdr?hdr.offsetHeight:56,max=document.documentElement.scrollHeight-innerHeight;
+  const abs=el=>{const r=el.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY}};
+  const frame=(a,b)=>{ // centre a block in the clear area, or line up its top when it is taller
+    if(!a||!b)return null;
+    const top=abs(a).top,bottom=abs(b).bottom,avail=innerHeight-hh-BOTTOM_CLEAR,h=bottom-top;
+    return top-hh-(h<avail?(avail-h)/2:12);
+  };
+  const q=sel=>document.querySelector(sel);
+  const ys=[0];
+  if(hero){ys.push(hero.offsetTop,hero.offsetTop+Math.max(0,hero.offsetHeight-innerHeight))}
+  ys.push(frame(q('#state .wrap'),q('#state .wrap')));
+  ys.push(frame(q('#how .dark-panel'),q('#how .dark-panel')));
+  ys.push(frame(q('#seeds .sech'),q('.prods')));
+  const open=q('.detail.open .detail-in');
+  if(open)ys.push(abs(open).top-hh);
+  // contact and footer share the last stop when both fit in the clear area
+  const ct=q('#contact [data-reveal]');
+  if(ct&&document.documentElement.scrollHeight-abs(ct).top>innerHeight-hh)ys.push(frame(ct,ct)); // at the very bottom the arrow is gone
+  ys.push(max);
+  return [...new Set(ys.filter(y=>y!=null).map(y=>Math.round(Math.min(max,Math.max(0,y)))))].sort((a,b)=>a-b);
+};
+const nextStop=()=>sectionStops().find(y=>y>scrollY+24);
+if(more)more.addEventListener('click',()=>{
+  const y=nextStop();
+  if(y!=null)scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+});
 
 // product tiles open one full-width details band at a time
 const prods=document.querySelector('.prods');
@@ -190,10 +218,30 @@ const setPanel=(key,open,scroll)=>{
   item.drawer.setAttribute('aria-hidden',open?'false':'true');
   item.drawer.inert=!open;
   if(open&&scroll&&prods){
-    const y=prods.getBoundingClientRect().bottom+scrollY-innerHeight*.34;
-    if(y>scrollY+8)scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+    // the band is one screen tall: line its top up under the header so it fills the view
+    const hh=parseFloat(getComputedStyle(document.querySelector('header')).height)||56;
+    const y=prods.getBoundingClientRect().bottom+scrollY-hh;
+    if(Math.abs(y-scrollY)>4)scrollTo({top:y,behavior:reduce?'auto':'smooth'});
   }
 };
+
+// Cicada's two scenes share one stage; the tabs swap the picture and its caption together
+const setView=view=>{
+  document.querySelectorAll('[data-view]').forEach(t=>{
+    const on=t.dataset.view===view;
+    t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
+    const fig=$(t.getAttribute('aria-controls'));if(fig)fig.hidden=!on;
+    document.querySelectorAll(`[data-cap="${t.dataset.view}"]`).forEach(c=>c.hidden=!on);
+  });
+};
+document.querySelectorAll('[role="tablist"]').forEach(list=>{
+  list.addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(t)setView(t.dataset.view)});
+  list.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    const tabs=[...list.querySelectorAll('[role="tab"]')],i=tabs.indexOf(document.activeElement);if(i<0)return;
+    const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();setView(n.dataset.view);e.preventDefault();
+  });
+});
 
 document.addEventListener('click',e=>{
   const tog=e.target.closest('[data-toggle]');
@@ -205,7 +253,10 @@ document.addEventListener('click',e=>{
     return;
   }
   const openLink=e.target.closest('[data-open]');
-  if(openLink)setPanel(openLink.dataset.open,true);
+  if(openLink&&panels[openLink.dataset.open]){
+    e.preventDefault();history.replaceState(null,'','#'+openLink.dataset.open);
+    setPanel(openLink.dataset.open,true,true);
+  }
 });
 
 document.addEventListener('keydown',e=>{
@@ -221,7 +272,8 @@ document.addEventListener('keydown',e=>{
 const syncHashPanel=()=>{
   const h=location.hash.replace('#','');
   const key=h==='trench'?'cicada':h;
-  if(panels[key])setPanel(key,true);
+  if(h==='trench')setView('cic-b');
+  if(panels[key])setPanel(key,true,true);
 };
 addEventListener('hashchange',syncHashPanel);
 syncHashPanel();
