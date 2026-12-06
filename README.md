@@ -5,8 +5,8 @@ Website for TecTon's sensor seeds: Cicada for soil and sand, and Onyx for collap
 The design comes from the team's Figma Make file "Prepare Import Setup" (Dec 3 2026).
 
 ## Files
-- `index.html`: single-page site with expandable Cicada, Onyx and Trench Watch sections.
-- `site.css`, `site.js`: shared styles, the scroll-driven hero, the expandable panels and the script that draws the diagram textures. No build step; fonts load from Google Fonts.
+- `index.html`: single-page site; the Cicada and Onyx tiles open one full-width details band at a time (Trench Watch sits inside Cicada).
+- `site.css`, `site.js`: shared styles, the scroll-driven hero, the details bands and the ASCII world map behind the team intro. No build step; fonts load from Google Fonts.
 - `img/`: Blender renders of the team's CAD.
 
 ## Run it
