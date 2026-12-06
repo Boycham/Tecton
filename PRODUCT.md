@@ -45,7 +45,7 @@ Use these references for silhouette and visible exterior geometry only. Do not e
 - Do not publish numbers, specifications, accuracy figures, simulation results, prices, or progress/status.
 - There is no app. Never show app screens.
 - Present TecTon only in civilian rescue and safety contexts; never suggest military use.
-- Use the placeholder contact email `hello@tecton.example`.
+- Contact: team@tecton.systems and (510) 878-5395.
 - Explain the workflow simply: drop the seeds, listen for survivor vibrations, then locate the spot to dig first.
 
 ## Product Principles

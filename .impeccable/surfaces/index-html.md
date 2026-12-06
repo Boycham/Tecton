@@ -6,7 +6,7 @@ related_targets: []
 ---
 
 Scope: index.html, the whole TecTon site (single page since the Figma Make redesign of 2026-12-03; seeds.html removed). Mode: Persuade.
-Audience: rescue organisations, mentors, supporters. Action: email hello@tecton.example to work with the team. Proof: renders of the two seeds made from the team's own CAD, labelled as renders of concept designs. No app, no simulation, no numbers, no specs, no status, no progress on the home page. Constraints: idea and appearance only; Cicada is for soil and sand, Onyx for collapsed buildings; no military use; no logos, wording or images from anduril.com or cluely.com; no video; no generated imagery.
+Audience: rescue organisations, mentors, supporters. Action: email team@tecton.systems or call (510) 878-5395 to work with the team. Proof: renders of the two seeds made from the team's own CAD, labelled as renders of concept designs. No app, no simulation, no numbers, no specs, no status, no progress on the home page. Constraints: idea and appearance only; Cicada is for soil and sand, Onyx for collapsed buildings; no military use; no logos, wording or images from anduril.com or cluely.com; no video; no generated imagery.
 
 ## Direction contract
 THESIS: Two seeds, two kinds of ground. A visitor should understand the idea and know what each seed looks like within one scroll.
