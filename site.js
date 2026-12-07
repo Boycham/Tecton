@@ -3,6 +3,8 @@ const $=id=>document.getElementById(id);
 
 // header state, floating CTA, word reveal
 const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact'),rv=$('reveal');
+const panel=document.querySelector('.dark-panel');
+const chOnyx=$('ch-onyx');
 const heroStage=$('hero-stage'),heroGlow=$('hero-glow'),heroCopy=$('hero-copy'),more=$('more');
 const heroSky=heroStage?heroStage.querySelector('.hero-sky'):null,heroModels=$('hero-models');
 const hmCicada=$('hm-cicada'),hmOnyx=$('hm-onyx'),onyxAir=$('onyx-air'),onyxRest=$('onyx-rest');
@@ -142,6 +144,16 @@ const onScroll=()=>{raf=0;const hb=hero.getBoundingClientRect().bottom,ct=close.
     }
   }
   if(more)more.classList.toggle('gone',scrollY+innerHeight>=document.documentElement.scrollHeight-4);
+  // page tone: dim the page while the dark panel holds the screen, cool it on the way into contact
+  if(panel&&!reduce){
+    const vh=innerHeight,p=panel.getBoundingClientRect(),od=document.querySelector('.detail.open');
+    const cr=chOnyx&&chOnyx.classList.contains('chap-live')?chOnyx.getBoundingClientRect():null;
+    const onyx=!!cr&&cr.top<vh*.7&&cr.bottom>vh*.4;
+    const dark=onyx||(p.top<vh*.55&&p.bottom>vh*.45&&hb<=0&&ct>=vh&&(!od||od.getBoundingClientRect().top>=vh));
+    document.body.classList.toggle('tone-dark',dark);
+    document.body.classList.toggle('tone-onyx',onyx);
+    document.body.classList.toggle('tone-cool',!dark&&ct<vh*.72);
+  }
   if(tick)tick()};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
 addEventListener('resize',()=>{onScroll();if(sky)renderHeroScene(reduce ? .95 : curP)});
@@ -171,9 +183,67 @@ if(sky&&!reduce){
   });
 }
 
+// seed chapters: scrolling plays a rendered frame sequence on a canvas while three lines of text hand over.
+// Without this (no script, reduced motion) each chapter stays a still picture beside its text.
+const chapters=[];
+if(!reduce&&'IntersectionObserver' in window){
+  const smst=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+  document.querySelectorAll('.chap[data-seq]').forEach(sec=>{
+    const cv=sec.querySelector('.chap-cv'),ctx=cv&&cv.getContext&&cv.getContext('2d');if(!ctx)return;
+    const n=+sec.dataset.frames,name=sec.dataset.seq,imgs=new Array(n),beats=[...sec.querySelectorAll('.beat')].map(el=>({el,a:+el.dataset.in,b:+el.dataset.out}));
+    const st={sec,cur:-1,target:0,loaded:false,near:false,W:0,H:0};
+    const size=()=>{const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();st.W=cv.width=Math.round(r.width*d);st.H=cv.height=Math.round(r.height*d);st.top=matchMedia('(max-width:900px)').matches;st.cur=-1;st.fx=null};
+    const load=()=>{if(st.loaded)return;st.loaded=true;
+      const dir='img/seq/'+name+(innerWidth<700?'-s/':'/');
+      for(let i=0;i<n;i++){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;if(Math.abs(i-st.cur*(n-1))<1.5){st.cur=-1;st.fx=null}kick()};im.src=dir+'f'+String(i).padStart(3,'0')+'.webp';if(im.decode)im.decode().catch(()=>{});imgs[i]=im}};
+    const pick=i=>{for(let k=i;k>=0;k--)if(imgs[k]&&imgs[k].ok)return imgs[k];for(let k=i+1;k<n;k++)if(imgs[k]&&imgs[k].ok)return imgs[k];return null};
+    const put=(im,alpha)=>{if(!im)return;
+      const narrow=st.W<st.H*.92,s=Math.min(st.H/im.height*(narrow?1.04:1),st.W/(im.width*(narrow?.72:.6))),w=im.width*s,h=im.height*s;
+      ctx.globalAlpha=alpha;ctx.drawImage(im,(st.W-w)/2,(st.H-h)/2+(narrow?st.H*.07:0),w,h)};
+    st.n=n;
+    st.draw=(p,fx)=>{
+      const x=Math.min(n-1,Math.max(0,fx)),i=Math.floor(x),t=x-i; // fx is the frame position: it follows the scroll and settles on a whole frame
+      ctx.clearRect(0,0,st.W,st.H);put(pick(i),1);
+      if(t>.02&&i+1<n&&imgs[i+1]&&imgs[i+1].ok&&imgs[i]&&imgs[i].ok)put(imgs[i+1],t); // blend neighbours so slow scrolling stays smooth
+      ctx.globalAlpha=1;
+      for(const b of beats){
+        const o=smst(b.a,b.a+.07,p)*(1-smst(b.b,b.b+.07,p)),dir=p<(b.a+b.b)/2?1:-1,off=(1-o)*26*dir;
+        b.el.style.opacity=o.toFixed(3);
+        b.el.style.transform=(st.top?'':'translateY(-50%) ')+'translateY('+off.toFixed(1)+'px)';
+        b.el.style.filter=o>.98?'':'blur('+((1-o)*7).toFixed(1)+'px)';
+        b.el.classList.toggle('on',o>.6);
+      }
+    };
+    st.measure=()=>{const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;st.target=Math.min(1,Math.max(0,-r.top/Math.max(1,run)));st.near=r.top<innerHeight*2.5&&r.bottom>-innerHeight;if(st.near)load()};
+    sec.classList.add('chap-live');size();st.size=size;chapters.push(st);
+  });
+}
+let chapRaf=0;
+const chapLoop=()=>{chapRaf=0;let again=false;
+  for(const st of chapters){
+    if(!st.near)continue;
+    const first=st.cur<0,next=first?st.target:st.cur+(st.target-st.cur)*.2;
+    const done=Math.abs(next-st.target)<.0006,p=done?st.target:next;
+    // while scrolling the frame position tracks the scroll and neighbours blend; once still it eases onto the nearest whole frame
+    const goal=done?Math.round(p*(st.n-1)):p*(st.n-1);
+    let fx=first||st.fx==null?goal:st.fx+(goal-st.fx)*(done?.18:1);
+    const settled=Math.abs(fx-goal)<.012;if(settled)fx=goal;
+    if(p!==st.cur||fx!==st.fx){st.cur=p;st.fx=fx;st.draw(p,fx)}
+    if(!done||!settled)again=true;
+  }
+  if(again)chapRaf=requestAnimationFrame(chapLoop)};
+function kick(){if(!chapRaf)chapRaf=requestAnimationFrame(chapLoop)}
+if(chapters.length){
+  const upd=()=>{chapters.forEach(st=>st.measure());kick()};
+  addEventListener('scroll',upd,{passive:true});
+  addEventListener('resize',()=>{chapters.forEach(st=>st.size());upd()});
+  upd();
+}
+
 // scroll cue: each press moves to the next section and frames it in the clear part of the window
 // (below the header, above the bottom buttons). An open Cicada/Onyx panel is its own stop.
 const BOTTOM_CLEAR=76;
+const CHAP_STOPS=[.12,.49,.9];
 const sectionStops=()=>{
   const hh=hdr?hdr.offsetHeight:56,max=document.documentElement.scrollHeight-innerHeight;
   const abs=el=>{const r=el.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY}};
@@ -187,6 +257,9 @@ const sectionStops=()=>{
   if(hero){ys.push(hero.offsetTop,hero.offsetTop+Math.max(0,hero.offsetHeight-innerHeight))}
   ys.push(frame(q('#state .wrap'),q('#state .wrap')));
   ys.push(frame(q('#how .dark-panel'),q('#how .dark-panel')));
+  document.querySelectorAll('.chap-live').forEach(c=>{ // one stop per line of the chapter
+    const t=abs(c).top,run=c.offsetHeight-innerHeight;CHAP_STOPS.forEach(f=>ys.push(t+run*f));
+  });
   ys.push(frame(q('#seeds .sech'),q('.prods')));
   const open=q('.detail.open .detail-in');
   if(open)ys.push(abs(open).top-hh);
