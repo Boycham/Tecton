@@ -58,25 +58,6 @@
       </div>
       <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
 
-      <div class="hero-models" id="hero-models">
-        <figure class="hmodel hmodel-cicada" id="hm-cicada">
-          <div class="hm-rings" id="rings-cicada" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="hm-shadow" id="sh-cicada" aria-hidden="true"></div>
-          <img src="img/cicada.webp" alt="Cicada: an aluminium tube with four orange fins and a dark cap at the top, a dark foot plate near the bottom and a steel spike below it" width="505" height="863" fetchpriority="high">
-          <figcaption id="cap-cicada"><b>Cicada</b><span>Soil, sand &amp; trench edges</span></figcaption>
-        </figure>
-
-        <figure class="hmodel hmodel-onyx" id="hm-onyx">
-          <div class="hm-rings" id="rings-onyx" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="hm-shadow" id="sh-onyx" aria-hidden="true"></div>
-          <div class="onyx-pair">
-            <img class="onyx-air" id="onyx-air" src="img/onyx_tilt.webp" alt="" aria-hidden="true" width="760" height="726" fetchpriority="high">
-            <img class="onyx-rest" id="onyx-rest" src="img/onyx.webp" alt="Onyx: a round, bright orange puck with three small steel points on its face" width="618" height="489" fetchpriority="high">
-          </div>
-          <figcaption id="cap-onyx"><b>Onyx</b><span>Collapsed buildings &amp; rubble</span></figcaption>
-        </figure>
-      </div>
-
       <div class="hcopy px" id="hero-copy">
         <p class="eyebrow">Sensor seeds for rescue</p>
         <h2 class="hero-h" id="h1">Simple seeds, <em>dropped by drone.</em></h2>
@@ -85,6 +66,17 @@
           <a class="pill" href="#contact">Work with us <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
           <a class="ghost-pill" href="#seeds">Meet Cicada &amp; Onyx</a>
         </div>
+      </div>
+
+      <div class="hero-models">
+        <figure class="hmodel hmodel-cicada">
+          <img src="img/cicada.webp" alt="Cicada: an aluminium tube with four orange fins and a dark cap at the top, a dark foot plate near the bottom and a steel spike below it" width="505" height="863" fetchpriority="high">
+          <figcaption><b>Cicada</b><span>Soil, sand &amp; trench edges</span></figcaption>
+        </figure>
+        <figure class="hmodel hmodel-onyx">
+          <img src="img/onyx.webp" alt="Onyx: a round, bright orange puck with three small steel points on its face" width="618" height="489" fetchpriority="high">
+          <figcaption><b>Onyx</b><span>Collapsed buildings &amp; rubble</span></figcaption>
+        </figure>
       </div>
 
     </div>
@@ -138,43 +130,19 @@
     </div>
   </section>
 
-  <section class="chap chap-cicada" id="ch-cicada" aria-labelledby="chc-h" data-seq="cicada" data-frames="60">
-    <div class="chap-stage">
-      <canvas class="chap-cv" aria-hidden="true"></canvas>
-      <img class="chap-still" src="img/seq/cicada/f052.webp" alt="Cicada planted upright in the ground: a slim metal tube with four orange tail fins, a round foot resting on the surface and its steel spike below it" width="1000" height="1000" loading="lazy" decoding="async">
-      <div class="beats px">
-        <div class="beat b-l" data-in="-1" data-out="0.27"><h2 id="chc-h">Cicada</h2><p>For soil, sand and trench edges.</p></div>
-        <div class="beat b-r" data-in="0.37" data-out="0.60"><h3>Lands upright</h3><p>Four tail fins steady the fall, so the steel spike drives into loose ground and the round foot stops it at the surface.</p></div>
-        <div class="beat b-l b-up" data-in="0.70" data-out="2"><h3>Listens through the soil</h3><p>Planted and still, it feels for faint tapping and movement coming through the ground.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chap chap-onyx" id="ch-onyx" aria-labelledby="cho-h" data-seq="onyx" data-frames="60">
-    <div class="chap-stage">
-      <canvas class="chap-cv" aria-hidden="true"></canvas>
-      <img class="chap-still" src="img/seq/onyx/f052.webp" alt="Onyx resting on the ground: a low, round orange puck with small steel points on its face" width="1000" height="1000" loading="lazy" decoding="async">
-      <div class="beats px">
-        <div class="beat b-l" data-in="-1" data-out="0.27"><h2 id="cho-h">Onyx</h2><p>For earthquake rubble and collapsed buildings.</p></div>
-        <div class="beat b-r" data-in="0.37" data-out="0.60"><h3>Lands either way up</h3><p>Steel points on both faces grip broken concrete, whichever side comes down.</p></div>
-        <div class="beat b-l b-up" data-in="0.70" data-out="2"><h3>Listens into the voids</h3><p>Resting on the pile, it feels for tapping and movement in the gaps below.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="teaser" id="seeds" aria-labelledby="seeds-h">
     <div class="wrap px">
       <div class="sech" data-reveal>
         <h2 id="seeds-h">Two seeds for two kinds of ground</h2>
-        <p>Loose earth and shattered concrete carry vibration differently, so each rescue site gets its own seed. Select one to see how it works.</p>
+        <p>Loose earth and shattered concrete carry vibration differently, so each rescue site gets its own seed. Select one to see it at work.</p>
       </div>
       <div class="prods" data-reveal>
-        <button class="prod" id="cicada" type="button" aria-expanded="false" aria-controls="detail-cicada" data-toggle="cicada">
-          <span class="prod-art"><img src="img/cicada.webp" alt="" width="505" height="863" loading="lazy"></span>
+        <button class="prod" id="cicada" type="button" aria-expanded="false" aria-controls="detail-cicada" data-toggle="cicada" data-seq="cicada" data-frames="60">
+          <span class="prod-art"><img class="prod-still" src="img/seq/cicada-s/f052.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><canvas class="prod-cv" aria-hidden="true"></canvas></span>
           <span class="prod-row"><span class="prod-name">Cicada</span><span class="prod-for">Soil, sand and trench edges</span><span class="prod-ico"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </button>
-        <button class="prod" id="onyx" type="button" aria-expanded="false" aria-controls="detail-onyx" data-toggle="onyx">
-          <span class="prod-art"><img src="img/onyx.webp" alt="" width="618" height="489" loading="lazy"></span>
+        <button class="prod" id="onyx" type="button" aria-expanded="false" aria-controls="detail-onyx" data-toggle="onyx" data-seq="onyx" data-frames="60">
+          <span class="prod-art"><img class="prod-still" src="img/seq/onyx-s/f052.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><canvas class="prod-cv" aria-hidden="true"></canvas></span>
           <span class="prod-row"><span class="prod-name">Onyx</span><span class="prod-for">Earthquake rubble and collapsed buildings</span><span class="prod-ico"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         </button>
       </div>
@@ -184,45 +152,44 @@
       <div class="detail-clip">
         <div class="detail-in px">
           <div class="wrap dt">
-            <div class="dt-side">
-              <h3 id="cic-h">Cicada <span>planted nose-down to listen through loose earth</span></h3>
-              <p class="dt-lead">Dropped by drone or placed by hand, Cicada’s four tail fins keep it upright so the steel spike drives into soil or sand, and the round foot stops it at the surface.</p>
+            <div class="dt-bar">
+              <h3 id="cic-h">Cicada</h3>
               <div class="dt-tabs" role="tablist" aria-label="Cicada at work">
                 <button type="button" role="tab" id="tab-cic-a" aria-selected="true" aria-controls="fig-cic-a" data-view="cic-a">Trench collapse</button>
                 <button type="button" role="tab" id="tab-cic-b" aria-selected="false" aria-controls="fig-cic-b" data-view="cic-b" tabindex="-1">Trench Watch</button>
               </div>
-              <div class="dt-cap" id="cap-cic-a" data-cap="cic-a">
-                <p>A tap travels through the soil and reaches nearby seeds one after another, numbered here in the order they hear it. Together they mark a likely area to dig, not an exact spot, and crews narrow it down from there.</p>
-              </div>
-              <div class="dt-cap" id="cap-cic-b" data-cap="cic-b" hidden>
-                <p>After a landslide, crews dig below ground that may still move. Cicadas set by hand in a line behind the fresh edge sense the ground starting to tilt and warn the crew to move clear. The same works along the lip of an open trench.</p>
-                <div class="lv">
-                  <div><i></i><span><b>Watch this slope</b>The ground behind the edge has started to tilt</span></div>
-                  <div><i></i><span><b>Get out</b>The tilt is speeding up</span></div>
-                </div>
-              </div>
+              <p class="dt-hint">Select a label to look closer</p>
+              <button class="dt-close" type="button" data-toggle="cicada" aria-label="Close Cicada details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
             </div>
             <div class="dt-stage">
-              <figure class="scene" id="fig-cic-a" role="tabpanel" aria-labelledby="tab-cic-a" aria-describedby="cap-cic-a">
+              <figure class="scene" id="fig-cic-a" role="tabpanel" aria-labelledby="tab-cic-a">
                 <div class="scene-media">
-                  <img src="img/scene-cicada-1600.webp" srcset="img/scene-cicada-960.webp 960w, img/scene-cicada-1600.webp 1600w" sizes="(max-width:760px) 100vw, 70vw" width="1600" height="1000" alt="Cutaway of a collapsed trench. A worker sits in an air pocket under loose fill and taps. Rings of vibration spread through the soil layers to five Cicada seeds on the surface, numbered in the order they hear it. An orange zone on the surface marks the likely area to dig." loading="lazy" decoding="async">
-                  <svg class="scene-lines" viewBox="0 0 1600 1000" aria-hidden="true"><path class="ld hot" d="M876 371L876 121"/><circle class="dot hot" cx="876" cy="371" r="4.5"/><path class="ld " d="M703 763L473 803"/><circle class="dot " cx="703" cy="763" r="4.5"/><path class="ld  minor" d="M810 844L960 884"/><circle class="dot  minor" cx="810" cy="844" r="4.5"/><path class="ld  minor" d="M705 665L875 655"/><circle class="dot  minor" cx="705" cy="665" r="4.5"/><path class="ld " d="M485 298L285 178"/><circle class="dot " cx="485" cy="298" r="4.5"/><path class="ld  minor" d="M88 368L112 368"/><circle class="dot  minor" cx="88" cy="368" r="4.5"/><path class="ld  minor" d="M103 454L127 454"/><circle class="dot  minor" cx="103" cy="454" r="4.5"/><path class="ld  minor" d="M137 659L161 659"/><circle class="dot  minor" cx="137" cy="659" r="4.5"/></svg>
-                  <span class="mk hot" style="left:54.75%;top:37.07%" aria-hidden="true">A</span><span class="cl hot strong a-cb" style="left:54.75%;top:12.07%">Likely area: dig here first</span><span class="mk" style="left:43.92%;top:76.34%" aria-hidden="true">B</span><span class="cl  a-lt" style="left:29.55%;top:80.34%">Trapped worker taps</span><span class="cl minor a-rt" style="left:59.97%;top:88.43%">Air pocket</span><span class="cl minor a-rb" style="left:54.71%;top:65.46%">Collapsed trench, loose soil</span><span class="mk" style="left:30.31%;top:29.81%" aria-hidden="true">C</span><span class="cl  a-lb" style="left:17.81%;top:17.81%">Cicada seeds</span><span class="cl minor a-rt" style="left:7.03%;top:36.85%">Topsoil</span><span class="cl minor a-rt" style="left:7.92%;top:45.37%">Sand</span><span class="cl minor a-rt" style="left:10.09%;top:65.94%">Damp clay</span><span class="bd hot" style="left:60.56%;top:23.61%" aria-hidden="true">1</span><span class="bd" style="left:74.77%;top:36.40%" aria-hidden="true">2</span><span class="bd" style="left:30.99%;top:22.31%" aria-hidden="true">3</span><span class="bd" style="left:82.71%;top:25.91%" aria-hidden="true">4</span><span class="bd" style="left:30.10%;top:13.54%" aria-hidden="true">5</span>
+                  <div class="scene-zoom">
+                    <img src="img/scene-cicada-1600.webp" srcset="img/scene-cicada-960.webp 960w, img/scene-cicada-1600.webp 1600w" sizes="(max-width:760px) 100vw, 92vw" width="1600" height="1000" alt="Cutaway of a collapsed trench. A worker sits in an air pocket under loose fill and taps. Rings of vibration spread through the soil layers to five Cicada seeds on the surface, numbered in the order they hear it. An orange zone on the surface marks the likely area to dig." loading="lazy" decoding="async">
+                    <svg class="scene-lines" viewBox="0 0 1600 1000" aria-hidden="true"><g data-spot="0"><path class="ld hot" d="M876 371L876 121"/><circle class="dot hot" cx="876" cy="371" r="4.5"/></g><g data-spot="1"><path class="ld " d="M703 763L473 803"/><circle class="dot " cx="703" cy="763" r="4.5"/></g><g data-spot="2"><path class="ld  minor" d="M810 844L960 884"/><circle class="dot  minor" cx="810" cy="844" r="4.5"/></g><g data-spot="3"><path class="ld  minor" d="M705 665L875 655"/><circle class="dot  minor" cx="705" cy="665" r="4.5"/></g><g data-spot="4"><path class="ld " d="M485 298L285 178"/><circle class="dot " cx="485" cy="298" r="4.5"/></g><g data-spot="5"><path class="ld  minor" d="M88 368L112 368"/><circle class="dot  minor" cx="88" cy="368" r="4.5"/></g><g data-spot="6"><path class="ld  minor" d="M103 454L127 454"/><circle class="dot  minor" cx="103" cy="454" r="4.5"/></g><g data-spot="7"><path class="ld  minor" d="M137 659L161 659"/><circle class="dot  minor" cx="137" cy="659" r="4.5"/></g></svg>
+                    <span class="bd hot" style="left:60.56%;top:23.61%" aria-hidden="true">1</span><span class="bd" style="left:74.77%;top:36.40%" aria-hidden="true">2</span><span class="bd" style="left:30.99%;top:22.31%" aria-hidden="true">3</span><span class="bd" style="left:82.71%;top:25.91%" aria-hidden="true">4</span><span class="bd" style="left:30.10%;top:13.54%" aria-hidden="true">5</span>
+                  </div>
+                  <button type="button" class="cl hot strong a-cb" style="left:54.75%;top:12.07%" data-spot="0">Likely area: dig here first</button><button type="button" class="cl  a-lt" style="left:29.55%;top:80.34%" data-spot="1">Trapped worker taps</button><button type="button" class="cl minor a-rt" style="left:59.97%;top:88.43%" data-spot="2">Air pocket</button><button type="button" class="cl minor a-rb" style="left:54.71%;top:65.46%" data-spot="3">Collapsed trench, loose soil</button><button type="button" class="cl  a-lb" style="left:17.81%;top:17.81%" data-spot="4">Cicada seeds</button><button type="button" class="cl minor a-rt" style="left:7.03%;top:36.85%" data-spot="5">Topsoil</button><button type="button" class="cl minor a-rt" style="left:7.92%;top:45.37%" data-spot="6">Sand</button><button type="button" class="cl minor a-rt" style="left:10.09%;top:65.94%" data-spot="7">Damp clay</button>
+                  <button type="button" class="mk hot" style="left:54.75%;top:37.10%" data-spot="0" aria-label="Likely area: dig here first">A</button><button type="button" class="mk" style="left:43.94%;top:76.30%" data-spot="1" aria-label="Trapped worker taps">B</button><button type="button" class="mk" style="left:30.31%;top:29.80%" data-spot="4" aria-label="Cicada seeds">C</button>
                   <span class="scene-note">Render · seeds shown larger than scale</span>
                 </div>
-                <ol class="scene-key"><li><i class="mk hot" aria-hidden="true">A</i>Likely area: dig here first</li><li><i class="mk" aria-hidden="true">B</i>Trapped worker taps</li><li><i class="mk" aria-hidden="true">C</i>Cicada seeds</li></ol>
+                <div class="scene-info" tabindex="-1" aria-label="About this part of the picture"><div class="si-body" aria-live="polite" aria-atomic="true"><h4 class="si-t"></h4><p class="si-p"></p></div><div class="si-nav"><button type="button" class="si-step" data-step="-1" aria-label="Previous label"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="si-step" data-step="1" aria-label="Next label"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="si-back">Full view</button></div></div>
+                <ol class="scene-key"><li data-at="56,42" data-zoom="1.8"><button type="button" data-spot="0"><i class="mk hot" aria-hidden="true">A</i><span>Likely area: dig here first</span></button><p>The seeds nearest the tapping hear it first, and the ones further away hear it a moment later. From that order they mark a patch of ground where the tapping most likely comes from. It is an area, not an exact spot, so crews start digging here and narrow it down as they go.</p></li><li data-at="46,80" data-zoom="2.1"><button type="button" data-spot="1"><i class="mk" aria-hidden="true">B</i><span>Trapped worker taps</span></button><p>A voice does not carry far through soil, so someone buried may not be heard from the surface. Knocking on a pipe, a tool or the trench wall does carry, as vibration through the ground. That knocking is what the seeds listen for.</p></li><li data-at="47,84" data-zoom="2.4"><button type="button" data-spot="2"><span>Air pocket</span></button><p>A collapse does not always fill a trench completely. Soil can bridge over shoring, pipe or equipment and leave a small space where a person can still breathe. That is why a fast dig in the right place matters so much.</p></li><li data-at="46,62" data-zoom="1.9"><button type="button" data-spot="3"><span>Collapsed trench, loose soil</span></button><p>When a trench wall gives way, the soil that falls in is loose, and more can follow. Rescuers cannot safely stand in it or probe it straight away. Listening from the surface gives them a place to start without stepping in.</p></li><li data-at="33,24" data-zoom="2.1"><button type="button" data-spot="4"><i class="mk" aria-hidden="true">C</i><span>Cicada seeds</span></button><p>Each Cicada is dropped by drone or set by hand. Four fins keep it upright, the steel spike drives into the ground and the round foot stops it at the surface, so it sits firmly in the soil. The numbers show the order in which the seeds hear a tap.</p></li><li data-at="22,38" data-zoom="2.0"><button type="button" data-spot="5"><span>Topsoil</span></button><p>The loose top layer. Cicada's spike pushes into it and the foot rests on it, which holds the seed still enough to feel faint movement.</p></li><li data-at="22,47" data-zoom="2.0"><button type="button" data-spot="6"><span>Sand</span></button><p>A looser layer underneath. Vibration moves through it differently than through the layers above and below, so a tap changes speed and direction as it crosses from one to the next.</p></li><li data-at="23,64" data-zoom="2.0"><button type="button" data-spot="7"><span>Damp clay</span></button><p>A denser, wetter layer. Real ground is a stack of layers like these, and nobody knows the exact stack before they arrive. That is one reason the seeds mark a likely area and not a single point.</p></li></ol>
               </figure>
-              <figure class="scene scene-photo" id="fig-cic-b" role="tabpanel" aria-labelledby="tab-cic-b" aria-describedby="cap-cic-b" hidden>
+              <figure class="scene scene-photo" id="fig-cic-b" role="tabpanel" aria-labelledby="tab-cic-b" hidden>
                 <div class="scene-media">
-                  <img src="img/scene-landslide-1600.webp" srcset="img/scene-landslide-960.webp 960w, img/scene-landslide-1600.webp 1600w" sizes="(max-width:760px) 100vw, 70vw" width="1600" height="1000" alt="Ground-level view along the edge of a fresh landslide. Small Cicada seeds stand in the grass in a line, set back from the edge and following it up and around the head of the slide. A crack has opened in the turf behind the two nearest seeds and they lean toward the drop; the nearest is ringed in amber. Below, in the bare slide, a rescue crew in helmets digs at the wreck of a tin-roofed shed." loading="lazy" decoding="async">
-                  <svg class="scene-lines" viewBox="0 0 1600 1000" aria-hidden="true"><path class="tw-ring" style="--i:0" d="M609 885L603 880L594 876L584 873L572 871L558 869L544 868L528 867L512 868L495 869L478 871L462 873L446 876L431 880L417 885L405 890L394 895L386 901L380 907L377 913L377 919L381 924L387 930L397 934L410 938L425 941L443 942L462 943L483 942L503 941L524 938L543 934L560 930L576 924L589 919L600 913L607 907L612 901L614 895L612 890Z"/><path class="tw-ring" style="--i:1" d="M660 877L650 871L637 865L622 861L604 857L584 855L563 853L541 853L518 853L494 855L470 857L446 861L422 865L400 871L379 877L360 884L343 892L329 901L319 910L313 919L312 928L316 937L324 946L339 953L358 959L382 964L410 967L441 968L473 967L506 964L538 959L568 953L595 946L619 937L638 928L653 919L663 910L668 901L670 892L667 884Z"/><path class="tw-ring" style="--i:2" d="M709 870L695 862L677 855L657 850L634 845L608 842L581 840L552 840L523 840L492 842L461 845L431 850L400 855L370 862L342 870L316 879L293 890L273 901L257 913L247 926L243 939L246 951L256 963L274 974L300 984L333 990L372 995L416 996L462 995L509 990L554 984L596 974L633 963L664 951L689 939L708 926L719 913L725 901L725 890L719 879Z"/><path class="ld amb" d="M484 788L602 696"/><circle class="dot amb" cx="484" cy="788" r="4.5"/><path class="ld " d="M397 204L305 120"/><circle class="dot " cx="397" cy="204" r="4.5"/><path class="ld " d="M1160 449L1292 599"/><circle class="dot " cx="1160" cy="449" r="4.5"/><path class="ld  minor" d="M207 334L237 466"/><circle class="dot  minor" cx="207" cy="334" r="4.5"/><path class="ld  minor" d="M824 262L882 86"/><circle class="dot  minor" cx="824" cy="262" r="4.5"/><path class="ld  minor" d="M1236 742L1332 860"/><circle class="dot  minor" cx="1236" cy="742" r="4.5"/></svg>
-                  <span class="mk amb" style="left:35.12%;top:88.45%" aria-hidden="true">A</span><span class="cl amb strong a-rb" style="left:37.62%;top:69.65%">Ground starts to tilt: seeds warn the crew</span><span class="mk" style="left:21.17%;top:21.22%" aria-hidden="true">B</span><span class="cl  a-lb" style="left:19.04%;top:12.02%">Cicadas along the edge</span><span class="mk" style="left:77.12%;top:49.29%" aria-hidden="true">C</span><span class="cl  a-rt" style="left:80.75%;top:59.89%">Rescue crew digging</span><span class="cl minor a-rt" style="left:14.81%;top:46.60%">Tension crack</span><span class="cl minor a-rb" style="left:55.14%;top:8.64%">Fresh scarp</span><span class="cl minor a-rt" style="left:83.25%;top:86.00%">Slide debris</span>
+                  <div class="scene-zoom">
+                    <img src="img/scene-landslide-1600.webp" srcset="img/scene-landslide-960.webp 960w, img/scene-landslide-1600.webp 1600w" sizes="(max-width:760px) 100vw, 92vw" width="1600" height="1000" alt="Ground-level view along the edge of a fresh landslide. Small Cicada seeds stand in the grass in a line, set back from the edge and following it up and around the head of the slide. A crack has opened in the turf behind the two nearest seeds and they lean toward the drop; the nearest is ringed in amber. Below, in the bare slide, a rescue crew in helmets digs at the wreck of a tin-roofed shed." loading="lazy" decoding="async">
+                    <svg class="scene-lines" viewBox="0 0 1600 1000" aria-hidden="true"><path class="tw-ring" style="--i:0" d="M609 885L603 880L594 876L584 873L572 871L558 869L544 868L528 867L512 868L495 869L478 871L462 873L446 876L431 880L417 885L405 890L394 895L386 901L380 907L377 913L377 919L381 924L387 930L397 934L410 938L425 941L443 942L462 943L483 942L503 941L524 938L543 934L560 930L576 924L589 919L600 913L607 907L612 901L614 895L612 890Z"/><path class="tw-ring" style="--i:1" d="M660 877L650 871L637 865L622 861L604 857L584 855L563 853L541 853L518 853L494 855L470 857L446 861L422 865L400 871L379 877L360 884L343 892L329 901L319 910L313 919L312 928L316 937L324 946L339 953L358 959L382 964L410 967L441 968L473 967L506 964L538 959L568 953L595 946L619 937L638 928L653 919L663 910L668 901L670 892L667 884Z"/><path class="tw-ring" style="--i:2" d="M709 870L695 862L677 855L657 850L634 845L608 842L581 840L552 840L523 840L492 842L461 845L431 850L400 855L370 862L342 870L316 879L293 890L273 901L257 913L247 926L243 939L246 951L256 963L274 974L300 984L333 990L372 995L416 996L462 995L509 990L554 984L596 974L633 963L664 951L689 939L708 926L719 913L725 901L725 890L719 879Z"/><g data-spot="0"><path class="ld amb" d="M484 788L602 696"/><circle class="dot amb" cx="484" cy="788" r="4.5"/></g><g data-spot="1"><path class="ld " d="M397 204L397 108"/><circle class="dot " cx="397" cy="204" r="4.5"/></g><g data-spot="2"><path class="ld " d="M1160 449L1236 588"/><circle class="dot " cx="1160" cy="449" r="4.5"/></g><g data-spot="3"><path class="ld  minor" d="M207 334L237 466"/><circle class="dot  minor" cx="207" cy="334" r="4.5"/></g><g data-spot="4"><path class="ld  minor" d="M824 262L882 86"/><circle class="dot  minor" cx="824" cy="262" r="4.5"/></g><g data-spot="5"><path class="ld  minor" d="M1236 742L1332 860"/><circle class="dot  minor" cx="1236" cy="742" r="4.5"/></g></svg>
+                  </div>
+                  <button type="button" class="cl amb strong a-rb" style="left:37.62%;top:69.65%" data-spot="0">Ground starts to tilt: seeds warn the crew</button><button type="button" class="cl  a-cb" style="left:24.81%;top:10.80%" data-spot="1">Cicadas along the edge</button><button type="button" class="cl  a-rt" style="left:77.25%;top:58.80%" data-spot="2">Rescue crew digging</button><button type="button" class="cl minor a-rt" style="left:14.81%;top:46.60%" data-spot="3">Tension crack</button><button type="button" class="cl minor a-rb" style="left:55.14%;top:8.64%" data-spot="4">Fresh scarp</button><button type="button" class="cl minor a-rt" style="left:83.25%;top:86.00%" data-spot="5">Slide debris</button>
+                  <button type="button" class="mk amb" style="left:30.25%;top:78.80%" data-spot="0" aria-label="Ground starts to tilt: seeds warn the crew">A</button><button type="button" class="mk" style="left:24.81%;top:20.40%" data-spot="1" aria-label="Cicadas along the edge">B</button><button type="button" class="mk" style="left:72.50%;top:44.90%" data-spot="2" aria-label="Rescue crew digging">C</button>
                   <span class="scene-note">Render · seeds at true scale, tilt exaggerated</span>
                 </div>
-                <ol class="scene-key"><li><i class="mk amb" aria-hidden="true">A</i>Ground starts to tilt: seeds warn the crew</li><li><i class="mk" aria-hidden="true">B</i>Cicadas along the edge</li><li><i class="mk" aria-hidden="true">C</i>Rescue crew digging</li></ol>
+                <div class="scene-info" tabindex="-1" aria-label="About this part of the picture"><div class="si-body" aria-live="polite" aria-atomic="true"><h4 class="si-t"></h4><p class="si-p"></p></div><div class="si-nav"><button type="button" class="si-step" data-step="-1" aria-label="Previous label"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="si-step" data-step="1" aria-label="Next label"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="si-back">Full view</button></div></div>
+                <ol class="scene-key"><li data-at="31,80" data-zoom="1.9"><button type="button" data-spot="0"><i class="mk amb" aria-hidden="true">A</i><span>Ground starts to tilt: seeds warn the crew</span></button><p>Ground that is about to move often leans a little first. A seed that feels itself tipping raises a warning for the crew: first to watch the slope, and then, if the tilt keeps speeding up, to get out. It warns of movement it can feel, so it is an extra watch and not a guarantee.</p></li><li data-at="26,18" data-zoom="2.2"><button type="button" data-spot="1"><i class="mk" aria-hidden="true">B</i><span>Cicadas along the edge</span></button><p>After a slide, Cicadas are set by hand in a line, a little back from the fresh edge and following it around the head of the slide. The same line works along the lip of an open trench.</p></li><li data-at="68,46" data-zoom="2.0"><button type="button" data-spot="2"><i class="mk" aria-hidden="true">C</i><span>Rescue crew digging</span></button><p>To reach people and buildings, crews have to dig below ground that may still move. The seeds keep a constant watch on the slope above them while they work.</p></li><li data-at="15,34" data-zoom="2.0"><button type="button" data-spot="3"><span>Tension crack</span></button><p>A crack opening in the turf behind the edge is one of the visible signs that a block of ground is starting to come away. The seeds nearest to it are the first to lean.</p></li><li data-at="50,24" data-zoom="1.9"><button type="button" data-spot="4"><span>Fresh scarp</span></button><p>The steep, bare face left where the slide broke away. The ground just behind it has lost its support, so it is the part most likely to go next.</p></li><li data-at="76,74" data-zoom="1.9"><button type="button" data-spot="5"><span>Slide debris</span></button><p>The loose material that came down. People and buildings may be underneath it, which is why crews cannot simply stay clear of the slope.</p></li></ol>
               </figure>
             </div>
-            <button class="dt-close" type="button" data-toggle="cicada" aria-label="Close Cicada details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
           </div>
         </div>
       </div>
@@ -232,25 +199,26 @@
       <div class="detail-clip">
         <div class="detail-in px">
           <div class="wrap dt">
-            <div class="dt-side">
-              <h3 id="onx-h">Onyx <span>settled onto broken slabs to listen into voids</span></h3>
-              <p class="dt-lead">Where a spike cannot get into concrete, Onyx is a low, round puck with steel points on both faces, so it sits firmly on sloped or broken rubble whichever side lands down.</p>
-              <div class="dt-cap" id="cap-onx">
-                <p>Knocking travels along the fallen floors to the pucks on top. They point crews to the part of the building most likely to hold someone, so search teams and dogs can start there.</p>
-              </div>
+            <div class="dt-bar">
+              <h3 id="onx-h">Onyx</h3>
+              <p class="dt-hint">Select a label to look closer</p>
+              <button class="dt-close" type="button" data-toggle="onyx" aria-label="Close Onyx details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
             </div>
             <div class="dt-stage">
-              <figure class="scene" aria-describedby="cap-onx">
+              <figure class="scene" id="fig-onx">
                 <div class="scene-media">
-                  <img src="img/scene-onyx-1600.webp" srcset="img/scene-onyx-960.webp 960w, img/scene-onyx-1600.webp 1600w" sizes="(max-width:760px) 100vw, 70vw" width="1600" height="1000" alt="Cutaway of a collapsed building between two standing ones. The floors have fallen onto each other, leaving gaps. A person lies in the lowest gap and taps; the vibration travels along the fallen slabs to Onyx pucks resting on top of the pile. An orange outline marks the section most likely to hold someone." loading="lazy" decoding="async">
-                  <svg class="scene-lines" viewBox="0 0 1600 1000" aria-hidden="true"><path class="ld hot" d="M488 342L548 172"/><circle class="dot hot" cx="488" cy="342" r="4.5"/><path class="ld " d="M856 356L966 246"/><circle class="dot " cx="856" cy="356" r="4.5"/><path class="ld " d="M530 660L530 810"/><circle class="dot " cx="530" cy="660" r="4.5"/><path class="ld  minor" d="M849 614L1069 674"/><circle class="dot  minor" cx="849" cy="614" r="4.5"/></svg>
-                  <span class="mk hot" style="left:30.50%;top:34.20%" aria-hidden="true">A</span><span class="cl hot strong a-rb" style="left:34.25%;top:17.20%">Most likely section: search here first</span><span class="mk" style="left:53.48%;top:35.63%" aria-hidden="true">B</span><span class="cl  a-rb" style="left:60.36%;top:24.63%">Onyx pucks</span><span class="mk" style="left:33.12%;top:66.00%" aria-hidden="true">C</span><span class="cl  a-ct" style="left:33.12%;top:81.00%">Person in a void</span><span class="cl minor a-rt" style="left:66.82%;top:67.44%">Pancaked floors</span>
+                  <div class="scene-zoom">
+                    <img src="img/scene-onyx-1600.webp" srcset="img/scene-onyx-960.webp 960w, img/scene-onyx-1600.webp 1600w" sizes="(max-width:760px) 100vw, 92vw" width="1600" height="1000" alt="Cutaway of a collapsed building between two standing ones. The floors have fallen onto each other, leaving gaps. A person lies in the lowest gap and taps; the vibration travels along the fallen slabs to Onyx pucks resting on top of the pile. An orange outline marks the section most likely to hold someone." loading="lazy" decoding="async">
+                    <svg class="scene-lines" viewBox="0 0 1600 1000" aria-hidden="true"><g data-spot="0"><path class="ld hot" d="M488 342L548 172"/><circle class="dot hot" cx="488" cy="342" r="4.5"/></g><g data-spot="1"><path class="ld " d="M856 356L966 246"/><circle class="dot " cx="856" cy="356" r="4.5"/></g><g data-spot="2"><path class="ld " d="M530 660L530 810"/><circle class="dot " cx="530" cy="660" r="4.5"/></g><g data-spot="3"><path class="ld  minor" d="M849 614L1069 674"/><circle class="dot  minor" cx="849" cy="614" r="4.5"/></g></svg>
+                  </div>
+                  <button type="button" class="cl hot strong a-rb" style="left:34.25%;top:17.20%" data-spot="0">Most likely section: search here first</button><button type="button" class="cl  a-rb" style="left:60.36%;top:24.63%" data-spot="1">Onyx pucks</button><button type="button" class="cl  a-ct" style="left:33.12%;top:81.00%" data-spot="2">Person in a void</button><button type="button" class="cl minor a-rt" style="left:66.82%;top:67.44%" data-spot="3">Pancaked floors</button>
+                  <button type="button" class="mk hot" style="left:30.50%;top:34.20%" data-spot="0" aria-label="Most likely section: search here first">A</button><button type="button" class="mk" style="left:53.50%;top:35.60%" data-spot="1" aria-label="Onyx pucks">B</button><button type="button" class="mk" style="left:33.12%;top:66.00%" data-spot="2" aria-label="Person in a void">C</button>
                   <span class="scene-note">Render · seeds shown larger than scale</span>
                 </div>
-                <ol class="scene-key"><li><i class="mk hot" aria-hidden="true">A</i>Most likely section: search here first</li><li><i class="mk" aria-hidden="true">B</i>Onyx pucks</li><li><i class="mk" aria-hidden="true">C</i>Person in a void</li></ol>
+                <div class="scene-info" tabindex="-1" aria-label="About this part of the picture"><div class="si-body" aria-live="polite" aria-atomic="true"><h4 class="si-t"></h4><p class="si-p"></p></div><div class="si-nav"><button type="button" class="si-step" data-step="-1" aria-label="Previous label"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="si-step" data-step="1" aria-label="Next label"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="si-back">Full view</button></div></div>
+                <ol class="scene-key"><li data-at="33,40" data-zoom="1.8"><button type="button" data-spot="0"><i class="mk hot" aria-hidden="true">A</i><span>Most likely section: search here first</span></button><p>The pucks that pick up the knocking soonest point to one part of the pile. It is a section of the building, not an exact spot, so search teams and dogs start there and work outward.</p></li><li data-at="52,34" data-zoom="2.1"><button type="button" data-spot="1"><i class="mk" aria-hidden="true">B</i><span>Onyx pucks</span></button><p>A spike cannot get into concrete, so Onyx is a low, round puck with steel points on both faces. It sits firmly on sloped or broken rubble whichever side lands down, which means a drone can place it and nobody has to climb the pile.</p></li><li data-at="33,66" data-zoom="2.2"><button type="button" data-spot="2"><i class="mk" aria-hidden="true">C</i><span>Person in a void</span></button><p>Fallen floors often leave gaps between them. Someone in a gap may not be able to shout through the debris, but knocking on concrete or pipe carries a long way.</p></li><li data-at="52,60" data-zoom="1.9"><button type="button" data-spot="3"><span>Pancaked floors</span></button><p>Floors that have dropped flat onto each other. Solid slabs carry knocking well, which helps the pucks hear it. They also spread it out, which is why the pucks point to a section and not to one place.</p></li></ol>
               </figure>
             </div>
-            <button class="dt-close" type="button" data-toggle="onyx" aria-label="Close Onyx details"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
           </div>
         </div>
       </div>
