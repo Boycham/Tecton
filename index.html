@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="TecTon is a student team developing drone-placed sensor seeds: Cicada for soil and sand, and Onyx for collapsed buildings. They listen for people knocking so rescuers know where to dig.">
 <meta name="theme-color" content="#7b9bc0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Simple Sensor Seeds, Dropped by Drone · TecTon</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cstyle%3E.l%7Bfill:%23121416%7D@media(prefers-color-scheme:dark)%7B.l%7Bfill:%23ebeae4%7D%7D%3C/style%3E%3Cpath class='l' d='M47.9 4.3 66.6 15.2 52.1 38.8 60 50.3 40 63.3 28.5 81.5 9.8 70.6V26.4Z'/%3E%3Cpath fill='%23ff6a1a' d='M71.8 18.8 90.2 29.7V72.7L52.1 95.7 33.4 84.8 45.8 65.4 65.7 53.6 58.2 39.1Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -230,8 +232,9 @@
       <p class="lab sec-kicker">Civilian search &amp; rescue</p>
       <h2 id="close-h">Work with us on <em>Cicada</em> and <em>Onyx</em></h2>
       <p>We are a student team from UCLA and UC Irvine looking for search-and-rescue partners, mentors and supporters. If you would like to advise, test or back the work, write to us.</p>
-      <a class="pill" href="mailto:team@tecton.systems">Email the team <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      <p class="mail"><a href="mailto:team@tecton.systems">team@tecton.systems</a> · <a href="tel:+15108785395">(510) 878-5395</a></p>
+      <a class="pill" href="#contact" data-c="mail">Email the team <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <p class="mail"><a href="#contact" data-c="mail" data-c-text>Email</a> · <a href="#contact" data-c="tel" data-c-text>Phone</a></p>
+      <noscript><p class="mail">Turn on JavaScript to see our email address and phone number.</p></noscript>
     </div>
   </section>
 </main>
@@ -260,7 +263,7 @@
         <p class="about">An early-stage student startup from UCLA and UC Irvine designing ground-based sensor seeds for civilian rescue.</p>
       </div>
       <div><p class="lab">TecTon</p><a href="#team">Team</a><a href="#cicada" data-open="cicada">Cicada</a><a href="#onyx" data-open="onyx">Onyx</a><a href="#how">How it works</a></div>
-      <div><p class="lab">Contact</p><a href="mailto:team@tecton.systems">team@tecton.systems</a><a href="tel:+15108785395">(510) 878-5395</a></div>
+      <div><p class="lab">Contact</p><a href="#contact" data-c="mail" data-c-text>Email</a><a href="#contact" data-c="tel" data-c-text>Phone</a></div>
     </div>
     <div class="fb"><span>© 2026 TecTon</span><span>Images are renders of concept designs; diagrams are illustrations.</span></div>
   </div>
