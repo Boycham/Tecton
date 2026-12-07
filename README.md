@@ -19,4 +19,11 @@ GitHub Pages from `main` (root), custom domain `tecton.systems` (see `CNAME`). `
 - Keep the site at overview level: no specifications, performance figures, prices, or progress claims.
 - Do not show app screens; there is no app.
 - Keep all use cases focused on civilian rescue.
-- Contact: team@tecton.systems, (510) 878-5395.
+- Contact: the team email and phone number. They are never written in plain text in this repo (see below).
+
+## Contact details and scraping
+- The email address and phone number are not in `index.html`. Once shown, each carries random hidden decoy characters (`.gx` ghost spans, hidden by CSS) so scraped page text gives a wrong address and number, and the `mailto:`/`tel:` link is set only for the moment of a real click. `site.js` keeps them XOR-encoded (the `C` object near the end) and fills in every `data-c` link only for a real visitor: after a trusted click, key press, touch, scroll-wheel turn or focus change, or once the contact area scrolls into view, and never when the browser reports automation (`navigator.webdriver`).
+- To change them, encode the new values and replace the arrays in `C` (`u` = part before the @, `h` = domain, `t` = 10-digit US number):
+  `python3 -c "K=[0x5a,0x13,0x2c,0x71];print([ord(c)^K[i%4] for i,c in enumerate('NEW_VALUE')])"`
+- `robots.txt` lets search engines and AI search tools in and asks AI-training crawlers to stay out. It is a request that polite crawlers honour, not a lock.
+- `index.html` carries a Content Security Policy and referrer policy as meta tags, because GitHub Pages cannot send real response headers.

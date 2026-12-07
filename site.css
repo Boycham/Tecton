@@ -307,6 +307,7 @@ button.mk::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .close p{max-width:32em;margin:22px auto 30px;color:#26303a;font-size:17px}
 .close .mail{display:block;margin:16px auto 0;font-size:14px;color:#26303a}
 .close .mail a{text-decoration:underline;text-underline-offset:3px}
+.gx{display:none}
 .close .sec-kicker{margin-bottom:14px}
 
 footer{padding-top:40px;padding-bottom:24px;font-size:15px;background:var(--sand)}
