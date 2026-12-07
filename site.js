@@ -287,6 +287,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size()
 }
 
 // contact details: kept out of the HTML so address harvesters find nothing to copy.
+// Once shown they carry hidden decoy characters, and the mailto/tel link is set only during a click.
 // They are put together only for a real visitor: after a trusted click, key, touch or wheel, or once
 // the contact area scrolls into view, and never in a browser that reports automation.
 {
@@ -301,10 +302,17 @@ const show=()=>{
   evs.forEach(e=>removeEventListener(e,onEv,true));io&&io.disconnect();
   const mail=d(C.u)+String.fromCharCode(64)+d(C.h),t=d(C.t);
   const tel=`(${t.slice(0,3)}) ${t.slice(3,6)}-${t.slice(6)}`;
+  // ghost spans: random decoy characters that the CSS hides (.gx), so a scraper reading the
+  // page text or markup copies a wrong address or number while people see the real one
+  const R=(set,n)=>Array.from({length:n},()=>set[Math.random()*set.length|0]).join('');
+  const ghost=(str,set)=>{const f=document.createDocumentFragment();[...str].forEach((ch,i)=>{
+    if(i&&i<str.length-1&&Math.random()<.45){const g=document.createElement('span');g.className='gx';g.setAttribute('aria-hidden','true');g.textContent=R(set,1+(Math.random()*2|0));f.append(g)}
+    f.append(ch)});return f};
   links.forEach(a=>{
     const m=a.dataset.c==='mail';
-    a.href=m?'mailto:'+mail:'tel:+1'+t;
-    if(a.hasAttribute('data-c-text'))a.textContent=m?mail:tel;
+    // the real link only exists for the moment of a real click or Enter, never in the page
+    a.addEventListener('click',e=>{if(!e.isTrusted)return;a.href=m?'mailto:'+mail:'tel:+1'+t;setTimeout(()=>{a.href='#contact'},0)});
+    if(a.hasAttribute('data-c-text')){a.textContent='';a.append(ghost(m?mail:tel,m?'abcdefghijklmnopqrstuvwxyz':'0123456789'))}
   });
 };
 const onEv=e=>{if(e.isTrusted)show()};
