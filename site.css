@@ -266,8 +266,15 @@ button.mk::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .scene-photo .cl{background:rgba(255,255,255,.95);box-shadow:0 8px 18px -8px rgba(10,14,18,.6)}
 .scene-photo .cl:hover{background:var(--ink)}
 .scene-photo .cl.amb.strong{background:#8a5306}
+.scene-photo .cl.hot.strong{background:var(--sig-ink)}
+.scene-photo .cl.hot.strong:hover{background:var(--ink)}
 .scene-photo .cl.amb.strong:hover{background:var(--ink)}
 .scene-photo .scene-note{color:#fff;background:rgba(15,20,26,.66)}
+.scene-photo .scene-lines .ld.hot{stroke:#ff8a57}
+.scene-photo .scene-lines .dot.hot{stroke:var(--sig-ink)}
+/* marks drawn on a photo scene: the area to search first, and rings around seeds too far away to see */
+.zone{fill:rgba(255,90,31,.16);stroke:#ff7a45;stroke-width:2.2;stroke-dasharray:9 7;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px rgba(10,14,18,.65))}
+.far{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1.5px rgba(10,14,18,.8))}
 .tw-ring{fill:none;stroke:#ffb020;stroke-width:2.4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px rgba(10,14,18,.7));opacity:0;animation:tw-ring 2.8s var(--ease) calc(var(--i)*.32s) infinite}
 @keyframes tw-ring{0%{opacity:0}18%{opacity:1}70%,100%{opacity:0}}
 /* small stage: lettered markers on the picture, the labels as a row of buttons under it, the note under those */
@@ -287,6 +294,11 @@ button.mk::before{content:"";position:absolute;inset:-7px;border-radius:50%}
   .zoomed .scene-info{display:block}
   .si-t{font-size:23px}
   .bd{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px;line-height:18px}
+  /* a generated scene always says so, also where the other picture notes are dropped */
+  .scene-ai .scene-note{display:block;right:8px;bottom:8px;max-width:calc(100% - 16px);font-size:10.5px}
+  /* the order numbers would sit under the lettered markers at this size, so they wait for the close-up */
+  .scene-ai .bd{opacity:0;transition:opacity .3s var(--ease),transform .95s cubic-bezier(.22,1,.36,1)}
+  .scene-ai.zoomed .bd{opacity:1}
 }
 
 /* close */
@@ -342,7 +354,8 @@ footer{padding-top:40px;padding-bottom:24px;font-size:15px;background:var(--sand
   .dt-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
   .dt-bar h3{font-size:32px}
   .dt-close{grid-area:1/2}
-  .dt-tabs{grid-column:1/-1;justify-self:start}
+  .dt-tabs{grid-column:1/-1;display:flex}
+  .dt-tabs button{flex:1;white-space:nowrap;padding:10px 6px;font-size:13.5px}
   .dt-hint{grid-column:1/-1;margin:0;font-size:13.5px}
   .dt-stage{container-type:inline-size}
   .scene{width:100%}
@@ -362,7 +375,7 @@ footer{padding-top:40px;padding-bottom:24px;font-size:15px;background:var(--sand
   .dt-hint{display:none}
   .scene-key{gap:6px;padding:10px}
   .scene-key button{min-height:32px;padding:4px 11px}
-  .dt-tabs button{padding:8px 14px}
+  .dt-tabs button{padding:8px 6px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
