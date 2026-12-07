@@ -4,13 +4,7 @@ const $=id=>document.getElementById(id);
 // header state, floating CTA, word reveal
 const hdr=$('hdr'),fl=$('float'),hero=$('hero'),close=$('contact'),rv=$('reveal');
 const panel=document.querySelector('.dark-panel');
-const chOnyx=$('ch-onyx');
-const heroStage=$('hero-stage'),heroGlow=$('hero-glow'),heroCopy=$('hero-copy'),more=$('more');
-const heroSky=heroStage?heroStage.querySelector('.hero-sky'):null,heroModels=$('hero-models');
-const hmCicada=$('hm-cicada'),hmOnyx=$('hm-onyx'),onyxAir=$('onyx-air'),onyxRest=$('onyx-rest');
-const shCicada=$('sh-cicada'),shOnyx=$('sh-onyx'),ringsCicada=$('rings-cicada'),ringsOnyx=$('rings-onyx');
-const capCicada=$('cap-cicada'),capOnyx=$('cap-onyx');
-const sky=!!(hero&&heroStage);
+const heroStage=$('hero-stage'),heroGlow=$('hero-glow'),more=$('more');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tick=null,raf=0;
 
@@ -38,212 +32,68 @@ if(!reduce&&rv){
   tick=()=>{const b=rv.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-b.top)/(b.height+vh*.35)));const n=Math.round(p*words.length);words.forEach((x,i)=>x.classList.toggle('dim',i>=n))};
 }
 
-// hero: seeds float behind the headline on load, then drop and settle as the page scrolls
-const clamp=n=>Math.min(1,Math.max(0,n));
-const range=(n,a,b)=>clamp((n-a)/(b-a));
-const easeInOut2=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-
-let targetP=0,curP=0,targetX=0,targetY=0,curX=0,curY=0,animId=0;
-
-const renderHeroScene=u=>{
-  if(!sky||!hmCicada||!hmOnyx)return;
-  const p=clamp(u);
-  const vw=heroStage.clientWidth,vh=heroStage.clientHeight,mob=vw<=760;
-  const cW=hmCicada.offsetWidth,cH=hmCicada.offsetHeight;
-  const oW=hmOnyx.offsetWidth,oH=hmOnyx.offsetHeight;
-
-  const settle=easeInOut2(range(p,.04,.72));
-  const landed=range(p,.6,.82);
-
-  // Cicada: starts upper right behind the headline, drops to the left of centre
-  const cStartX=vw*(mob ? .76 : .78),cStartY=vh*(mob ? .7 : .34);
-  const cEndX=vw*(mob ? .32 : .39),cEndY=vh*(mob ? .62 : .56);
-  const cPx=curX*(1.1-.45*settle),cPy=curY*(.9-.55*settle);
-  const cx=cStartX+(cEndX-cStartX)*settle+cPx;
-  const cy=cStartY+(cEndY-cStartY)*settle+cPy;
-  const cRot=(1-settle)*-6+curX*.06*(1-settle);
-  const cScale=.86+.14*settle;
-  hmCicada.style.transform=`translate3d(${cx-cW*.5}px,${cy-cH*.5}px,0) rotate(${cRot}deg) scale(${cScale})`;
-
-  // Onyx: starts tilted mid left, settles flat to the right of centre
-  const oStartX=vw*(mob ? .25 : .22),oStartY=vh*(mob ? .66 : .48);
-  const oEndX=vw*(mob ? .7 : .61),oEndY=vh*(mob ? .67 : .64);
-  const oPx=curX*(-.85+.2*settle),oPy=curY*(-.7+.35*settle);
-  const ox=oStartX+(oEndX-oStartX)*settle+oPx;
-  const oy=oStartY+(oEndY-oStartY)*settle+oPy;
-  const oRot=(1-settle)*9-curX*.06*(1-settle);
-  const oScale=.88+.12*settle;
-  hmOnyx.style.transform=`translate3d(${ox-oW*.5}px,${oy-oH*.5}px,0) rotate(${oRot}deg) scale(${oScale})`;
-
-  if(onyxAir&&onyxRest){
-    const cross=range(p,.36,.72);
-    onyxAir.style.opacity=String(1-cross);
-    onyxRest.style.opacity=String(cross);
-  }
-  if(shCicada)shCicada.style.opacity=String(landed);
-  if(shOnyx)shOnyx.style.opacity=String(landed);
-  if(ringsCicada)ringsCicada.style.opacity=String(landed);
-  if(ringsOnyx)ringsOnyx.style.opacity=String(landed);
-  if(capCicada){capCicada.style.opacity=String(landed);capCicada.style.transform=`translateY(${(1-landed)*8}px)`}
-  if(capOnyx){capOnyx.style.opacity=String(landed);capOnyx.style.transform=`translateY(${(1-landed)*8}px)`}
-
-  if(heroCopy&&!reduce){
-    const lift=easeInOut2(range(u,.12,.52));
-    heroCopy.style.opacity=String(1-lift);
-    heroCopy.style.visibility=lift>=.999?'hidden':'visible';
-    heroCopy.style.transform=`translate3d(0,${-lift*38}px,0)`;
-    heroCopy.style.pointerEvents=lift>.6?'none':'auto';
-  }
-
-  // fade the sky, glow and seeds into the page as the hero scrolls away
-  if(!reduce){
-    const skyOut=easeInOut2(range(u,.86,1.52));
-    const modOut=easeInOut2(range(u,.98,1.62));
-    if(heroSky)heroSky.style.opacity=String(1-skyOut);
-    if(heroGlow)heroGlow.style.opacity=String(1-skyOut);
-    if(heroModels){
-      heroModels.style.opacity=String(1-modOut);
-      heroModels.style.visibility=modOut>=.999?'hidden':'visible';
-      heroModels.style.transform=`translate3d(0,${-modOut*24}px,0)`;
-    }
-  }
-};
-
-const stepHero=()=>{
-  animId=0;
-  curP+=(targetP-curP)*.16;
-  curX+=(targetX-curX)*.14;
-  curY+=(targetY-curY)*.14;
-  if(Math.abs(targetP-curP)<.0004)curP=targetP;
-  if(Math.abs(targetX-curX)<.04)curX=targetX;
-  if(Math.abs(targetY-curY)<.04)curY=targetY;
-
-  heroStage.style.setProperty('--px',`${curX}px`);
-  heroStage.style.setProperty('--py',`${curY}px`);
-  heroStage.style.setProperty('--sy',`${clamp(curP)*36}px`);
-  renderHeroScene(curP);
-
-  if(curP!==targetP||curX!==targetX||curY!==targetY)animId=requestAnimationFrame(stepHero);
-};
-const wakeHero=()=>{if(sky&&!reduce&&!animId)animId=requestAnimationFrame(stepHero)};
-
-const getHeroU=()=>{
-  const span=Math.max(1,hero.offsetHeight-innerHeight);
-  return Math.min(2.2,Math.max(0,-hero.getBoundingClientRect().top/span));
-};
-
 const onScroll=()=>{raf=0;const hb=hero.getBoundingClientRect().bottom,ct=close.getBoundingClientRect().top;
   hdr.classList.toggle('clear',scrollY<24);
   fl.classList.toggle('off',hb>0||ct<innerHeight);
-  if(sky){
-    if(reduce){
-      renderHeroScene(.95);
-    }else{
-      targetP=getHeroU();
-      wakeHero();
-    }
-  }
   if(more)more.classList.toggle('gone',scrollY+innerHeight>=document.documentElement.scrollHeight-4);
   // page tone: dim the page while the dark panel holds the screen, cool it on the way into contact
   if(panel&&!reduce){
     const vh=innerHeight,p=panel.getBoundingClientRect(),od=document.querySelector('.detail.open');
-    const cr=chOnyx&&chOnyx.classList.contains('chap-live')?chOnyx.getBoundingClientRect():null;
-    const onyx=!!cr&&cr.top<vh*.7&&cr.bottom>vh*.4;
-    const dark=onyx||(p.top<vh*.55&&p.bottom>vh*.45&&hb<=0&&ct>=vh&&(!od||od.getBoundingClientRect().top>=vh));
+    const dark=p.top<vh*.55&&p.bottom>vh*.45&&hb<=0&&ct>=vh&&(!od||od.getBoundingClientRect().top>=vh);
     document.body.classList.toggle('tone-dark',dark);
-    document.body.classList.toggle('tone-onyx',onyx);
     document.body.classList.toggle('tone-cool',!dark&&ct<vh*.72);
   }
   if(tick)tick()};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
-addEventListener('resize',()=>{onScroll();if(sky)renderHeroScene(reduce ? .95 : curP)});
-if(sky){
-  targetP=curP=reduce ? .95 : getHeroU();
-  renderHeroScene(curP);
-}
+addEventListener('resize',onScroll);
 onScroll();
 
-// cursor light and gentle parallax on devices with a mouse
-if(sky&&!reduce){
+// cursor light on the hero sky, on devices with a mouse
+if(heroStage&&heroGlow&&!reduce){
   heroStage.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
     const b=heroStage.getBoundingClientRect();
-    const lx=e.clientX-b.left-360;
-    const ly=e.clientY-b.top-360;
-    if(heroGlow)heroGlow.style.transform=`translate3d(${lx}px,${ly}px,0)`;
-    const nx=clamp((e.clientX-b.left)/b.width)-.5;
-    const ny=clamp((e.clientY-b.top)/b.height)-.5;
-    targetX=nx*24;
-    targetY=ny*15;
-    wakeHero();
+    heroGlow.style.transform=`translate3d(${e.clientX-b.left-360}px,${e.clientY-b.top-360}px,0)`;
   },{passive:true});
-  heroStage.addEventListener('pointerleave',()=>{
-    targetX=0;targetY=0;
-    wakeHero();
-  });
 }
 
-// seed chapters: scrolling plays a rendered frame sequence on a canvas while three lines of text hand over.
-// Without this (no script, reduced motion) each chapter stays a still picture beside its text.
-const chapters=[];
+// seed tiles: each plays its rendered drop on a loop while it is on screen (frames flattened for blending, see site.css).
+// Without this (no script, reduced motion) the tile keeps a still frame of the seed in place.
 if(!reduce&&'IntersectionObserver' in window){
-  const smst=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-  document.querySelectorAll('.chap[data-seq]').forEach(sec=>{
-    const cv=sec.querySelector('.chap-cv'),ctx=cv&&cv.getContext&&cv.getContext('2d');if(!ctx)return;
-    const n=+sec.dataset.frames,name=sec.dataset.seq,imgs=new Array(n),beats=[...sec.querySelectorAll('.beat')].map(el=>({el,a:+el.dataset.in,b:+el.dataset.out}));
-    const st={sec,cur:-1,target:0,loaded:false,near:false,W:0,H:0};
-    const size=()=>{const d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();st.W=cv.width=Math.round(r.width*d);st.H=cv.height=Math.round(r.height*d);st.top=matchMedia('(max-width:900px)').matches;st.cur=-1;st.fx=null};
-    const load=()=>{if(st.loaded)return;st.loaded=true;
-      const dir='img/seq/'+name+(innerWidth<700?'-s/':'/');
-      for(let i=0;i<n;i++){const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;if(Math.abs(i-st.cur*(n-1))<1.5){st.cur=-1;st.fx=null}kick()};im.src=dir+'f'+String(i).padStart(3,'0')+'.webp';if(im.decode)im.decode().catch(()=>{});imgs[i]=im}};
-    const pick=i=>{for(let k=i;k>=0;k--)if(imgs[k]&&imgs[k].ok)return imgs[k];for(let k=i+1;k<n;k++)if(imgs[k]&&imgs[k].ok)return imgs[k];return null};
-    const put=(im,alpha)=>{if(!im)return;
-      const narrow=st.W<st.H*.92,s=Math.min(st.H/im.height*(narrow?1.04:1),st.W/(im.width*(narrow?.72:.6))),w=im.width*s,h=im.height*s;
-      ctx.globalAlpha=alpha;ctx.drawImage(im,(st.W-w)/2,(st.H-h)/2+(narrow?st.H*.07:0),w,h)};
-    st.n=n;
-    st.draw=(p,fx)=>{
-      const x=Math.min(n-1,Math.max(0,fx)),i=Math.floor(x),t=x-i; // fx is the frame position: it follows the scroll and settles on a whole frame
-      ctx.clearRect(0,0,st.W,st.H);put(pick(i),1);
-      if(t>.02&&i+1<n&&imgs[i+1]&&imgs[i+1].ok&&imgs[i]&&imgs[i].ok)put(imgs[i+1],t); // blend neighbours so slow scrolling stays smooth
-      ctx.globalAlpha=1;
-      for(const b of beats){
-        const o=smst(b.a,b.a+.07,p)*(1-smst(b.b,b.b+.07,p)),dir=p<(b.a+b.b)/2?1:-1,off=(1-o)*26*dir;
-        b.el.style.opacity=o.toFixed(3);
-        b.el.style.transform=(st.top?'':'translateY(-50%) ')+'translateY('+off.toFixed(1)+'px)';
-        b.el.style.filter=o>.98?'':'blur('+((1-o)*7).toFixed(1)+'px)';
-        b.el.classList.toggle('on',o>.6);
-      }
+  const FPS=24,PRE=.3,HOLD=1.7,FADE=.6,FIT=1.06,tiles=[];
+  document.querySelectorAll('.prod[data-seq]').forEach((btn,k)=>{
+    const cv=btn.querySelector('.prod-cv'),ctx=cv&&cv.getContext&&cv.getContext('2d');if(!ctx)return;
+    const n=+btn.dataset.frames,imgs=[],play=n/FPS,cycle=PRE+play+HOLD+FADE;
+    const st={vis:false,ok:0,key:'',t0:0,W:0,H:0};
+    const size=()=>{const d=Math.min(2,devicePixelRatio||1),r=cv.parentNode.getBoundingClientRect();st.W=cv.width=Math.round(r.width*d);st.H=cv.height=Math.round(r.height*d);st.key=''};
+    const put=(i,a)=>{const im=imgs[i],h=st.H*FIT,w=h*im.width/im.height;ctx.globalAlpha=a;ctx.drawImage(im,(st.W-w)/2,(st.H-h)/2,w,h)};
+    st.load=()=>{if(imgs.length)return;size();
+      const dir='img/seq/'+btn.dataset.seq+(st.H*FIT>760?'/':'-s/');
+      for(let i=0;i<n;i++){const im=new Image();im.decoding='async';
+        im.onload=()=>{if(++st.ok===n){st.t0=performance.now()/1000-(PRE+play+HOLD)+k*.9;btn.classList.add('prod-live');kickTiles()}}; // first loop starts on the hand-over from the still
+        im.src=dir+'f'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}};
+    st.draw=now=>{
+      if(st.ok<n||!st.W)return;
+      let t=(now-st.t0)%cycle;if(t<0)t+=cycle;
+      const f=t<PRE?0:t<PRE+play?Math.min(n-1,Math.floor((t-PRE)*FPS)):n-1,a=t>PRE+play+HOLD?(t-PRE-play-HOLD)/FADE:0;
+      const key=f+':'+a.toFixed(3);if(key===st.key)return;st.key=key;
+      ctx.clearRect(0,0,st.W,st.H);put(f,1);if(a>0)put(0,a*a*(3-2*a));ctx.globalAlpha=1;
     };
-    st.measure=()=>{const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;st.target=Math.min(1,Math.max(0,-r.top/Math.max(1,run)));st.near=r.top<innerHeight*2.5&&r.bottom>-innerHeight;if(st.near)load()};
-    sec.classList.add('chap-live');size();st.size=size;chapters.push(st);
+    st.size=size;tiles.push(st);
+    new IntersectionObserver(en=>{st.vis=en[0].isIntersecting;if(st.vis){st.load();kickTiles()}},{rootMargin:'60% 0px'}).observe(btn);
   });
-}
-let chapRaf=0;
-const chapLoop=()=>{chapRaf=0;let again=false;
-  for(const st of chapters){
-    if(!st.near)continue;
-    const first=st.cur<0,next=first?st.target:st.cur+(st.target-st.cur)*.2;
-    const done=Math.abs(next-st.target)<.0006,p=done?st.target:next;
-    // while scrolling the frame position tracks the scroll and neighbours blend; once still it eases onto the nearest whole frame
-    const goal=done?Math.round(p*(st.n-1)):p*(st.n-1);
-    let fx=first||st.fx==null?goal:st.fx+(goal-st.fx)*(done?.18:1);
-    const settled=Math.abs(fx-goal)<.012;if(settled)fx=goal;
-    if(p!==st.cur||fx!==st.fx){st.cur=p;st.fx=fx;st.draw(p,fx)}
-    if(!done||!settled)again=true;
-  }
-  if(again)chapRaf=requestAnimationFrame(chapLoop)};
-function kick(){if(!chapRaf)chapRaf=requestAnimationFrame(chapLoop)}
-if(chapters.length){
-  const upd=()=>{chapters.forEach(st=>st.measure());kick()};
-  addEventListener('scroll',upd,{passive:true});
-  addEventListener('resize',()=>{chapters.forEach(st=>st.size());upd()});
-  upd();
+  let tRaf=0;
+  const tLoop=ms=>{tRaf=0;if(document.hidden)return;let on=false;
+    for(const st of tiles)if(st.vis){st.draw(ms/1000);on=true}
+    if(on)tRaf=requestAnimationFrame(tLoop)};
+  function kickTiles(){if(!tRaf)tRaf=requestAnimationFrame(tLoop)}
+  addEventListener('resize',()=>{tiles.forEach(st=>{if(st.ok)st.size()});kickTiles()});
+  document.addEventListener('visibilitychange',kickTiles);
 }
 
 // scroll cue: each press moves to the next section and frames it in the clear part of the window
 // (below the header, above the bottom buttons). An open Cicada/Onyx panel is its own stop.
 const BOTTOM_CLEAR=76;
-const CHAP_STOPS=[.12,.49,.9];
 const sectionStops=()=>{
   const hh=hdr?hdr.offsetHeight:56,max=document.documentElement.scrollHeight-innerHeight;
   const abs=el=>{const r=el.getBoundingClientRect();return {top:r.top+scrollY,bottom:r.bottom+scrollY}};
@@ -254,12 +104,9 @@ const sectionStops=()=>{
   };
   const q=sel=>document.querySelector(sel);
   const ys=[0];
-  if(hero){ys.push(hero.offsetTop,hero.offsetTop+Math.max(0,hero.offsetHeight-innerHeight))}
+  if(hero)ys.push(hero.offsetTop);
   ys.push(frame(q('#state .wrap'),q('#state .wrap')));
   ys.push(frame(q('#how .dark-panel'),q('#how .dark-panel')));
-  document.querySelectorAll('.chap-live').forEach(c=>{ // one stop per line of the chapter
-    const t=abs(c).top,run=c.offsetHeight-innerHeight;CHAP_STOPS.forEach(f=>ys.push(t+run*f));
-  });
   ys.push(frame(q('#seeds .sech'),q('.prods')));
   const open=q('.detail.open .detail-in');
   if(open)ys.push(abs(open).top-hh);
@@ -274,6 +121,45 @@ if(more)more.addEventListener('click',()=>{
   const y=nextStop();
   if(y!=null)scrollTo({top:y,behavior:reduce?'auto':'smooth'});
 });
+
+// picture labels: selecting one zooms the picture to that spot and shows a fuller note about it.
+// The notes sit in each figure's key list; the same list becomes the row of buttons on small screens.
+const scenes=[...document.querySelectorAll('figure.scene')].map(fig=>{
+  const zoom=fig.querySelector('.scene-zoom'),info=fig.querySelector('.scene-info'),items=[...fig.querySelectorAll('.scene-key li')];
+  if(!zoom||!info||!items.length)return null;
+  const title=info.querySelector('.si-t'),text=info.querySelector('.si-p'),marks=[...fig.querySelectorAll('[data-spot]')];
+  const sc={fig,n:items.length,cur:-1,from:null};
+  sc.show=(i,from)=>{
+    const li=items[i],[fx,fy]=li.dataset.at.split(',').map(Number);
+    const small=getComputedStyle(info).position==='static',z=+li.dataset.zoom*(small?1.15:1);
+    const right=fx<50,cx=small?50:right?35:65; // the note sits on the side away from the spot, and the spot is centred in what is left
+    const tx=Math.min(0,Math.max(100-100*z,cx-fx*z)),ty=Math.min(0,Math.max(100-100*z,50-fy*z));
+    zoom.style.setProperty('--z',z);
+    zoom.style.transform=`translate(${tx.toFixed(2)}%,${ty.toFixed(2)}%) scale(${z})`;
+    title.textContent=li.querySelector('button span').textContent;text.textContent=li.querySelector('p').textContent;
+    fig.classList.add('zoomed');fig.classList.toggle('info-right',right);
+    marks.forEach(el=>{const on=+el.dataset.spot===i;el.classList.toggle('on',on);if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',on?'true':'false')});
+    if(from){sc.from=from;if(!small)info.focus({preventScroll:true})}
+    sc.cur=i;
+  };
+  sc.reset=refocus=>{
+    if(sc.cur<0)return;
+    sc.cur=-1;zoom.style.transform='';zoom.style.removeProperty('--z');fig.classList.remove('zoomed');
+    marks.forEach(el=>{el.classList.remove('on');if(el.tagName==='BUTTON')el.setAttribute('aria-pressed','false')});
+    if(refocus&&sc.from&&sc.from.offsetParent)sc.from.focus({preventScroll:true});
+    sc.from=null;
+  };
+  marks.forEach(el=>{if(el.tagName==='BUTTON')el.setAttribute('aria-pressed','false')});
+  fig.addEventListener('click',e=>{
+    const spot=e.target.closest('button[data-spot]'),step=e.target.closest('.si-step');
+    if(spot)sc.cur===+spot.dataset.spot?sc.reset():sc.show(+spot.dataset.spot,spot);
+    else if(step)sc.show((sc.cur+ +step.dataset.step+sc.n)%sc.n);
+    else if(e.target.closest('.si-back'))sc.reset(true);
+    else if(sc.cur>=0&&e.target.closest('.scene-media'))sc.reset(true); // a click on the picture goes back to the full view
+  });
+  return sc;
+}).filter(Boolean);
+addEventListener('resize',()=>scenes.forEach(sc=>{if(sc.cur>=0)sc.show(sc.cur)}));
 
 // product tiles open one full-width details band at a time
 const prods=document.querySelector('.prods');
@@ -290,6 +176,7 @@ const setPanel=(key,open,scroll)=>{
   item.drawer.classList.toggle('open',open);
   item.drawer.setAttribute('aria-hidden',open?'false':'true');
   item.drawer.inert=!open;
+  scenes.forEach(sc=>sc.reset());
   if(open&&scroll&&prods){
     // the band is one screen tall: line its top up under the header so it fills the view
     const hh=parseFloat(getComputedStyle(document.querySelector('header')).height)||56;
@@ -300,6 +187,7 @@ const setPanel=(key,open,scroll)=>{
 
 // Cicada's two scenes share one stage; the tabs swap the picture and its caption together
 const setView=view=>{
+  scenes.forEach(sc=>sc.reset());
   document.querySelectorAll('[data-view]').forEach(t=>{
     const on=t.dataset.view===view;
     t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
@@ -334,6 +222,8 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
+  const zoomed=scenes.find(sc=>sc.cur>=0);
+  if(zoomed){zoomed.reset(true);return} // first Escape leaves the close-up, the next closes the panel
   Object.entries(panels).forEach(([k,item])=>{
     if(item.btn?.getAttribute('aria-expanded')==='true'){
       setPanel(k,false);
