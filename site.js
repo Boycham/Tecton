@@ -185,10 +185,11 @@ const setPanel=(key,open,scroll)=>{
   }
 };
 
-// Cicada's two scenes share one stage; the tabs swap the picture and its caption together
+// each seed's scenes share one stage; its tabs swap the picture (only within that seed's own tab list)
 const setView=view=>{
+  const tab=document.querySelector(`[data-view="${view}"]`);if(!tab)return;
   scenes.forEach(sc=>sc.reset());
-  document.querySelectorAll('[data-view]').forEach(t=>{
+  tab.closest('[role="tablist"]').querySelectorAll('[data-view]').forEach(t=>{
     const on=t.dataset.view===view;
     t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
     const fig=$(t.getAttribute('aria-controls'));if(fig)fig.hidden=!on;
