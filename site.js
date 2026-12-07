@@ -285,3 +285,29 @@ if(still)frame(0);else{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).ob
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();frame(still?0:(performance.now()-t0)/1000)},150)});
 })();
 }
+
+// contact details: kept out of the HTML so address harvesters find nothing to copy.
+// They are put together only for a real visitor: after a trusted click, key, touch or wheel, or once
+// the contact area scrolls into view, and never in a browser that reports automation.
+{
+const K=[0x5a,0x13,0x2c,0x71],d=a=>a.map((n,i)=>String.fromCharCode(n^K[i%4])).join('');
+const C={u:[46,118,77,28],h:[46,118,79,5,53,125,2,2,35,96,88,20,55,96],t:[111,34,28,73,109,43,25,66,99,38]};
+const links=[...document.querySelectorAll('[data-c]')];
+const zone=[...document.querySelectorAll('#contact,footer')];
+const evs=['pointerdown','keydown','touchstart','wheel','focusin'];
+let done=false,io=null;
+const show=()=>{
+  if(done||navigator.webdriver)return;done=true;
+  evs.forEach(e=>removeEventListener(e,onEv,true));io&&io.disconnect();
+  const mail=d(C.u)+String.fromCharCode(64)+d(C.h),t=d(C.t);
+  const tel=`(${t.slice(0,3)}) ${t.slice(3,6)}-${t.slice(6)}`;
+  links.forEach(a=>{
+    const m=a.dataset.c==='mail';
+    a.href=m?'mailto:'+mail:'tel:+1'+t;
+    if(a.hasAttribute('data-c-text'))a.textContent=m?mail:tel;
+  });
+};
+const onEv=e=>{if(e.isTrusted)show()};
+evs.forEach(e=>addEventListener(e,onEv,{capture:true,passive:true}));
+if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))show()});zone.forEach(z=>io.observe(z))}
+}
