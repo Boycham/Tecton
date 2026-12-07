@@ -49,9 +49,9 @@ header .pill{height:33px;font-size:13px;padding:0 14px 0 16px}
 .ghost-pill:hover{background:rgba(255,255,255,.72);border-color:rgba(15,20,26,.28);transform:translateY(-1px)}
 
 /* team intro: first screen */
-.intro{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;padding-top:calc(var(--hh) + clamp(40px,7vh,88px));padding-bottom:clamp(56px,9vh,104px);background:linear-gradient(180deg,var(--paper) 0%,#eef1f4 40%,#dbe2eb 70%,#a6bad0 90%,#7a99bc 100%)}
+.intro{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;padding-top:calc(var(--hh) + clamp(40px,7vh,88px));padding-bottom:clamp(56px,9vh,104px);background:linear-gradient(180deg,var(--paper) 0%,#eef1f4 36%,#d6dee8 60%,#b4c4d7 73%,#9bb1cb 82%,#87a2c2 90%,#7d9bbd 96%,#7a99bc 100%)}
 .intro{overflow:hidden;isolation:isolate}
-.intro-ascii{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 45%,#000 84%);mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 45%,#000 84%)}
+.intro-ascii{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 45%,#000 84%),linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 94%);mask-image:linear-gradient(90deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.18) 45%,#000 84%),linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 94%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .intro-in{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px,3vw,34px)}
 .intro h1{font-size:clamp(42px,5.2vw,80px);line-height:1;max-width:21ch}
 .intro h1 em{color:var(--sig-ink)}
@@ -64,6 +64,8 @@ header .pill{height:33px;font-size:13px;padding:0 14px 0 16px}
 
 /* hero: dawn sky + CAD renders behind the text, settling below it on scroll */
 .hero{position:relative;height:185svh;background:var(--paper)}
+/* the intro ends on this exact colour; a veil of it hangs from the hero's top edge and thins out, so the two meet with no step */
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:26svh;z-index:1;pointer-events:none;background:linear-gradient(180deg,#7a99bc 0%,rgba(122,153,188,.94) 14%,rgba(122,153,188,.72) 36%,rgba(122,153,188,.4) 60%,rgba(122,153,188,.14) 82%,rgba(122,153,188,0) 100%)}
 .hero-stage{--px:0px;--py:0px;--sy:0px;position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:var(--paper)}
 .hero-stage::after{content:"";position:absolute;inset:auto 0 0;height:clamp(110px,18vh,185px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(245,246,247,0) 0%,rgba(245,246,247,.72) 58%,var(--paper) 100%)}
 .hero-sky{position:absolute;inset:-6% -6% 0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#7394b9 0%,#a1b7ce 32%,#d5dce3 58%,#ecdccb 78%,var(--paper) 94%);will-change:transform,opacity;transform:translate3d(calc(var(--px)*-.75),calc(var(--py)*-.6 + var(--sy)*-.35),0)}
