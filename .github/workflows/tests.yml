@@ -1,0 +1,42 @@
+# Runs the Playwright suite in tests/ on every pull request, in the three browser engines and at phone and tablet sizes.
+name: Site tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Chromium, Firefox, Android sizes
+            os: ubuntu-latest
+            browsers: chromium firefox
+            projects: --project=chromium --project=firefox --project=laptop-small --project=android --project=android-tablet
+          - name: WebKit (Safari engine), iPhone, iPad
+            os: macos-latest
+            browsers: webkit
+            projects: --project=webkit --project=iphone --project=iphone-landscape --project=ipad
+    defaults:
+      run:
+        working-directory: tests
+    env:
+      NEED_GL: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browsers }}
+      - run: npx playwright test --trace off ${{ matrix.projects }}
