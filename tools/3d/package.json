@@ -1,0 +1,12 @@
+{
+  "name": "tecton-3d-tools",
+  "private": true,
+  "description": "Build tools for the site's two 3D scenes. Nothing here is loaded by the site.",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@gltf-transform/cli": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "playwright": "*",
+    "three": "^0.187.0"
+  }
+}

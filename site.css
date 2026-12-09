@@ -195,6 +195,8 @@ body.tone-dark header:not(.clear){background:rgba(10,14,19,.74);color:#f1f3f5;bo
 .dt-bar{display:flex;align-items:center;gap:clamp(14px,2vw,26px);min-height:44px}
 .dt-bar h3{font:400 clamp(30px,2.8vw,42px)/1 var(--serif);letter-spacing:-.015em}
 .dt-hint{margin-left:auto;color:var(--mute);font-size:14px}
+.hint-touch{display:none}
+@media (hover:none) and (pointer:coarse){.hint-mouse{display:none}.hint-touch{display:inline}}
 .dt-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
 .dt-tabs button{appearance:none;border:0;background:none;font:500 14px/1 var(--sans);color:var(--mute);padding:10px 15px;border-radius:999px;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
 .dt-tabs button:hover{color:var(--ink)}
@@ -272,6 +274,32 @@ button.mk::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .scene-photo .scene-note{color:#fff;background:rgba(15,20,26,.66)}
 .scene-photo .scene-lines .ld.hot{stroke:#ff8a57}
 .scene-photo .scene-lines .dot.hot{stroke:var(--sig-ink)}
+/* 3D scene: a live model in place of a picture. Its poster shows until the model is ready, and stays if it cannot run */
+.scene-3d .scene-media{aspect-ratio:16/10}
+.scene-poster,.scene-cv{position:absolute;inset:0;width:100%;height:100%}
+.scene-poster{object-fit:cover;transition:opacity .5s var(--ease)}
+.scene-cv{display:block;opacity:0;outline:0;cursor:grab;touch-action:pan-y;transition:opacity .5s var(--ease)}
+.scene-cv:active{cursor:grabbing}
+.s3d-on .scene-cv{opacity:1}
+.s3d-on .scene-poster{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.scene-cv:focus-visible{outline:2px solid var(--sig-ink);outline-offset:-3px;border-radius:20px}
+.scene-3d .scene-lines{z-index:1}
+/* labels ride on points of the model: placed by scene3d.js every frame, faded where the model hides their point */
+.scene-3d .cl,.scene-3d .scene-media .mk,.scene-3d .bd{left:0;top:0;z-index:2;visibility:hidden}
+.s3d-on .cl,.s3d-on .scene-media .mk,.s3d-on .bd{visibility:visible}
+.scene-3d .away,.scene-3d .scene-lines g.away{opacity:0;pointer-events:none}
+.scene-3d.zoomed .scene-media{cursor:auto}
+.scene-3d .bd{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11.5px;line-height:22px;pointer-events:none;transform:scale(calc(1 + .3*var(--hit,0)));box-shadow:0 0 0 2px #fff,0 0 0 calc(2px + 6px*var(--hit,0)) rgba(255,90,31,calc(.75*var(--hit,0)));transition:opacity .3s var(--ease)}
+.scene-tools{position:absolute;z-index:3;left:12px;bottom:10px;display:flex;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease)}
+.s3d-on .scene-tools{opacity:1;visibility:visible}
+.zoomed .scene-tools{left:auto;right:12px}
+.scene-tools button{position:relative;appearance:none;border:0;margin:0;padding:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.95);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 8px 18px -10px rgba(15,20,26,.5);transition:background .25s var(--ease),color .25s var(--ease)}
+.scene-tools button::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+.scene-tools button:hover{background:var(--ink);color:#fff}
+.scene-tools button:focus-visible{outline:2px solid var(--sig-ink);outline-offset:2px}
+.scene-tip{position:absolute;z-index:3;left:50%;bottom:16px;margin:0;max-width:calc(100% - 132px);padding:8px 15px;border-radius:18px;background:rgba(15,20,26,.88);color:#fff;font-size:13px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .3s var(--ease),transform .5s var(--ease)}
+.scene-tip.show{opacity:1;transform:translate(-50%,0)}
+.s3d-off .scene-cv{display:none}
 /* marks drawn on a photo scene: the area to search first, and rings around seeds too far away to see */
 .zone{fill:rgba(255,90,31,.16);stroke:#ff7a45;stroke-width:2.2;stroke-dasharray:9 7;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px rgba(10,14,18,.65))}
 .far{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1.5px rgba(10,14,18,.8))}
@@ -294,6 +322,15 @@ button.mk::before{content:"";position:absolute;inset:-7px;border-radius:50%}
   .zoomed .scene-info{display:block}
   .si-t{font-size:23px}
   .bd{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px;line-height:18px}
+  /* a 3D scene gets a taller frame here, since the model is the thing to handle */
+  .scene-3d .scene-media{aspect-ratio:4/3}
+  .scene-3d .scene-note{display:block;right:8px;bottom:8px;font-size:10.5px}
+  .scene-3d.zoomed .scene-note{display:none}
+  .scene-3d .scene-lines{display:none}
+  .scene-3d:not(.zoomed) .bd{opacity:0}
+  .scene-tools{left:8px;bottom:8px}
+  .scene-tools button{width:40px;height:40px}
+  .scene-tip{bottom:58px;max-width:calc(100% - 24px)}
   /* a generated scene always says so, also where the other picture notes are dropped */
   .scene-ai .scene-note{display:block;right:8px;bottom:8px;max-width:calc(100% - 16px);font-size:10.5px}
   /* the order numbers would sit under the lettered markers at this size, so they wait for the close-up */
