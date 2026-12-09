@@ -24,6 +24,20 @@ Serve the folder and open it, for example `python3 -m http.server 8765` then `ht
   - `./build-kit.sh` rebuilds `vendor/three-kit.js`. If `scene3d.js` starts using another three.js class, add it to `kit-entry.js` first.
   - `python3 build_figures.py ../../index.html` rewrites the two 3D figures (labels, notes, alt text) in the page.
   - `node poster.js cicada out.png` saves the loading picture; `node check3d.js` checks turning, zooming, keys, labels and the no-WebGL fallback in a real browser.
+- Wheel zoom needs a click on the model first; on touch screens an up-down swipe on the model scrolls the page, so start a turn sideways.
+
+## Keeping the 3D smooth
+- One drawing loop. Every request for a frame goes through `kick()` in `scene3d.js`, which books a frame only when none is booked. (The first version booked two per frame while the model glided to a stop, so the loops multiplied and the model was drawn dozens of times per screen refresh. `tools/3d/loopcheck.js` and a test now fail if a refresh ever gets more than one draw.)
+- The model is drawn with fewer pixels while it moves and at full sharpness once it rests. The start-up measures how long a frame takes on this device and sets both budgets from that, and the loop lowers them again if frames still come late. Screens with dense pixels skip multisample smoothing, which they do not need.
+- Labels, number badges and their leader lines are moved with `transform` only, so the browser never recalculates layout during a drag. Whether a label is hidden behind the model is checked for two labels per frame against a coarse copy of the ground, and for all of them once the model rests.
+- `node tools/3d/perf.js cicada` prints frame gaps and budgets; add `GL=hw HEADED=1` on a machine with a graphics card to measure the real thing.
+
+## Tests
+`tests/` holds a Playwright suite: the page itself (loads without errors, every file answers, tiles, tabs, the down arrow, no contact details in the source) and both 3D scenes (mouse, wheel, keys, buttons, one and two fingers, every label, tab away and back, reduced motion, no WebGL).
+- Run it: `cd tests && npm install && npx playwright install && npm test`. One browser: `npm test -- --project=webkit`.
+- Projects: `chromium`, `firefox`, `webkit` (the Safari engine), `laptop-small`, `iphone`, `iphone-landscape`, `ipad`, `android`, `android-tablet`. The phone and tablet projects are Playwright's emulations (screen size, touch, user agent), not real devices.
+- `.github/workflows/tests.yml` runs all of them on every pull request: Chromium, Firefox and the Android sizes on Linux, WebKit and the iPhone and iPad sizes on macOS. `NEED_GL=1` there makes a browser without WebGL fail instead of skipping the 3D tests.
+- The tests start their own server (`tests/serve.js`), which removes `upgrade-insecure-requests` from the page's policy. Without that, Safari turns every request on a plain `http://` preview into `https://` and loads nothing. If you preview in Safari with `python3 -m http.server`, use `node tests/serve.js 8770` instead.
 
 ## Hosting
 GitHub Pages from `main` (root), custom domain `tecton.systems` (see `CNAME`). `.nojekyll` makes Pages serve the files as they are.

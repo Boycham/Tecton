@@ -1,0 +1,12 @@
+{
+  "name": "tecton-site-tests",
+  "private": true,
+  "description": "Playwright tests for the site. Nothing here is loaded by the site.",
+  "scripts": {
+    "test": "playwright test --trace off",
+    "serve": "node serve.js 8770"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
