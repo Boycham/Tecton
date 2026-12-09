@@ -161,6 +161,16 @@ const scenes=[...document.querySelectorAll('figure.scene')].map(fig=>{
 }).filter(Boolean);
 addEventListener('resize',()=>scenes.forEach(sc=>{if(sc.cur>=0)sc.show(sc.cur)}));
 
+// 3D scenes: the model and its code load the first time their tab is shown; scene3d.js adds each one to `scenes`,
+// so Escape, tab changes and closing a panel treat a 3D close-up like any other
+const load3d=fig=>{
+  if(!fig||!fig.dataset.scene3d||fig.s3d)return;
+  fig.s3d=import('./scene3d.js').then(m=>m.mount(fig,scenes)).catch(()=>{
+    fig.classList.remove('s3d-loading');fig.classList.add('s3d-off');
+    const tip=fig.querySelector('.scene-tip');if(tip){tip.textContent='The 3D view could not load, so this is a picture of it.';tip.classList.add('show')}
+  });
+};
+
 // product tiles open one full-width details band at a time
 const prods=document.querySelector('.prods');
 const panels={
@@ -192,7 +202,7 @@ const setView=view=>{
   tab.closest('[role="tablist"]').querySelectorAll('[data-view]').forEach(t=>{
     const on=t.dataset.view===view;
     t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
-    const fig=$(t.getAttribute('aria-controls'));if(fig)fig.hidden=!on;
+    const fig=$(t.getAttribute('aria-controls'));if(fig){fig.hidden=!on;if(on)load3d(fig)}
     document.querySelectorAll(`[data-cap="${t.dataset.view}"]`).forEach(c=>c.hidden=!on);
   });
 };
@@ -235,8 +245,7 @@ document.addEventListener('keydown',e=>{
 
 const syncHashPanel=()=>{
   const h=location.hash.replace('#','');
-  const key=h==='trench'?'cicada':h;
-  if(h==='trench')setView('cic-b');
+  const key=h==='trench'?'cicada':h; // old links to the Trench Watch view open Cicada
   if(panels[key])setPanel(key,true,true);
 };
 addEventListener('hashchange',syncHashPanel);
