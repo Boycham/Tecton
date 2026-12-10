@@ -34,7 +34,9 @@ jobs:
           - name: Firefox (Linux, virtual screen)
             os: ubuntu-latest
             browsers: firefox
-            projects: --project=firefox --headed
+            # one window at a time: with two Firefox windows on the virtual screen the browser stopped handing out
+            # animation frames to one of them, and the model froze in the middle of a zoom
+            projects: --project=firefox --headed --workers=1
             prefix: xvfb-run -a
     defaults:
       run:
