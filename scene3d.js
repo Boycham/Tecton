@@ -500,7 +500,10 @@ export async function mount(fig,registry){
       qt.identity().slerp(fly.q,e);vt.copy(fly.o0).normalize().applyQuaternion(qt).multiplyScalar(fly.d0*Math.pow(fly.d1/fly.d0,e));
       controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.copy(controls.target).add(vt);camera.lookAt(controls.target);setShift(fly.s0+(fly.s1-fly.s0)*e);camera.updateProjectionMatrix();
       if(k>=1){fly=null;controls.enabled=true;controls.update()}dirty=true}
-    else if(controls.update())dirty=true;
+    else{
+      // the glide after a drag is timed by the clock, not counted in frames: a device that draws few frames per second would otherwise keep gliding for many seconds
+      controls.dampingFactor=1-Math.pow(.9,clamp(gap||16.7,8,250)/16.7);
+      if(controls.update())dirty=true}
     // keep the pivot inside the model so it cannot be lost off screen
     if(!fly){const t=controls.target,b=def.box;const cx=clamp(t.x,b.min.x,b.max.x),cy=clamp(t.y,b.min.y,b.max.y),cz=clamp(t.z,b.min.z,b.max.z);
       if(cx!==t.x||cy!==t.y||cz!==t.z){camera.position.x+=cx-t.x;camera.position.y+=cy-t.y;camera.position.z+=cz-t.z;t.set(cx,cy,cz);dirty=true}}

@@ -1,9 +1,9 @@
 // The two 3D models: they load and draw, they can be turned, moved and zoomed with mouse, keys and fingers,
 // their labels work, the frame loop draws once per screen refresh, and browsers without WebGL get the picture.
 const {test,expect}=require('@playwright/test');
-const {SEED,watch,openSite,openPanel,open3d,view,stats,dist,az,el,turned,freeSpot,fingers}=require('./helpers');
+const {SEED,watch,openSite,openPanel,open3d,view,stats,after,dist,az,el,turned,freeSpot,fingers}=require('./helpers');
 // the camera has stopped and the sharp frame is back
-const rested=fig=>expect.poll(async()=>(await stats(fig)).moving,{timeout:15000,message:'the model comes to rest'}).toBe(false);
+const rested=fig=>expect.poll(async()=>(await stats(fig)).moving,{timeout:30000,message:'the model comes to rest'}).toBe(false);
 const NO_GL='This test browser has no WebGL, so the page shows its picture instead (checked in its own test)';
 
 for(const which of ['cicada','onyx']){
@@ -26,13 +26,13 @@ for(const which of ['cicada','onyx']){
     test('buttons zoom in, zoom out and reset',async({page})=>{
       await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
       const v0=await view(fig);
-      await fig.locator('.scene-tools [data-act="in"]').click();await page.waitForTimeout(700);
-      const v1=await view(fig);expect(dist(v1)).toBeLessThan(dist(v0)*.9);
-      await fig.locator('.scene-tools [data-act="out"]').click();await page.waitForTimeout(700);
-      expect(dist(await view(fig))).toBeGreaterThan(dist(v1)*1.1);
-      await fig.locator('.scene-tools [data-act="in"]').click();await page.waitForTimeout(500);
-      await fig.locator('.scene-tools [data-act="home"]').click();await page.waitForTimeout(1500);
-      const v3=await view(fig);expect(Math.abs(dist(v3)-dist(v0))).toBeLessThan(.05);expect(turned(v3,v0)).toBeLessThan(.03);
+      await fig.locator('.scene-tools [data-act="in"]').click();
+      const v1=await after(fig,v=>dist(v)<dist(v0)*.9,'+ zooms in');
+      await fig.locator('.scene-tools [data-act="out"]').click();
+      const v2=await after(fig,v=>dist(v)>dist(v1)*1.1,'- zooms out');
+      await fig.locator('.scene-tools [data-act="in"]').click();await after(fig,v=>dist(v)<dist(v2)*.95,'+ zooms in again');
+      await fig.locator('.scene-tools [data-act="home"]').click();
+      await after(fig,v=>Math.abs(dist(v)-dist(v0))<.05&&turned(v,v0)<.03,'reset returns to the opening view');
     });
 
     test('every label opens its note and the way back works',async({page})=>{
@@ -46,9 +46,9 @@ for(const which of ['cicada','onyx']){
       for(let i=1;i<n;i++){await fig.locator('.scene-info .si-step[data-step="1"]').click();await page.waitForTimeout(250);
         titles.add(await fig.locator('.scene-info .si-t').innerText());expect((await fig.locator('.scene-info .si-p').innerText()).length).toBeGreaterThan(20)}
       expect(titles.size,'each label has its own note').toBe(n);
-      await page.waitForTimeout(1100);expect(Math.abs(dist(await view(fig))-dist(v0)),'the camera went to a close-up').toBeGreaterThan(.2);
+      await after(fig,v=>Math.abs(dist(v)-dist(v0))>.2,'the camera went to a close-up');
       await fig.locator('.scene-info .si-back').click();await expect(fig).not.toHaveClass(/zoomed/);
-      await page.waitForTimeout(1500);expect(Math.abs(dist(await view(fig))-dist(v0))).toBeLessThan(.05);
+      await after(fig,v=>Math.abs(dist(v)-dist(v0))<.05,'the way back returns to the opening view');
     });
 
     test('mouse: drag turns, the wheel zooms only after a click, keys work',async({page,isMobile,hasTouch})=>{
@@ -60,37 +60,35 @@ for(const which of ['cicada','onyx']){
       await expect(fig.locator('.scene-tip')).toHaveClass(/show/);
       [x,y]=await freeSpot(page,fig);                                                              // that wheel scrolled the page, as it should
       await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+150,y+12,{steps:10});
-      const mid=await stats(fig);await page.mouse.up();await rested(fig);
-      const v1=await view(fig);expect(turned(v1,v0),'drag turns the model').toBeGreaterThan(.2);
+      const mid=await stats(fig);await page.mouse.up();
+      const v1=await after(fig,v=>turned(v,v0)>.2,'drag turns the model');
       const rest=await stats(fig);expect(mid.pr,'a moving frame never uses more pixels than a still one').toBeLessThanOrEqual(rest.pr);
-      await page.mouse.wheel(0,-400);await page.waitForTimeout(800);
-      const v2=await view(fig);expect(dist(v2),'wheel zooms in after a click').toBeLessThan(dist(v1)*.93);
-      await page.mouse.wheel(0,800);await page.waitForTimeout(800);
-      expect(dist(await view(fig)),'wheel zooms out').toBeGreaterThan(dist(v2)*1.07);
+      await page.mouse.wheel(0,-400);
+      const v2=await after(fig,v=>dist(v)<dist(v1)*.93,'wheel zooms in after a click');
+      await page.mouse.wheel(0,800);await after(fig,v=>dist(v)>dist(v2)*1.07,'wheel zooms out');
       // right-drag moves the model
-      const t0=(await view(fig)).target;await page.mouse.down({button:'right'});await page.mouse.move(x+90,y+40,{steps:8});await page.mouse.up({button:'right'});await page.waitForTimeout(500);
-      const t1=(await view(fig)).target;expect(Math.hypot(t1[0]-t0[0],t1[1]-t0[1],t1[2]-t0[2]),'right-drag moves the model').toBeGreaterThan(.05);
+      const t0=(await view(fig)).target;await page.mouse.down({button:'right'});await page.mouse.move(x+90,y+40,{steps:8});await page.mouse.up({button:'right'});
+      await after(fig,v=>Math.hypot(v.target[0]-t0[0],v.target[1]-t0[1],v.target[2]-t0[2])>.05,'right-drag moves the model');
       // keys
-      await fig.locator('.scene-cv').focus();await page.keyboard.press('Home');await page.waitForTimeout(1500);
-      const h=await view(fig);expect(Math.abs(dist(h)-dist(v0))).toBeLessThan(.05);
-      await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowLeft');await page.waitForTimeout(500);
-      const k1=await view(fig);expect(turned(k1,h),'arrow keys turn').toBeGreaterThan(.05);
-      await page.keyboard.press('ArrowUp');await page.waitForTimeout(400);expect(Math.abs(el(await view(fig))-el(k1)),'up arrow tilts').toBeGreaterThan(.02);
-      await page.keyboard.press('Equal');await page.waitForTimeout(700);expect(dist(await view(fig)),'+ zooms').toBeLessThan(dist(k1)*.97);
+      await fig.locator('.scene-cv').focus();await page.keyboard.press('Home');
+      const h=await after(fig,v=>Math.abs(dist(v)-dist(v0))<.05,'Home returns to the opening view');
+      await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowLeft');
+      const k1=await after(fig,v=>turned(v,h)>.05,'arrow keys turn');
+      await page.keyboard.press('ArrowUp');const k2=await after(fig,v=>Math.abs(el(v)-el(k1))>.02,'up arrow tilts');
+      await page.keyboard.press('Equal');await after(fig,v=>dist(v)<dist(k2)*.97,'+ zooms');
     });
 
     test('fingers: one finger turns, two fingers zoom and move',async({page})=>{
       await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
       const v0=await view(fig);
-      await fingers(fig,[[.3,.3,.62,.34]]);await page.waitForTimeout(600);
-      const v1=await view(fig);expect(turned(v1,v0),'one finger turns the model').toBeGreaterThan(.2);
-      await fingers(fig,[[.42,.5,.22,.5],[.58,.5,.78,.5]]);await page.waitForTimeout(600);       // spread two fingers
-      const v2=await view(fig);expect(dist(v2),'spreading two fingers zooms in').toBeLessThan(dist(v1)*.9);
-      await fingers(fig,[[.2,.5,.42,.5],[.8,.5,.58,.5]]);await page.waitForTimeout(600);         // pinch
-      const v3=await view(fig);expect(dist(v3),'pinching zooms out').toBeGreaterThan(dist(v2)*1.1);
-      await fingers(fig,[[.4,.4,.55,.55],[.5,.4,.65,.55]]);await page.waitForTimeout(600);       // two fingers together
-      const v4=await view(fig);expect(Math.hypot(v4.target[0]-v3.target[0],v4.target[1]-v3.target[1],v4.target[2]-v3.target[2]),'two fingers move the model').toBeGreaterThan(.03);
-      await rested(fig);
+      await fingers(fig,[[.3,.3,.62,.34]]);
+      const v1=await after(fig,v=>turned(v,v0)>.2,'one finger turns the model');
+      await fingers(fig,[[.42,.5,.22,.5],[.58,.5,.78,.5]]);                                        // spread two fingers
+      const v2=await after(fig,v=>dist(v)<dist(v1)*.9,'spreading two fingers zooms in');
+      await fingers(fig,[[.2,.5,.42,.5],[.8,.5,.58,.5]]);                                          // pinch
+      const v3=await after(fig,v=>dist(v)>dist(v2)*1.1,'pinching zooms out');
+      await fingers(fig,[[.4,.4,.55,.55],[.5,.4,.65,.55]]);                                        // two fingers together
+      await after(fig,v=>Math.hypot(v.target[0]-v3.target[0],v.target[1]-v3.target[1],v.target[2]-v3.target[2])>.03,'two fingers move the model');
     });
 
     test('the model is drawn once per screen refresh while it is dragged and reset',async({page,hasTouch})=>{
@@ -119,7 +117,7 @@ for(const which of ['cicada','onyx']){
       await page.locator(`${s.panel} .dt-close`).click();await expect(page.locator(s.panel)).not.toHaveClass(/\bopen\b/);
       await openPanel(page,which);await page.locator(s.tab3d).click();await expect(fig).toBeVisible();await page.waitForTimeout(500);
       expect(await fig.evaluate(f=>f.s3dProbe())).toBeGreaterThan(4);
-      const v0=await view(fig);await fig.locator('.scene-tools [data-act="in"]').click();await page.waitForTimeout(700);expect(dist(await view(fig))).toBeLessThan(dist(v0)*.9);
+      const v0=await view(fig);await fig.locator('.scene-tools [data-act="in"]').click();await after(fig,v=>dist(v)<dist(v0)*.9,'the model still answers after coming back');
     });
 
     test('reduced motion: the rings hold still and a label jumps straight to its close-up',async({page})=>{
@@ -151,8 +149,8 @@ test('real touch on a phone: a sideways drag turns the model and an up-down swip
     for(let i=1;i<=12;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:P(x0+(x1-x0)*i/12,y0+(y1-y0)*i/12)});await page.waitForTimeout(16)}
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(700)};
   let [x,y]=await freeSpot(page,fig);const v0=await view(fig),y0=await page.evaluate(()=>scrollY);
-  await swipe(x-60,y,x+90,y+6);await rested(fig);
-  const v1=await view(fig);expect(turned(v1,v0),'a sideways drag turns the model').toBeGreaterThan(.15);
+  await swipe(x-60,y,x+90,y+6);
+  const v1=await after(fig,v=>turned(v,v0)>.15,'a sideways drag turns the model');
   expect(Math.abs(await page.evaluate(()=>scrollY)-y0),'and does not scroll the page').toBeLessThan(8);
   [x,y]=await freeSpot(page,fig);await swipe(x,y+40,x+4,y-110);
   expect(Math.abs(await page.evaluate(()=>scrollY)-y0),'an up-down swipe on the model scrolls the page').toBeGreaterThan(40);

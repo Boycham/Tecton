@@ -17,14 +17,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Chromium, Firefox, Android sizes
+          - name: Chromium, small laptop, Android sizes
             os: ubuntu-latest
-            browsers: chromium firefox
-            projects: --project=chromium --project=firefox --project=laptop-small --project=android --project=android-tablet
-          - name: WebKit (Safari engine), iPhone, iPad
+            browsers: chromium
+            projects: --project=chromium --project=laptop-small --project=android --project=android-tablet
+          # GitHub's Linux machines have no graphics card and Firefox will not start WebGL there, so Firefox runs on macOS with WebKit
+          - name: Firefox, WebKit (Safari engine), iPhone, iPad
             os: macos-latest
-            browsers: webkit
-            projects: --project=webkit --project=iphone --project=iphone-landscape --project=ipad
+            browsers: firefox webkit
+            projects: --project=firefox --project=webkit --project=iphone --project=iphone-landscape --project=ipad
     defaults:
       run:
         working-directory: tests

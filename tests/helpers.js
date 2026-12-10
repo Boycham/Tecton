@@ -21,12 +21,19 @@ async function open3d(page,which){
   const fig=page.locator(s.fig3d);await expect(fig).toHaveClass(/s3d-on|s3d-off/,{timeout:90000});
   if(await fig.evaluate(f=>f.classList.contains('s3d-off'))){
     // NEED_GL=1 (set on GitHub) turns "this test browser has no WebGL" into a failure, so a run can never look green while it skipped the 3D tests
-    if(process.env.NEED_GL)throw new Error('This test browser could not start WebGL, so the 3D tests cannot run in it');
+    if(process.env.NEED_GL){
+      const why=await fig.evaluate(f=>{const t=n=>{try{return !!document.createElement('canvas').getContext(n)}catch(e){return 'threw '+e.message}};
+        return {tip:(f.querySelector('.scene-tip')||{}).textContent,webgl2:t('webgl2'),webgl:t('webgl')}});
+      throw new Error('The 3D view did not start in this test browser: '+JSON.stringify(why))}
     return null}
   await page.waitForTimeout(500);return fig;
 }
 const view=fig=>fig.evaluate(f=>f.s3dView());
 const stats=(fig,reset)=>fig.evaluate((f,r)=>f.s3dStats(r),!!reset);
+// Waits until the view satisfies `ok` and the model has come to rest, then returns that view.
+// A test machine without a graphics card draws only a few frames per second, so a fixed wait is never the right length.
+async function after(fig,ok,message){
+  let v;await expect.poll(async()=>{v=await view(fig);return !!ok(v)&&!(await stats(fig)).moving},{timeout:30000,message}).toBe(true);return v}
 const dist=v=>Math.hypot(v.pos[0]-v.target[0],v.pos[1]-v.target[1],v.pos[2]-v.target[2]);
 const az=v=>Math.atan2(v.pos[0]-v.target[0],v.pos[2]-v.target[2]);
 const el=v=>Math.asin((v.pos[1]-v.target[1])/dist(v));
@@ -49,4 +56,4 @@ async function fingers(fig,paths,steps=14){
     paths.forEach((p,i)=>P('pointerup',21+i,p[2]*r.width,p[3]*r.height));await frame();
   },{paths,steps});
 }
-module.exports={SEED,watch,openSite,openPanel,open3d,view,stats,dist,az,el,turned,freeSpot,fingers};
+module.exports={SEED,watch,openSite,openPanel,open3d,view,stats,after,dist,az,el,turned,freeSpot,fingers};

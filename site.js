@@ -165,7 +165,8 @@ addEventListener('resize',()=>scenes.forEach(sc=>{if(sc.cur>=0)sc.show(sc.cur)})
 // so Escape, tab changes and closing a panel treat a 3D close-up like any other
 const load3d=fig=>{
   if(!fig||!fig.dataset.scene3d||fig.s3d)return;
-  fig.s3d=import('./scene3d.js').then(m=>m.mount(fig,scenes)).catch(()=>{
+  fig.s3d=import('./scene3d.js').then(m=>m.mount(fig,scenes)).catch(e=>{
+    console.error('3D view:',e);
     fig.classList.remove('s3d-loading');fig.classList.add('s3d-off');
     const tip=fig.querySelector('.scene-tip');if(tip){tip.textContent='The 3D view could not load, so this is a picture of it.';tip.classList.add('show')}
   });
