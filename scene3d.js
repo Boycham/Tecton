@@ -539,7 +539,7 @@ export async function mount(fig,registry){
   fig.s3dProbe=()=>{const gl=renderer.getContext(),px=new Uint8Array(4),seen=new Set(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;draw(performance.now(),.35);
     for(let i=1;i<8;i++)for(let j=1;j<8;j++){gl.readPixels(Math.floor(w*i/8),Math.floor(h*j/8),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[3]>8)seen.add(px[0]>>3<<10|px[1]>>3<<5|px[2]>>3)}
     calm=true;dirty=true;kick();return seen.size};
-  fig.s3dStats=reset=>{const o={frames:ST.n,gaps:ST.gaps.slice(-600),pr,lite,moving,budStill,budMove,gpuMs,locked,calls:renderer.info.render.calls,tris:renderer.info.render.triangles};if(reset){ST.n=0;ST.gaps=[]}return o};
+  fig.s3dStats=reset=>{const o={vis,fly:!!fly,booked:!!rafId,frames:ST.n,gaps:ST.gaps.slice(-600),pr,lite,moving,budStill,budMove,gpuMs,locked,calls:renderer.info.render.calls,tris:renderer.info.render.triangles};if(reset){ST.n=0;ST.gaps=[]}return o};
   controls.addEventListener('change',()=>{dirty=true;kick()});
   controls.addEventListener('start',()=>{atHome=false;if(fly){fly=null;controls.enabled=true}engage()});
   new ResizeObserver(resize).observe(media);
