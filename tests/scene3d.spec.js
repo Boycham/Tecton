@@ -133,9 +133,11 @@ for(const which of ['cicada','onyx']){
       await page.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/i.test(t)?null:g.call(this,t,...a)}});
       await openSite(page);const s=await openPanel(page,which);await page.locator(s.tab3d).click();const fig=page.locator(s.fig3d);
       await expect(fig).toHaveClass(/s3d-off/,{timeout:60000});
-      const st=await fig.evaluate(f=>{const im=f.querySelector('.scene-poster');return {img:im.complete&&im.naturalWidth>0&&getComputedStyle(im).opacity==='1',tip:f.querySelector('.scene-tip').textContent,
+      // the picture may still be arriving or fading in at this moment, so wait for it instead of reading once
+      await expect.poll(()=>fig.evaluate(f=>{const im=f.querySelector('.scene-poster');return im.complete&&im.naturalWidth>0&&getComputedStyle(im).opacity==='1'}),{timeout:20000,message:'the picture of the model shows'}).toBe(true);
+      const st=await fig.evaluate(f=>{return {tip:f.querySelector('.scene-tip').textContent,
         stray:[...f.querySelectorAll('.scene-media .cl,.scene-media .bd,.scene-leads i')].some(e=>getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).opacity!=='0'&&e.offsetParent)}});
-      expect(st.img,'the picture of the model shows').toBe(true);expect(st.tip).toMatch(/picture/);expect(st.stray,'no labels float over the picture').toBe(false);
+      expect(st.tip).toMatch(/picture/);expect(st.stray,'no labels float over the picture').toBe(false);
     });
   });
 }
