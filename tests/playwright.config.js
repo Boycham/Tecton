@@ -10,6 +10,8 @@ const PORT=8770;
 module.exports=defineConfig({
   testDir:__dirname,
   timeout:150000,
+  // on GitHub the whole run stops in time for the report to be written before the job's own limit
+  globalTimeout:process.env.CI?30*60*1000:0,
   expect:{timeout:20000},
   fullyParallel:true,
   workers:process.env.CI?2:3,
