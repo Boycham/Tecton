@@ -1,0 +1,55 @@
+# Runs the Playwright suite in tests/ on every pull request, in the three browser engines and at phone and tablet sizes.
+name: Site tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Chromium, small laptop, Android sizes
+            os: ubuntu-latest
+            browsers: chromium
+            projects: --project=chromium --project=laptop-small --project=android --project=android-tablet
+          - name: WebKit (Safari engine), iPhone, iPad
+            os: macos-latest
+            browsers: webkit
+            projects: --project=webkit --project=iphone --project=iphone-landscape --project=ipad
+          # Firefox needs a machine where it can start WebGL. Headless on Linux it cannot, and on GitHub's macOS machines it
+          # draws too slowly to load the model, so it runs on Windows and, with a virtual screen, on Linux.
+          - name: Firefox (Windows)
+            os: windows-latest
+            browsers: firefox
+            projects: --project=firefox
+          - name: Firefox (Linux, virtual screen)
+            os: ubuntu-latest
+            browsers: firefox
+            # one window at a time: with two Firefox windows on the virtual screen the browser stopped handing out
+            # animation frames to one of them, and the model froze in the middle of a zoom
+            projects: --project=firefox --headed --workers=1
+            prefix: xvfb-run -a
+    defaults:
+      run:
+        working-directory: tests
+    env:
+      NEED_GL: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browsers }}
+      - run: ${{ matrix.prefix }} npx playwright test --trace off ${{ matrix.projects }}

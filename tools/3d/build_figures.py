@@ -60,7 +60,6 @@ def figure(s):
             '                <div class="scene-media">\n'
             '                  <img class="scene-poster" src="img/%(img)s-1600.webp" srcset="img/%(img)s-960.webp 960w, img/%(img)s-1600.webp 1600w" sizes="(max-width:760px) 100vw, 92vw" width="1600" height="1000" alt="%(alt)s" loading="lazy" decoding="async">\n'
             '                  <canvas class="scene-cv" tabindex="0" role="application" aria-label="%(alt)s%(keys)s"></canvas>\n'
-            '                  <svg class="scene-lines" aria-hidden="true"></svg>\n'
             '                  %(cl)s\n'
             '                  %(mk)s\n'
             '                  %(tools)s\n'

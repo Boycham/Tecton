@@ -18,15 +18,17 @@ const col=h=>new T.Color(h);
 // ------------------------------------------------------------------ materials
 // Shared shader pieces: world position, grain noise, and the vibration rings that spread from where someone knocks.
 // The rings are drawn only on solid ground or concrete, because that is what carries the vibration.
-const wave={uSrc:{value:V()},uPhase:{value:0},uLam:{value:.9},uReach:{value:6},uGain:{value:1}};
+// Grain comes from one small 3D texture of random values: a single filtered lookup where the shader used to hash eight corners.
+const noiseTex=(()=>{const N=32,d=new Uint8Array(N*N*N),r=rng(91);for(let i=0;i<d.length;i++)d[i]=r()*256;
+  const t=new T.Data3DTexture(d,N,N,N);t.format=T.RedFormat;t.type=T.UnsignedByteType;t.minFilter=t.magFilter=T.LinearFilter;
+  t.wrapS=t.wrapT=t.wrapR=T.RepeatWrapping;t.unpackAlignment=1;t.needsUpdate=true;return t})();
+const wave={uSrc:{value:V()},uPhase:{value:0},uLam:{value:.9},uReach:{value:6},uGain:{value:1},uNoise:{value:noiseTex}};
 const GLSL_COMMON=`
 varying vec3 vWp;
-uniform vec3 uSrc;uniform float uPhase,uLam,uReach,uGain;
+uniform vec3 uSrc;uniform float uPhase,uLam,uReach,uGain;uniform highp sampler3D uNoise;
 float ringK=1.;
 float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(uNoise,(i+f+.5)*.03125,0.).r;}
 float stones(vec3 p,float s){vec3 q=p*s,c=floor(q),f=fract(q);vec3 o=.3+.4*vec3(h31(c),h31(c+11.3),h31(c+23.7));
   float r=.1+.17*h31(c+5.1);return step(.62,h31(c+41.))*(1.-smoothstep(r*.75,r,length(f-o)));}
 float ringAt(vec3 p){float d=distance(p,uSrc);float x=fract(d/uLam-uPhase)*uLam;x=min(x,uLam-x);
@@ -67,8 +69,9 @@ vec3 loose(vec3 p){float a=vn(p*6.),b=vn(p*19.);vec3 c=uCf*(.76+.4*a);c=mix(c,uC
     body:`{vec3 gn=normalize(cross(dFdx(vWp),dFdy(vWp)));float cut=smoothstep(.82,.55,abs(gn.y));
   float xs=crest(vWp.z),xw=uTr.x,xe=uTr.y;float sl=0.;
   if(vWp.x>xs&&vWp.x<xw)sl=-uTr.w*.77*pow((vWp.x-xs)/(xw-xs),.6);else if(vWp.x>=xw&&vWp.x<xe-.02)sl=-uTr.w;
-  vec3 cutc=vWp.y>sl+.03?loose(vWp):layers(vWp);
-  diffuseColor.rgb=mix(diffuseColor.rgb*(.86+.28*vn(vWp*23.))*(.94+.12*vn(vWp*3.1)),cutc,cut);ringK=mix(.5,1.,cut);}`,ring:p.ring??1,ao:p.ao});
+  vec3 flatc=diffuseColor.rgb*(.86+.28*vn(vWp*23.))*(.94+.12*vn(vWp*3.1));
+  if(cut>.004){vec3 cutc;if(vWp.y>sl+.03)cutc=loose(vWp);else cutc=layers(vWp);flatc=mix(flatc,cutc,cut);}
+  diffuseColor.rgb=flatc;ringK=mix(.5,1.,cut);}`,ring:p.ring??1,ao:p.ao});
 }
 function concreteMaterial(hex,o={}){
   return patch(new T.MeshStandardMaterial({color:hex,roughness:.92,metalness:0,...(o.params||{})}),{
@@ -163,7 +166,12 @@ async function belowGround(ctx){
      colr[o]=c.r;colr[o+1]=c.g;colr[o+2]=c.b}));
    for(let j=0;j<nz-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,d=a+nx,e=d+1;idx.push(a,d,b,b,d,e)}
    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('color',new T.BufferAttribute(colr,3));geo.setIndex(idx);geo.computeVertexNormals();
-   const top=new T.Mesh(geo,earth);top.castShadow=top.receiveShadow=true;g.add(top);ctx.occluders.push(top)}
+   const top=new T.Mesh(geo,earth);top.castShadow=top.receiveShadow=true;g.add(top);
+   // labels ask "is my point behind the ground?" many times a second: a coarse copy of the surface answers that, a few centimetres low so a point on the ground is never hidden by it
+   const px=[],pz=[];for(let x=X0;x<X1-1e-6;x+=.2)px.push(x);px.push(X1,XW,XE-.004,XE+.004);px.sort((a,b)=>a-b);for(let z=Z0;z<Z1-1e-6;z+=.22)pz.push(z);pz.push(Z1);
+   const pp=new Float32Array(px.length*pz.length*3),pi=[];pz.forEach((z,j)=>px.forEach((x,i)=>{const o=(j*px.length+i)*3;pp[o]=x;pp[o+1]=H(x,z)-.04;pp[o+2]=z}));
+   for(let j=0;j<pz.length-1;j++)for(let i=0;i<px.length-1;i++){const a=j*px.length+i,b=a+1,d=a+px.length,e=d+1;pi.push(a,d,b,b,d,e)}
+   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setIndex(pi);ctx.occluders.push(new T.Mesh(pg,new T.MeshBasicMaterial({side:T.DoubleSide})))}
 
   // the void: a shoring panel fell across the trench and came to rest on the pipe and the far wall, so the soil bridged over it
   const PIPE={x:.16,y:-TD+.16,r:.16};
@@ -376,10 +384,10 @@ const SCENES={cicada:belowGround,onyx:insidePile};
 export async function mount(fig,registry){
   const media=fig.querySelector('.scene-media'),cv=fig.querySelector('.scene-cv'),info=fig.querySelector('.scene-info'),tip=fig.querySelector('.scene-tip');
   const items=[...fig.querySelectorAll('.scene-key li')],title=info.querySelector('.si-t'),text=info.querySelector('.si-p');
-  const marks=[...fig.querySelectorAll('[data-spot]')],lines=fig.querySelector('.scene-lines');
+  const marks=[...fig.querySelectorAll('[data-spot]')],leads=document.createElement('div');leads.className='scene-leads';leads.setAttribute('aria-hidden','true');media.insertBefore(leads,media.querySelector('.cl,.mk,.scene-tools'));
   const say=(msg,ms)=>{if(!tip)return;tip.textContent=msg;tip.classList.add('show');clearTimeout(say.t);if(ms)say.t=setTimeout(()=>tip.classList.remove('show'),ms)};
   let renderer;
-  try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}
+  try{renderer=new T.WebGLRenderer({canvas:cv,antialias:(devicePixelRatio||1)<1.5,alpha:true,powerPreference:'high-performance'})}
   catch(e){fig.classList.add('s3d-off');say('This browser cannot show the 3D view, so this is a picture of it.');return}
   fig.classList.add('s3d-loading');say('Loading the 3D model');
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.02;
@@ -406,7 +414,7 @@ export async function mount(fig,registry){
   wave.uSrc.value=def.src;   // set per frame below, since both scenes share the uniforms
 
   const controls=new T.OrbitControls(camera,cv);
-  Object.assign(controls,{enableDamping:true,dampingFactor:.1,rotateSpeed:.75,zoomSpeed:1.1,zoomToCursor:true,minDistance:.22,maxPolarAngle:Math.PI*.53,minPolarAngle:.12,enableZoom:false,screenSpacePanning:true});
+  Object.assign(controls,{enableDamping:true,dampingFactor:.1,rotateSpeed:.75,zoomSpeed:1.1,zoomToCursor:true,minDistance:.22,maxPolarAngle:Math.PI*.53,minPolarAngle:.12,screenSpacePanning:true});
   controls.touches={ONE:T.TOUCH.ROTATE,TWO:T.TOUCH.DOLLY_PAN};
   cv.style.touchAction='pan-y';   // a vertical swipe still scrolls the page; sideways drags and two fingers move the model
 
@@ -424,7 +432,7 @@ export async function mount(fig,registry){
   let W=0,H=0,atHome=true,fly=null,shift=0,shiftTo=0,dirty=true,cur=-1,from=null,engaged=false;
   const setShift=px=>{shift=px;if(Math.abs(px)<.5)camera.clearViewOffset();else camera.setViewOffset(W,H,-px,0,W,H)};
   const flyTo=(view,ms=950)=>{
-    if(reduce||!W){camera.position.copy(view.pos);controls.target.copy(view.target);setShift(shiftTo);controls.update();dirty=true;return}
+    if(reduce||!W){camera.position.copy(view.pos);controls.target.copy(view.target);setShift(shiftTo);controls.update();occAll=true;calm=true;dirty=true;kick();return}
     const t0=controls.target.clone(),o0=camera.position.clone().sub(t0),o1=view.pos.clone().sub(view.target);
     fly={t:performance.now(),ms,t0,t1:view.target.clone(),q:new T.Quaternion().setFromUnitVectors(o0.clone().normalize(),o1.clone().normalize()),o0,d0:o0.length(),d1:o1.length(),s0:shift,s1:shiftTo};
     controls.enabled=false;kick();
@@ -432,73 +440,118 @@ export async function mount(fig,registry){
   const goHome=ms=>{atHome=true;shiftTo=0;flyTo(homeView(),ms)};
 
   // ---- labels: buttons pinned to points in the model
-  const NS='http://www.w3.org/2000/svg';
+  // Everything that rides on the model is moved with transforms only, so a moving camera never makes the page lay itself out again.
+  const ANCHOR={'a-rt':' translate(6px,-50%)','a-rb':' translate(6px,-50%)','a-lt':' translate(calc(-100% - 6px),-50%)','a-lb':' translate(calc(-100% - 6px),-50%)','a-cb':' translate(-50%,calc(-100% - 6px))','a-ct':' translate(-50%,6px)'};
+  const put=(el,key,v)=>{if(el[key]!==v){el[key]=v;el.style.transform=v}},flag=(el,key,on)=>{if(el[key]!==on){el[key]=on;el.classList.toggle('away',on)}};
+  const at=(x,y)=>`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
   const L=def.spots.map((sp,i)=>{const o={sp,cl:fig.querySelector(`.cl[data-spot="${i}"]`),mk:fig.querySelector(`.scene-media .mk[data-spot="${i}"]`),hid:false};
-    if(o.cl){o.cl.classList.add(sp.cls);const gr=document.createElementNS(NS,'g');o.ln=document.createElementNS(NS,'path');o.dot=document.createElementNS(NS,'circle');
-      const kind=o.cl.classList.contains('hot')?' hot':o.cl.classList.contains('minor')?' minor':'';o.ln.setAttribute('class','ld'+kind);o.dot.setAttribute('class','dot'+kind);o.dot.setAttribute('r','4.5');gr.append(o.ln,o.dot);lines.append(gr);o.g=gr}
+    if(o.cl){o.cl.classList.add(sp.cls);o.tail=ANCHOR[sp.cls]||'';const kind=o.cl.classList.contains('hot')?' hot':o.cl.classList.contains('minor')?' minor':'';
+      o.ln=document.createElement('i');o.ln.className='ld'+kind;o.dot=document.createElement('i');o.dot.className='dot'+kind;leads.append(o.ln,o.dot)}
     return o});
   const order=def.seeds.map((s,i)=>i).sort((a,b)=>def.seeds[a].d-def.seeds[b].d);
   const badges=order.map((si,rank)=>{const b=document.createElement('span');b.className='bd'+(rank?'':' hot');b.textContent=rank+1;b.setAttribute('aria-hidden','true');media.insertBefore(b,media.querySelector('.cl,.mk,.scene-tools'));return {el:b,s:def.seeds[si]}});
-  const ray=new T.Raycaster(),pv=V(),pd=V();
+  const ray=new T.Raycaster(),pv=V(),pd=V(),vt=V(),qt=new T.Quaternion(),pCam=V(),pTgt=V();
   const hidden=a=>{pd.copy(a).sub(camera.position);const dist=pd.length();ray.set(camera.position,pd.normalize());ray.far=dist-.06;return ray.intersectObjects(ctx.occluders,false).length>0};
-  let occT=0;
-  const placeLabels=now=>{
-    const occ=now-occT>140;if(occ)occT=now;
-    const sc=clamp(W/1000,.62,1.15);lines.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    for(const o of L){pv.copy(o.sp.a).project(camera);const out=pv.z>1||Math.abs(pv.x)>1.02||Math.abs(pv.y)>1.02;
-      if(occ)o.hid=!out&&hidden(o.sp.a);
-      const x=(pv.x*.5+.5)*W,y=(-pv.y*.5+.5)*H,off=out||o.hid;
-      if(o.cl){let lx=x+o.sp.off[0]*sc,ly=y+o.sp.off[1]*sc;lx=clamp(lx,8,W-8);ly=clamp(ly,14,H-14);
-        o.cl.style.left=lx+'px';o.cl.style.top=ly+'px';o.cl.classList.toggle('away',off);o.g.classList.toggle('away',off);
-        o.ln.setAttribute('d',`M${x.toFixed(1)} ${y.toFixed(1)}L${lx.toFixed(1)} ${ly.toFixed(1)}`);o.dot.setAttribute('cx',x.toFixed(1));o.dot.setAttribute('cy',y.toFixed(1))}
-      if(o.mk){o.mk.style.left=x+'px';o.mk.style.top=y+'px';o.mk.classList.toggle('away',off)}}
-    for(const b of badges){pv.copy(b.s.top).project(camera);const out=pv.z>1||Math.abs(pv.x)>1.02||Math.abs(pv.y)>1.02;
-      if(occ)b.hid=!out&&hidden(b.s.top);
-      b.el.style.left=(pv.x*.5+.5)*W+'px';b.el.style.top=(-pv.y*.5+.5)*H-16+'px';b.el.classList.toggle('away',out||b.hid)}
+  // "is this point behind the model?" is asked for two points a frame, in turn, so the answer for every point stays fresh without a pause
+  const pins=[...L.map(o=>({o,a:o.sp.a})),...badges.map(b=>({o:b,a:b.s.top}))];let pinI=0,occAll=true;
+  const onScreen=()=>!(pv.z>1||Math.abs(pv.x)>1.02||Math.abs(pv.y)>1.02);
+  const placeLabels=()=>{
+    for(let k=occAll?pins.length:2;k>0;k--){const p=pins[pinI=(pinI+1)%pins.length];pv.copy(p.a).project(camera);p.o.hid=onScreen()&&hidden(p.a)}
+    occAll=false;
+    const sc=clamp(W/1000,.62,1.15);
+    for(const o of L){pv.copy(o.sp.a).project(camera);const off=!onScreen()||o.hid,x=(pv.x*.5+.5)*W,y=(-pv.y*.5+.5)*H;
+      if(o.cl){flag(o.cl,'_a',off);flag(o.ln,'_a',off);flag(o.dot,'_a',off);
+        if(!off||o.cl._t===undefined){const lx=clamp(x+o.sp.off[0]*sc,8,W-8),ly=clamp(y+o.sp.off[1]*sc,14,H-14),dx=lx-x,dy=ly-y;
+          put(o.cl,'_t',at(lx,ly)+o.tail);put(o.dot,'_t',at(x,y));put(o.ln,'_t',`${at(x,y)} rotate(${Math.atan2(dy,dx).toFixed(4)}rad) scaleX(${Math.hypot(dx,dy).toFixed(1)})`)}}
+      if(o.mk){flag(o.mk,'_a',off);if(!off||o.mk._t===undefined)put(o.mk,'_t',at(x,y))}}
+    for(const b of badges){pv.copy(b.s.top).project(camera);const off=!onScreen()||b.hid;flag(b.el,'_a',off);b.x=(pv.x*.5+.5)*W;b.y=(-pv.y*.5+.5)*H-16}
   };
 
-  // ---- drawing: only while the figure is on screen; continuously when the rings move, otherwise on change
-  let vis=false,rafId=0,pr=Math.min(devicePixelRatio||1,2),tLast=0,ema=16,badSince=0,lite=reduce,relit=false;
-  const F=.5;   // knocks per second
-  const resize=()=>{const r=media.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;renderer.setPixelRatio(pr);renderer.setSize(W,H,false);camera.aspect=W/H;setShift(shift);camera.updateProjectionMatrix();
+  // ---- drawing: only while the figure is on screen; continuously when the rings move, otherwise on change.
+  // How many pixels a frame gets is a budget, not the screen's full density: a still view gets the larger one and is sharp,
+  // a moving view gets the smaller one so turning stays smooth, and the sharp frame comes back the moment the camera rests.
+  // calibrate() times a few frames at start to set both for this machine; the pacer lowers them if frames still arrive late.
+  const DPR=Math.min(devicePixelRatio||1,2),F=.5,ST={n:0,gaps:[]};   // F: knocks per second; ST: counters for the test scripts
+  let vis=false,rafId=0,pr=0,tLast=0,tRaf=0,lite=reduce,calm=true,moving=false,tMove=0,ranMove=false,ranIdle=false;
+  let budStill=2.4e6,budMove=1.2e6,emaM=0,nM=0,emaI=0,nI=0,tried=null,locked=false,gpuMs=0;
+  const prFor=b=>Math.round(clamp(Math.sqrt(b/(W*H)),.5,DPR)*20)/20;
+  const setPr=v=>{if(v===pr)return;pr=v;renderer.setPixelRatio(pr);renderer.setSize(W,H,false)};
+  const resize=()=>{const r=media.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;pr=0;setPr(prFor(budStill));camera.aspect=W/H;setShift(shift);camera.updateProjectionMatrix();
     if(atHome&&!fly){const h=homeView();camera.position.copy(h.pos);controls.target.copy(h.target);controls.update()}
-    controls.maxDistance=homeView().d*1.5;dirty=true;kick()};
+    controls.maxDistance=homeView().d*1.5;occAll=true;calm=true;dirty=true;kick()};
+  const draw=(now,phase)=>{
+    wave.uSrc.value=def.src;wave.uPhase.value=phase;wave.uLam.value=def.lam;wave.uReach.value=def.reach;
+    if(lite)def.still();else def.update(now/1000,phase);
+    renderer.render(scene,camera)};
+  const calibrate=()=>{
+    const gl=renderer.getContext(),px=new Uint8Array(4),ts=[];
+    draw(performance.now(),.35);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);              // the first frame also builds the shaders and the shadow map, so it does not count
+    for(let i=0;i<3;i++){const t=performance.now();draw(t,.35);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const d=performance.now()-t;ts.push(d);if(d>150)break}
+    gpuMs=Math.min(...ts);if(gpuMs<.5)return;                      // too quick to measure: leave the budgets as they are
+    const perPx=gpuMs/(W*H*pr*pr);
+    if(gpuMs>24)budStill=clamp(22/perPx,1e6,budStill);
+    budMove=clamp(8/perPx,4.5e5,budStill);
+    const p1=prFor(budStill);if(perPx*W*H*p1*p1>60)lite=true;                                  // even the smaller still frame is too slow to animate the rings: keep them still
+  };
   const frame=now=>{
     rafId=0;if(!vis||document.hidden)return;
+    const gap=tRaf?now-tRaf:0;tRaf=now;
     if(fly){const k=clamp((now-fly.t)/fly.ms,0,1),e=1-Math.pow(1-k,4);
-      const tq=new T.Quaternion().slerp(fly.q,e),off=fly.o0.clone().normalize().applyQuaternion(tq).multiplyScalar(fly.d0*Math.pow(fly.d1/fly.d0,e));
-      controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.copy(controls.target).add(off);camera.lookAt(controls.target);setShift(fly.s0+(fly.s1-fly.s0)*e);camera.updateProjectionMatrix();
+      qt.identity().slerp(fly.q,e);vt.copy(fly.o0).normalize().applyQuaternion(qt).multiplyScalar(fly.d0*Math.pow(fly.d1/fly.d0,e));
+      controls.target.lerpVectors(fly.t0,fly.t1,e);camera.position.copy(controls.target).add(vt);camera.lookAt(controls.target);setShift(fly.s0+(fly.s1-fly.s0)*e);camera.updateProjectionMatrix();
       if(k>=1){fly=null;controls.enabled=true;controls.update()}dirty=true}
-    else if(controls.update())dirty=true;
+    else{
+      // the glide after a drag is timed by the clock, not counted in frames: a device that draws few frames per second would otherwise keep gliding for many seconds
+      controls.dampingFactor=1-Math.pow(.9,clamp(gap||16.7,8,250)/16.7);
+      if(controls.update())dirty=true}
     // keep the pivot inside the model so it cannot be lost off screen
     if(!fly){const t=controls.target,b=def.box;const cx=clamp(t.x,b.min.x,b.max.x),cy=clamp(t.y,b.min.y,b.max.y),cz=clamp(t.z,b.min.z,b.max.z);
       if(cx!==t.x||cy!==t.y||cz!==t.z){camera.position.x+=cx-t.x;camera.position.y+=cy-t.y;camera.position.z+=cz-t.z;t.set(cx,cy,cz);dirty=true}}
-    if(!dirty&&!lite&&now-tLast<31){rafId=requestAnimationFrame(frame);return}
+    // roughly how many pixels the picture moved since the last frame
+    const step=(camera.position.distanceTo(pCam)+controls.target.distanceTo(pTgt))/camera.position.distanceTo(controls.target)*H*1.87;pCam.copy(camera.position);pTgt.copy(controls.target);
+    if(!fly&&dirty&&step>0&&step<.1){controls.enableDamping=false;controls.update();controls.enableDamping=true}   // the glide after a drag has slowed to a crawl: end it
+    if(dirty&&!calm&&(fly||step>.5)){moving=true;tMove=now}
+    else if(moving&&now-tMove>180){moving=false;dirty=true;occAll=true}                      // the camera has come to rest: draw the sharp frame
+    // the pacer: how long after a drawn frame did the next one get its turn?
+    if(gap&&ranMove&&moving&&dirty){emaM=nM++?emaM+(Math.min(gap,120)-emaM)*.15:gap;
+      if(nM>=12&&emaM>21&&!locked){
+        if(tried&&emaM>tried.ema*.88){budMove=tried.bud;locked=true}                         // fewer pixels did not help, so something else sets the rate (a 30 Hz screen, a power-saving mode)
+        else if(prFor(budMove)>.5&&budMove>4.5e5){tried={bud:budMove,ema:emaM};budMove=Math.max(4.5e5,budMove*.66);nM=0}
+        else locked=true}}
+    if(gap&&ranIdle&&!lite){emaI=nI++?emaI+(Math.min(gap,200)-emaI)*.15:gap;
+      if(nI>=20&&emaI>45){nI=0;if(budStill>1.05e6&&prFor(budStill)>.75){budStill=Math.max(1e6,budStill*.66);budMove=Math.min(budMove,budStill);calm=true;dirty=true}else{lite=true;calm=true;dirty=true}}}
+    ranMove=ranIdle=false;
+    if(!dirty&&(lite||now-tLast<31)){if(!lite||moving||fly)kick();else tRaf=0;return}
+    setPr(prFor(moving?Math.min(budMove,budStill):budStill));
     const phase=lite?.35:now/1000*F;
-    if(!lite||dirty){
-      wave.uSrc.value=def.src;wave.uPhase.value=phase;wave.uLam.value=def.lam;wave.uReach.value=def.reach;
-      if(lite)def.still();else def.update(now/1000,phase);
-      renderer.render(scene,camera);placeLabels(now);
-      for(const b of badges){const s=b.s.d/def.lam-phase,f=s-Math.floor(s),hit=lite?0:Math.exp(-(f>.5?1-f:f)*14)*clamp(1.2-b.s.d/def.reach,0,1);b.el.style.setProperty('--hit',hit.toFixed(3))}
-      // ease the resolution down on machines that cannot keep up
-      if(tLast&&!lite){ema+=(Math.min(now-tLast,500)-ema)*.2;
-        if(ema<60)badSince=0;else if(!badSince)badSince=now;
-        else if(now-badSince>900){badSince=0;ema=33;if(pr>1){pr=Math.max(1,pr-.5);renderer.setPixelRatio(pr);renderer.setSize(W,H,false)}else{lite=true;relit=true}}}
-      tLast=now;dirty=relit;relit=false}
-    if(!lite||fly||dirty)rafId=requestAnimationFrame(frame);
+    draw(now,phase);placeLabels();
+    for(const b of badges){if(b.el._a)continue;const s=b.s.d/def.lam-phase,f=s-Math.floor(s),hit=lite?0:Math.round(Math.exp(-(f>.5?1-f:f)*14)*clamp(1.2-b.s.d/def.reach,0,1)*10)/10;
+      put(b.el,'_t',`${at(b.x,b.y)} scale(${(1+.3*hit).toFixed(2)})`);if(b.hit!==hit){b.hit=hit;b.el.style.setProperty('--hit',hit)}}
+    if(moving&&dirty)ranMove=true;else if(!dirty)ranIdle=true;
+    ST.n++;if(gap)ST.gaps.push(Math.round(gap));
+    tLast=now;dirty=false;calm=false;
+    if(!lite||moving||fly)kick();else if(!rafId)tRaf=0;
   };
+  // one loop only: every request for a frame goes through here, and a frame that is already booked is not booked twice
   function kick(){if(!rafId&&vis)rafId=requestAnimationFrame(frame)}
+  // for the test scripts: what the stage is doing
+  // draws one frame and reads a grid of pixels back: how many different colours the model shows (0 or 1 means a blank canvas)
+  fig.s3dProbe=()=>{const gl=renderer.getContext(),px=new Uint8Array(4),seen=new Set(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;draw(performance.now(),.35);
+    for(let i=1;i<8;i++)for(let j=1;j<8;j++){gl.readPixels(Math.floor(w*i/8),Math.floor(h*j/8),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[3]>8)seen.add(px[0]>>3<<10|px[1]>>3<<5|px[2]>>3)}
+    calm=true;dirty=true;kick();return seen.size};
+  fig.s3dStats=reset=>{const o={vis,fly:!!fly,booked:!!rafId,frames:ST.n,gaps:ST.gaps.slice(-600),pr,lite,moving,budStill,budMove,gpuMs,locked,calls:renderer.info.render.calls,tris:renderer.info.render.triangles};if(reset){ST.n=0;ST.gaps=[]}return o};
   controls.addEventListener('change',()=>{dirty=true;kick()});
   controls.addEventListener('start',()=>{atHome=false;if(fly){fly=null;controls.enabled=true}engage()});
   new ResizeObserver(resize).observe(media);
-  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis){tLast=0;dirty=true;kick()}else disengage()},{threshold:.02}).observe(media);
-  document.addEventListener('visibilitychange',()=>{tLast=0;kick()});
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis){tLast=0;tRaf=0;calm=true;dirty=true;kick()}else disengage()},{threshold:.02}).observe(media);
+  document.addEventListener('visibilitychange',()=>{tLast=0;tRaf=0;kick()});
 
   // ---- zoom: the wheel belongs to the page until the model has been clicked or dragged; pinch always zooms
   function engage(){if(engaged)return;engaged=true;fig.classList.add('s3d-engaged');tip&&tip.classList.remove('show')}
   function disengage(){engaged=false;fig.classList.remove('s3d-engaged')}
-  cv.addEventListener('wheel',e=>{const ok=engaged||e.ctrlKey;controls.enableZoom=ok;if(ok)atHome=false;else say('Click the model, then scroll to zoom',2200)},{capture:true,passive:true});
-  cv.addEventListener('pointerdown',engage);
+  // (listened for on the frame around the canvas, in the capture phase, so it is settled before the controls see the event in every browser)
+  media.addEventListener('wheel',e=>{if(e.target!==cv)return;const ok=engaged||e.ctrlKey;controls.enableZoom=ok;if(ok)atHome=false;else say('Click the model, then scroll to zoom',2200)},{capture:true,passive:true});
+  media.addEventListener('pointerdown',e=>{if(e.target!==cv)return;controls.enableZoom=true;engage()},{capture:true});
   fig.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')disengage()});
   cv.addEventListener('blur',disengage);
   const dolly=f=>{atHome=false;const o=camera.position.clone().sub(controls.target),d=clamp(o.length()*f,controls.minDistance,controls.maxDistance);
@@ -545,7 +598,7 @@ export async function mount(fig,registry){
   renderer.compile(scene,camera);
   fig.classList.remove('s3d-loading');fig.classList.add('s3d-on');tip&&tip.classList.remove('show');
   if(tip&&matchMedia('(pointer:coarse)').matches)say('Drag to turn · pinch to zoom',3600);
-  vis=true;dirty=true;kick();
+  vis=true;calm=true;dirty=true;calibrate();pr=0;setPr(prFor(budStill));kick();
   // for the poster and test scripts: the current view, and where a point of the model is on screen
   fig.s3dView=()=>({pos:camera.position.toArray(),target:controls.target.toArray(),W,H});
   fig.s3dOrbit=(az,el,d,t)=>{atHome=false;if(t)controls.target.set(...t);const D=d||camera.position.distanceTo(controls.target);camera.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(D).add(controls.target);controls.update();dirty=true;kick()};
