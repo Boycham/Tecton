@@ -54,6 +54,8 @@ for(const which of ['cicada','onyx']){
     test('mouse: drag turns, the wheel zooms only after a click, keys work',async({page,isMobile,hasTouch})=>{
       test.skip(!!hasTouch,'mouse and keyboard are tested on the desktop projects');
       await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
+      // keeps the wheel events the model's frame saw (what they landed on, their size, whether the model took them) for the message of a failed wait
+      await fig.evaluate(f=>{window.__wheel=[];f.querySelector('.scene-media').addEventListener('wheel',e=>window.__wheel.push([String(e.target.className).slice(0,24),Math.round(e.deltaY),e.deltaMode,e.defaultPrevented]))});
       const v0=await view(fig);let [x,y]=await freeSpot(page,fig);
       await page.mouse.move(x,y);await page.mouse.wheel(0,-300);await page.waitForTimeout(500);
       expect(Math.abs(dist(await view(fig))-dist(v0)),'an unclaimed wheel leaves the model alone').toBeLessThan(.01);

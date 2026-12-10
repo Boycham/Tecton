@@ -33,7 +33,13 @@ const stats=(fig,reset)=>fig.evaluate((f,r)=>f.s3dStats(r),!!reset);
 // Waits until the view satisfies `ok` and the model has come to rest, then returns that view.
 // A test machine without a graphics card draws only a few frames per second, so a fixed wait is never the right length.
 async function after(fig,ok,message){
-  let v;await expect.poll(async()=>{v=await view(fig);return !!ok(v)&&!(await stats(fig)).moving},{timeout:30000,message}).toBe(true);return v}
+  let v,s;
+  try{await expect.poll(async()=>{v=await view(fig);s=await stats(fig);return !!ok(v)&&!s.moving},{timeout:30000,message}).toBe(true)}
+  catch(e){
+    // say what the page looked like when the wait ran out, so a failure on a machine nobody can watch explains itself
+    const r=a=>a&&a.map(n=>Math.round(n*1000)/1000),page=await fig.page().evaluate(()=>({scrollY:Math.round(scrollY),wheel:window.__wheel||null})).catch(()=>null);
+    e.message+=`\nlast view: camera ${JSON.stringify(r(v&&v.pos))} looking at ${JSON.stringify(r(v&&v.target))}; moving ${s&&s.moving}, pixel ratio ${s&&s.pr}, lite ${s&&s.lite}; page ${JSON.stringify(page)}`;throw e}
+  return v}
 const dist=v=>Math.hypot(v.pos[0]-v.target[0],v.pos[1]-v.target[1],v.pos[2]-v.target[2]);
 const az=v=>Math.atan2(v.pos[0]-v.target[0],v.pos[2]-v.target[2]);
 const el=v=>Math.asin((v.pos[1]-v.target[1])/dist(v));
