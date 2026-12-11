@@ -12,6 +12,7 @@ faces at y = +-0.023.
 Normals are smooth inside each CAD face and creased between faces, so the files need no normal maps.
 
 Run:  python export_seeds.py <cad_dir> <out_dir>     (needs cadquery, numpy, trimesh)
+Then: sh lighten.sh <out_dir>/cicada.glb ../../models/cicada.glb (and the same for onyx) to thin them for the site.
 """
 import sys, os, math, json
 import numpy as np

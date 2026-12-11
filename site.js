@@ -163,8 +163,23 @@ addEventListener('resize',()=>scenes.forEach(sc=>{if(sc.cur>=0)sc.show(sc.cur)})
 
 // 3D scenes: the model and its code load the first time their tab is shown; scene3d.js adds each one to `scenes`,
 // so Escape, tab changes and closing a panel treat a 3D close-up like any other
+// The model files are fetched alongside the code, not after it, and as soon as a pointer or the keyboard reaches a 3D tab.
+// With the browser's data saver on, the picture stays and a button loads the model only when asked for.
+const MODELS={cicada:['models/cicada.glb'],onyx:['models/pile.json','models/onyx.glb']};
+const saveData=!!(navigator.connection&&navigator.connection.saveData);
+const prefetch3d=fig=>{
+  if(!fig||!MODELS[fig.dataset.scene3d]||fig.s3dPre||(saveData&&!fig.s3dAsked))return;
+  fig.s3dPre={};for(const u of MODELS[fig.dataset.scene3d])fig.s3dPre[u]=fetch(u).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+  import('./vendor/three-kit.js').catch(()=>{});
+};
 const load3d=fig=>{
   if(!fig||!fig.dataset.scene3d||fig.s3d)return;
+  if(saveData&&!fig.s3dAsked){
+    if(!fig.querySelector('.s3d-go')){const b=document.createElement('button');b.type='button';b.className='s3d-go';b.textContent='Show the 3D model';
+      b.addEventListener('click',()=>{fig.s3dAsked=true;b.remove();load3d(fig);const cv=fig.querySelector('.scene-cv');if(cv)cv.focus({preventScroll:true})});
+      fig.querySelector('.scene-media').append(b)}
+    return}
+  prefetch3d(fig);
   fig.s3d=import('./scene3d.js').then(m=>m.mount(fig,scenes)).catch(e=>{
     console.error('3D view:',e);
     fig.classList.remove('s3d-loading');fig.classList.add('s3d-off');
@@ -207,6 +222,8 @@ const setView=view=>{
     document.querySelectorAll(`[data-cap="${t.dataset.view}"]`).forEach(c=>c.hidden=!on);
   });
 };
+document.querySelectorAll('[role="tab"][aria-controls]').forEach(t=>{const fig=$(t.getAttribute('aria-controls'));
+  if(fig&&fig.dataset.scene3d)for(const ev of ['pointerenter','pointerdown','focus'])t.addEventListener(ev,()=>prefetch3d(fig),{passive:true})});
 document.querySelectorAll('[role="tablist"]').forEach(list=>{
   list.addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(t)setView(t.dataset.view)});
   list.addEventListener('keydown',e=>{

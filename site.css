@@ -308,6 +308,9 @@ button.mk::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .scene-tip{position:absolute;z-index:3;left:50%;bottom:16px;margin:0;max-width:calc(100% - 132px);padding:8px 15px;border-radius:18px;background:rgba(15,20,26,.88);color:#fff;font-size:13px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .3s var(--ease),transform .5s var(--ease)}
 .scene-tip.show{opacity:1;transform:translate(-50%,0)}
 .s3d-off .scene-cv{display:none}
+.s3d-go{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);appearance:none;border:0;margin:0;height:44px;padding:0 20px;border-radius:999px;cursor:pointer;background:var(--ink);color:#fff;font:500 14px/1 var(--sans);letter-spacing:inherit;box-shadow:0 10px 24px -12px rgba(15,20,26,.6);transition:background .25s var(--ease)}
+.s3d-go:hover{background:#2b3540}
+.s3d-go:focus-visible{outline:2px solid var(--sig-ink);outline-offset:3px}
 /* marks drawn on a photo scene: the area to search first, and rings around seeds too far away to see */
 .zone{fill:rgba(255,90,31,.16);stroke:#ff7a45;stroke-width:2.2;stroke-dasharray:9 7;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px rgba(10,14,18,.65))}
 .far{fill:none;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1.5px rgba(10,14,18,.8))}
