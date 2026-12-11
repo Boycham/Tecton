@@ -5,6 +5,13 @@
 import * as T from './vendor/three-kit.js';
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// What draws this. A phone or tablet gets fewer pixels a frame, a smaller shadow map, no request for the fastest GPU, and a rest
+// when left alone: its screen is small and dense, its GPU runs on the battery, and Safari closes pages that hold too much GPU memory.
+// A phone renders at 1.5x with multisampling, which a phone GPU resolves on chip; that looks cleaner than 2x without it and costs less.
+const touch=matchMedia('(pointer:coarse)').matches,phone=touch&&Math.min(screen.width,screen.height)<600;
+const DEV=phone?{kind:'phone',dpr:1.5,aa:true,still:1e6,move:5e5,shadow:1024,nap:30000}
+  :touch?{kind:'tablet',dpr:2,aa:false,still:1.6e6,move:7e5,shadow:1024,nap:30000}
+  :{kind:'desktop',dpr:2,aa:(devicePixelRatio||1)<1.5,still:2.4e6,move:1.2e6,shadow:2048,nap:0};
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
@@ -387,23 +394,27 @@ export async function mount(fig,registry){
   const marks=[...fig.querySelectorAll('[data-spot]')],leads=document.createElement('div');leads.className='scene-leads';leads.setAttribute('aria-hidden','true');media.insertBefore(leads,media.querySelector('.cl,.mk,.scene-tools'));
   const say=(msg,ms)=>{if(!tip)return;tip.textContent=msg;tip.classList.add('show');clearTimeout(say.t);if(ms)say.t=setTimeout(()=>tip.classList.remove('show'),ms)};
   let renderer;
-  try{renderer=new T.WebGLRenderer({canvas:cv,antialias:(devicePixelRatio||1)<1.5,alpha:true,powerPreference:'high-performance'})}
+  try{renderer=new T.WebGLRenderer({canvas:cv,antialias:DEV.aa,alpha:true,powerPreference:touch?'default':'high-performance'})}
   catch(e){fig.classList.add('s3d-off');say('This browser cannot show the 3D view, so this is a picture of it.');return}
   fig.classList.add('s3d-loading');say('Loading the 3D model');
   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.02;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
   renderer.setClearColor(0,0);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1.6,.04,90);
-  {const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.3;pm.dispose()}
+  // the soft room light on every surface; made again if the browser drops the GPU context, since it is drawn, not loaded
+  const makeEnv=()=>{const pm=new T.PMREMGenerator(renderer);if(scene.environment)scene.environment.dispose();scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.3;pm.dispose()};
+  makeEnv();
   scene.add(new T.HemisphereLight(0xdfe9f5,0x8a7d6b,.62));
-  const sun=new T.DirectionalLight(0xfff1dc,3.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.012;sun.shadow.radius=2.2;scene.add(sun,sun.target);
+  const sun=new T.DirectionalLight(0xfff1dc,3.1);sun.castShadow=true;sun.shadow.mapSize.set(DEV.shadow,DEV.shadow);sun.shadow.bias=-.0004;sun.shadow.normalBias=.012;sun.shadow.radius=2.2;scene.add(sun,sun.target);
 
+  // site.js starts fetching the model files while this code is still on its way (fig.s3dPre); anything it did not fetch, or failed to, is fetched here
   const loader=new T.GLTFLoader();
-  const ctx={occluders:[],load:url=>loader.loadAsync(url).then(r=>r.scene),json:url=>fetch(url).then(r=>{if(!r.ok)throw new Error(url);return r.json()})};
+  const bytes=url=>Promise.resolve(fig.s3dPre&&fig.s3dPre[url]).then(b=>b||Promise.reject()).catch(()=>fetch(url).then(r=>{if(!r.ok)throw new Error(url);return r.arrayBuffer()}));
+  const ctx={occluders:[],load:url=>bytes(url).then(b=>loader.parseAsync(b,'')).then(r=>r.scene),json:url=>bytes(url).then(b=>JSON.parse(new TextDecoder().decode(b)))};
   let def;
   try{def=await SCENES[fig.dataset.scene3d](ctx)}
   catch(e){fig.classList.remove('s3d-loading');fig.classList.add('s3d-off');say('The 3D view could not load, so this is a picture of it.');renderer.dispose();throw e}
-  scene.add(def.group);
+  scene.add(def.group);fig.s3dPre={};   // the fetched bytes are parsed now; let them go
   // sun from the front left, so the cut face is lit; its shadow box covers the whole model
   {const c=def.box.getCenter(V()),r=def.box.getSize(V()).length()/2;sun.target.position.copy(c);sun.position.copy(c).add((def.sun||V(-.5,1.05,.62)).normalize().multiplyScalar(r*2.2));
    Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.1,far:r*4.6});sun.shadow.camera.updateProjectionMatrix()}
@@ -417,6 +428,9 @@ export async function mount(fig,registry){
   Object.assign(controls,{enableDamping:true,dampingFactor:.1,rotateSpeed:.75,zoomSpeed:1.1,zoomToCursor:true,minDistance:.22,maxPolarAngle:Math.PI*.53,minPolarAngle:.12,screenSpacePanning:true});
   controls.touches={ONE:T.TOUCH.ROTATE,TWO:T.TOUCH.DOLLY_PAN};
   cv.style.touchAction='pan-y';   // a vertical swipe still scrolls the page; sideways drags and two fingers move the model
+  // OrbitControls turns by the drag's share of the canvas height, so on a short phone canvas a small swipe spun the model half round.
+  // A finger turns it by about as much per centimetre as a mouse does on a desktop-sized canvas.
+  const spin=e=>{controls.rotateSpeed=e.pointerType==='touch'?.75*clamp(H/560,.4,1):.75};
 
   // ---- camera: home view fitted to the frame, close-ups, and easing between them
   const dirOf=(az,el)=>V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
@@ -471,9 +485,12 @@ export async function mount(fig,registry){
   // How many pixels a frame gets is a budget, not the screen's full density: a still view gets the larger one and is sharp,
   // a moving view gets the smaller one so turning stays smooth, and the sharp frame comes back the moment the camera rests.
   // calibrate() times a few frames at start to set both for this machine; the pacer lowers them if frames still arrive late.
-  const DPR=Math.min(devicePixelRatio||1,2),F=.5,ST={n:0,gaps:[]};   // F: knocks per second; ST: counters for the test scripts
+  const DPR=Math.min(devicePixelRatio||1,DEV.dpr),F=.5,ST={n:0,gaps:[]};   // F: knocks per second; ST: counters for the test scripts
   let vis=false,rafId=0,pr=0,tLast=0,tRaf=0,lite=reduce,calm=true,moving=false,tMove=0,ranMove=false,ranIdle=false;
-  let budStill=2.4e6,budMove=1.2e6,emaM=0,nM=0,emaI=0,nI=0,tried=null,locked=false,gpuMs=0;
+  let budStill=DEV.still,budMove=DEV.move,emaM=0,nM=0,emaI=0,nI=0,tried=null,locked=false,gpuMs=0;
+  // the rest: on a phone or tablet, after a while with no touch the knocking stops where it is and nothing is drawn until the next touch
+  let nap=DEV.nap,asleep=false,napPhase=0,tAct=performance.now(),lost=false;
+  const wake=()=>{tAct=performance.now();if(asleep){asleep=false;dirty=true;kick()}};
   const prFor=b=>Math.round(clamp(Math.sqrt(b/(W*H)),.5,DPR)*20)/20;
   const setPr=v=>{if(v===pr)return;pr=v;renderer.setPixelRatio(pr);renderer.setSize(W,H,false)};
   const resize=()=>{const r=media.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;pr=0;setPr(prFor(budStill));camera.aspect=W/H;setShift(shift);camera.updateProjectionMatrix();
@@ -494,7 +511,7 @@ export async function mount(fig,registry){
     const p1=prFor(budStill);if(perPx*W*H*p1*p1>60)lite=true;                                  // even the smaller still frame is too slow to animate the rings: keep them still
   };
   const frame=now=>{
-    rafId=0;if(!vis||document.hidden)return;
+    rafId=0;if(!vis||document.hidden||lost)return;
     const gap=tRaf?now-tRaf:0;tRaf=now;
     if(fly){const k=clamp((now-fly.t)/fly.ms,0,1),e=1-Math.pow(1-k,4);
       qt.identity().slerp(fly.q,e);vt.copy(fly.o0).normalize().applyQuaternion(qt).multiplyScalar(fly.d0*Math.pow(fly.d1/fly.d0,e));
@@ -521,29 +538,38 @@ export async function mount(fig,registry){
     if(gap&&ranIdle&&!lite){emaI=nI++?emaI+(Math.min(gap,200)-emaI)*.15:gap;
       if(nI>=20&&emaI>45){nI=0;if(budStill>1.05e6&&prFor(budStill)>.75){budStill=Math.max(1e6,budStill*.66);budMove=Math.min(budMove,budStill);calm=true;dirty=true}else{lite=true;calm=true;dirty=true}}}
     ranMove=ranIdle=false;
-    if(!dirty&&(lite||now-tLast<31)){if(!lite||moving||fly)kick();else tRaf=0;return}
+    if(nap&&!asleep&&!lite&&!moving&&!fly&&now-tAct>nap){asleep=true;napPhase=now/1000*F;dirty=true}
+    const still=lite||asleep;
+    if(!dirty&&(still||now-tLast<31)){if(!still||moving||fly)kick();else tRaf=0;return}
     setPr(prFor(moving?Math.min(budMove,budStill):budStill));
-    const phase=lite?.35:now/1000*F;
+    const phase=lite?.35:asleep?napPhase:now/1000*F;
     draw(now,phase);placeLabels();
     for(const b of badges){if(b.el._a)continue;const s=b.s.d/def.lam-phase,f=s-Math.floor(s),hit=lite?0:Math.round(Math.exp(-(f>.5?1-f:f)*14)*clamp(1.2-b.s.d/def.reach,0,1)*10)/10;
       put(b.el,'_t',`${at(b.x,b.y)} scale(${(1+.3*hit).toFixed(2)})`);if(b.hit!==hit){b.hit=hit;b.el.style.setProperty('--hit',hit)}}
     if(moving&&dirty)ranMove=true;else if(!dirty)ranIdle=true;
     ST.n++;if(gap)ST.gaps.push(Math.round(gap));
     tLast=now;dirty=false;calm=false;
-    if(!lite||moving||fly)kick();else if(!rafId)tRaf=0;
+    if(!still||moving||fly)kick();else if(!rafId)tRaf=0;
   };
   // one loop only: every request for a frame goes through here, and a frame that is already booked is not booked twice
-  function kick(){if(!rafId&&vis)rafId=requestAnimationFrame(frame)}
+  function kick(){if(!rafId&&vis&&!lost)rafId=requestAnimationFrame(frame)}
   // for the test scripts: what the stage is doing
   // draws one frame and reads a grid of pixels back: how many different colours the model shows (0 or 1 means a blank canvas)
   fig.s3dProbe=()=>{const gl=renderer.getContext(),px=new Uint8Array(4),seen=new Set(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;draw(performance.now(),.35);
     for(let i=1;i<8;i++)for(let j=1;j<8;j++){gl.readPixels(Math.floor(w*i/8),Math.floor(h*j/8),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[3]>8)seen.add(px[0]>>3<<10|px[1]>>3<<5|px[2]>>3)}
     calm=true;dirty=true;kick();return seen.size};
-  fig.s3dStats=reset=>{const o={vis,fly:!!fly,booked:!!rafId,frames:ST.n,gaps:ST.gaps.slice(-600),pr,lite,moving,budStill,budMove,gpuMs,locked,calls:renderer.info.render.calls,tris:renderer.info.render.triangles};if(reset){ST.n=0;ST.gaps=[]}return o};
+  fig.s3dStats=reset=>{const o={vis,fly:!!fly,booked:!!rafId,frames:ST.n,gaps:ST.gaps.slice(-600),pr,lite,moving,budStill,budMove,gpuMs,locked,calls:renderer.info.render.calls,tris:renderer.info.render.triangles,
+    dev:DEV.kind,aa:renderer.getContextAttributes()?.antialias,shadow:sun.shadow.mapSize.x,asleep,lost};if(reset){ST.n=0;ST.gaps=[]}return o};
+  fig.s3dNap=ms=>{nap=ms;wake()};   // for the tests: how long before the rest (0: never)
   controls.addEventListener('change',()=>{dirty=true;kick()});
   controls.addEventListener('start',()=>{atHome=false;if(fly){fly=null;controls.enabled=true}engage()});
+  for(const t of ['pointerdown','keydown','click','wheel'])fig.addEventListener(t,wake,{capture:true,passive:true});
   new ResizeObserver(resize).observe(media);
-  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis){tLast=0;tRaf=0;calm=true;dirty=true;kick()}else disengage()},{threshold:.02}).observe(media);
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis){tLast=0;tRaf=0;calm=true;dirty=true;wake();kick()}else disengage()},{threshold:.02}).observe(media);
+  // A phone may take the GPU back (memory pressure, a long time in the background). The picture shows meanwhile, and the model
+  // comes back when the browser returns the context; three.js uploads the meshes again, the room light and shadows are redrawn here.
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;if(rafId){cancelAnimationFrame(rafId);rafId=0}fig.classList.remove('s3d-on');fig.classList.add('s3d-lost')});
+  cv.addEventListener('webglcontextrestored',()=>{lost=false;makeEnv();renderer.shadowMap.needsUpdate=true;fig.classList.remove('s3d-lost');fig.classList.add('s3d-on');occAll=true;calm=true;dirty=true;wake();kick()});
   document.addEventListener('visibilitychange',()=>{tLast=0;tRaf=0;kick()});
 
   // ---- zoom: the wheel belongs to the page until the model has been clicked or dragged; pinch always zooms
@@ -551,7 +577,7 @@ export async function mount(fig,registry){
   function disengage(){engaged=false;fig.classList.remove('s3d-engaged')}
   // (listened for on the frame around the canvas, in the capture phase, so it is settled before the controls see the event in every browser)
   media.addEventListener('wheel',e=>{if(e.target!==cv)return;const ok=engaged||e.ctrlKey;controls.enableZoom=ok;if(ok)atHome=false;else say('Click the model, then scroll to zoom',2200)},{capture:true,passive:true});
-  media.addEventListener('pointerdown',e=>{if(e.target!==cv)return;controls.enableZoom=true;engage()},{capture:true});
+  media.addEventListener('pointerdown',e=>{if(e.target!==cv)return;spin(e);controls.enableZoom=true;engage()},{capture:true});
   fig.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')disengage()});
   cv.addEventListener('blur',disengage);
   const dolly=f=>{atHome=false;const o=camera.position.clone().sub(controls.target),d=clamp(o.length()*f,controls.minDistance,controls.maxDistance);

@@ -141,6 +141,63 @@ for(const which of ['cicada','onyx']){
         stray:[...f.querySelectorAll('.scene-media .cl,.scene-media .bd,.scene-leads i')].some(e=>getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).opacity!=='0'&&e.offsetParent)}});
       expect(st.tip).toMatch(/picture/);expect(st.stray,'no labels float over the picture').toBe(false);
     });
+
+    // ---- phones and tablets
+    test('a phone or tablet gets fewer pixels and a smaller shadow map; a desktop keeps the full set',async({page,hasTouch,viewport})=>{
+      await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
+      const s=await stats(fig),phone=hasTouch&&Math.min(viewport.width,viewport.height)<600;
+      expect(s.dev).toBe(phone?'phone':hasTouch?'tablet':'desktop');
+      expect(s.shadow).toBe(hasTouch?1024:2048);
+      if(phone){expect(s.pr,'a phone draws at most 1.5 pixels per CSS pixel').toBeLessThanOrEqual(1.5);expect(s.aa,'with multisampling').toBe(true)}
+      else expect(s.pr).toBeLessThanOrEqual(2);
+      expect(await fig.evaluate(f=>f.s3dProbe())).toBeGreaterThan(4);
+    });
+
+    test('touch screens: left alone, the knocking rests and stops drawing; a touch wakes it',async({page,hasTouch})=>{
+      test.skip(!hasTouch,'the rest is for phones and tablets');
+      await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
+      const SLOW='this test machine draws too slowly to animate the knocking at all, so there is nothing to rest';
+      test.skip((await stats(fig)).lite,SLOW);
+      await fig.evaluate(f=>f.s3dNap(1200));
+      let st;await expect.poll(async()=>(st=await stats(fig)).asleep||st.lite,{timeout:30000,message:'the knocking rests'}).toBe(true);
+      test.skip(!st.asleep,SLOW);
+      await page.waitForTimeout(400);await stats(fig,true);await page.waitForTimeout(1500);
+      expect((await stats(fig)).frames,'nothing is drawn while it rests').toBeLessThanOrEqual(1);
+      const v0=await view(fig);await fingers(fig,[[.3,.3,.62,.34]]);
+      expect((await stats(fig)).asleep,'a touch wakes it').toBe(false);
+      await after(fig,v=>turned(v,v0)>.2,'and the touch turns the model as usual');
+    });
+
+    test('a finger turns the model by a steady amount on a short phone canvas',async({page,hasTouch})=>{
+      test.skip(!hasTouch,'touch only');
+      await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
+      const v0=await view(fig),w=(await fig.locator('.scene-cv').boundingBox()).width;
+      await fingers(fig,[[.4,.5,.4+100/w,.5]]);                                                     // a 100 px sideways drag
+      const v1=await after(fig,v=>turned(v,v0)>.1,'the drag turns the model');
+      expect(turned(v1,v0),'100 px of finger turns it less than 70 degrees').toBeLessThan(1.22);
+    });
+
+    test('the model comes back after the browser takes the GPU away',async({page})=>{
+      await openSite(page);const fig=await open3d(page,which);test.skip(!fig,NO_GL);
+      await fig.evaluate(f=>{const gl=f.querySelector('.scene-cv').getContext('webgl2');window.__lose=gl.getExtension('WEBGL_lose_context');window.__lose.loseContext()});
+      await expect(fig).toHaveClass(/s3d-lost/);
+      await expect.poll(()=>fig.evaluate(f=>getComputedStyle(f.querySelector('.scene-poster')).visibility),{message:'the picture shows meanwhile'}).toBe('visible');
+      await page.evaluate(()=>window.__lose.restoreContext());
+      await expect(fig).toHaveClass(/s3d-on/);await expect(fig).not.toHaveClass(/s3d-lost/);
+      await expect.poll(()=>fig.evaluate(f=>f.s3dProbe()),{timeout:30000,message:'the model is drawn again'}).toBeGreaterThan(4);
+      const v0=await view(fig);await fig.locator('.scene-tools [data-act="in"]').click();await after(fig,v=>dist(v)<dist(v0)*.9,'and still answers');
+    });
+
+    test('with the data saver on, the picture stays until the model is asked for',async({page})=>{
+      await page.addInitScript(()=>{Object.defineProperty(navigator,'connection',{configurable:true,get:()=>({saveData:true,effectiveType:'4g'})})});
+      const models=[];page.on('request',r=>{if(/\/models\/|three-kit|scene3d/.test(r.url()))models.push(r.url())});
+      await openSite(page);const s=await openPanel(page,which);await page.locator(s.tab3d).click();const fig=page.locator(s.fig3d);
+      const go=fig.locator('.s3d-go');await expect(go).toBeVisible();await page.waitForTimeout(600);
+      expect(models,'nothing of the model was downloaded').toEqual([]);
+      await go.click();await expect(fig).toHaveClass(/s3d-on|s3d-off/,{timeout:90000});
+      if(await fig.evaluate(f=>f.classList.contains('s3d-off')))return;
+      expect(await fig.evaluate(f=>f.s3dProbe())).toBeGreaterThan(4);await expect(go).toHaveCount(0);
+    });
   });
 }
 
