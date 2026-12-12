@@ -1,3 +1,6 @@
 node_modules
 test-results
 playwright-report
+
+# graphify knowledge graph: rebuilt locally, never published on the live site
+graphify-out/
