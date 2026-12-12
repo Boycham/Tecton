@@ -1,0 +1,9 @@
+# Third-party and generated files: keep them out of the code graph
+vendor/
+models/
+img/
+.claude/
+.impeccable/
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
